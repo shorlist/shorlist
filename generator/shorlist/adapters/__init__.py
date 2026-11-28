@@ -5,6 +5,7 @@ scanner's own fields. To add a scanner, write a module here with a class that im
 `Adapter` (see base.py) and register it in ADAPTERS below.
 """
 from .base import Adapter, Record
+from .cbom_tools import CbomToolsAdapter
 from .cbomkit_theia import CbomkitTheiaAdapter
 from .cdxgen import CdxgenAdapter
 from .cipheriq import CipherIQAdapter, CipherIQServicesAdapter
@@ -17,7 +18,7 @@ from .semgrep import SemgrepAdapter
 ADAPTERS: dict[str, type[Adapter]] = {
     a.name: a for a in (QrpMcpAdapter, CryptoScanAdapter, CbomkitTheiaAdapter, CipherIQAdapter,
                         CipherIQServicesAdapter, CdxgenAdapter, QscanAdapter, SemgrepAdapter,
-                        QciPqcAdapter)
+                        QciPqcAdapter, CbomToolsAdapter)
 }
 
 __all__ = ["ADAPTERS", "Adapter", "Record"]
