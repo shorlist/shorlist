@@ -49,29 +49,29 @@ def cmd_run(args) -> int:
     if shard and not 0 <= shard[0] < shard[1]:
         raise SystemExit("--shard I/N needs 0 <= I < N")
     result = run(adapter, args.root, keep=args.keep_trees, shard=shard)
-    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if shard:
         print(f"shard {shard[0]}/{shard[1]}: {len(result['rows'])} rows")
         return 0
     md = markdown(result)
     if args.md:
-        Path(args.md).write_text(md)
+        Path(args.md).write_text(md, encoding="utf-8")
     print(md)
     return 0
 
 
 def cmd_merge(args) -> int:
-    result = merge([json.loads(Path(f).read_text()) for f in args.shards], args.root)
-    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    result = merge([json.loads(Path(f).read_text(encoding="utf-8")) for f in args.shards], args.root)
+    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     md = markdown(result)
     if args.md:
-        Path(args.md).write_text(md)
+        Path(args.md).write_text(md, encoding="utf-8")
     print(md)
     return 0
 
 
 def cmd_table(args) -> int:
-    print(markdown(json.loads(Path(args.result).read_text())))
+    print(markdown(json.loads(Path(args.result).read_text(encoding="utf-8"))))
     return 0
 
 

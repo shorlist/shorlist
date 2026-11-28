@@ -56,7 +56,7 @@ OK, SKIP, FAIL = "ok", "skipped", "fail"
 def _run(cmd: list[str], text: str, suffix: str, name: str | None = None) -> tuple[str, str]:
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / (name or f"t{suffix}")
-        f.write_text(text)
+        f.write_text(text, encoding="utf-8")
         p = subprocess.run(cmd + [str(f)], capture_output=True, text=True, cwd=d)
         return (OK, "") if p.returncode == 0 else (FAIL, (p.stderr or p.stdout).strip()[:400])
 

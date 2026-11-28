@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_schema(root: Path = ROOT) -> dict:
-    return json.loads((root / "schema" / "form.schema.json").read_text())
+    return json.loads((root / "schema" / "form.schema.json").read_text(encoding="utf-8"))
 
 
 # families.yaml group -> scoring axis. The three axes are scored and reported apart.
@@ -22,7 +22,7 @@ AXIS_OF_GROUP = {"quantum_vulnerable": "quantum", "post_quantum": "quantum",
 
 def load_families(root: Path = ROOT) -> dict[str, dict]:
     """Family name -> {cyclonedx: [...], parent: str|None, role: str|None, axis: str}."""
-    data = yaml.safe_load((root / "schema" / "families.yaml").read_text())
+    data = yaml.safe_load((root / "schema" / "families.yaml").read_text(encoding="utf-8"))
     out: dict[str, dict] = {}
     for gname, group in data.items():
         if gname not in AXIS_OF_GROUP:
@@ -44,7 +44,7 @@ def row_axis(row: dict, families: dict) -> str:
 
 
 def catalogue_version(root: Path = ROOT) -> str:
-    return (root / "VERSION").read_text().strip()
+    return (root / "VERSION").read_text(encoding="utf-8").strip()
 
 
 def form_files(root: Path = ROOT) -> list[Path]:
@@ -104,7 +104,7 @@ def load(root: Path = ROOT, *, include_withdrawn: bool = False) -> list[dict]:
         raise ValueError(f"schema family enum and families.yaml differ: {sorted(enum ^ set(families))}")
     rows, problems, seen = [], [], set()
     for p in form_files(root):
-        row = yaml.safe_load(p.read_text())
+        row = yaml.safe_load(p.read_text(encoding="utf-8"))
         for e in validate_row(row, p, schema, families):
             problems.append(f"{p.name}: {e}")
         rid = row.get("id") if isinstance(row, dict) else None

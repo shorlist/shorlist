@@ -24,7 +24,7 @@ def plant(row: dict, base: Path, *, fixed: bool = False) -> Path:
     """Write the row's template (or, with fixed=True, its right_template) into a fresh tree."""
     tree = base / row["id"] / ("fix" if fixed else "tree")
     tree.mkdir(parents=True)
-    (tree / row["context_filename"]).write_text(row["right_template" if fixed else "context_template"])
+    (tree / row["context_filename"]).write_text(row["right_template" if fixed else "context_template"], encoding="utf-8")
     return tree
 
 
