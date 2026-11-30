@@ -92,7 +92,7 @@ class SemgrepAdapter(ContainerAdapter):
         f = out / "semgrep.json"
         if not f.exists():
             raise RuntimeError(f"semgrep wrote no result (exit {p.returncode}): {p.stderr.strip()[-500:]}")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
 
     @staticmethod
     def parse(result: dict) -> list[Record]:

@@ -74,7 +74,7 @@ class QscanAdapter(ContainerAdapter):
         f = out / "cbom.json"
         if not f.exists():
             raise RuntimeError(f"qscan wrote no CBOM (exit {p.returncode}): {p.stderr.strip()[-500:]}")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
 
     @staticmethod
     def parse(bom: dict) -> list[Record]:

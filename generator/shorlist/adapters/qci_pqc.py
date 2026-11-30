@@ -38,17 +38,19 @@ class QciPqcAdapter(Adapter):
     default_command = ["qci-pqc"]
 
     def version(self) -> str:
-        p = subprocess.run(self.command + ["--version"], capture_output=True, text=True, timeout=300)
+        p = subprocess.run(self.command + ["--version"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=300)
         return (p.stdout or p.stderr).strip()
 
     def scan(self, tree: Path, workdir: Path) -> list[Record]:
         out = workdir / "qci-out"
         p = subprocess.run(self.command + ["scan", str(tree), "--reproducible", "--adapter", "internal",
-                                           "--out", str(out)], capture_output=True, text=True, timeout=600)
+                                           "--out", str(out)], capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", timeout=600)
         f = out / "cbom.json"
         if not f.exists():
             raise RuntimeError(f"qci-pqc wrote no CBOM (exit {p.returncode}): {p.stderr.strip()[-500:]}")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
 
     @staticmethod
     def parse(bom: dict) -> list[Record]:

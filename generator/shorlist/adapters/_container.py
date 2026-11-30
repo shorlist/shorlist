@@ -52,7 +52,8 @@ class ContainerAdapter(Adapter):
 
     def run_plain(self, args: list[str], entrypoint: str | None = None, timeout: int = 300) -> str:
         """Run without mounts (version queries). Returns stdout+stderr with colour codes removed."""
-        p = subprocess.run(self._argv(args, entrypoint, []), capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(self._argv(args, entrypoint, []), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=timeout)
         return ANSI.sub("", (p.stdout or "") + (p.stderr or ""))
 
     def outdir(self, tree: Path, workdir: Path) -> Path:
@@ -69,15 +70,18 @@ class ContainerAdapter(Adapter):
             name = f"shorlist-{uuid.uuid4().hex[:12]}"
             mounts = ["--name", name, "-v", f"{tree.resolve()}:{SCAN}:ro", "-v", f"{outdir.resolve()}:{OUT}"]
             try:
-                p = subprocess.run(self._argv(args, entrypoint, mounts), capture_output=True, text=True, timeout=timeout)
+                p = subprocess.run(self._argv(args, entrypoint, mounts), capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace", timeout=timeout)
                 break
             except subprocess.TimeoutExpired:
-                subprocess.run(["docker", "rm", "-f", name], capture_output=True, text=True)
+                subprocess.run(["docker", "rm", "-f", name], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
                 if attempt == 2:
-                    (outdir / "stderr.txt").write_text(f"timed out twice after {timeout} s\n")
+                    (outdir / "stderr.txt").write_text(f"timed out twice after {timeout} s\n",
+                                                       encoding="utf-8")
                     raise ScannerTimeout(f"{self.name}: {tree.parent.name} timed out twice after {timeout} s")
-        (outdir / "stderr.txt").write_text(ANSI.sub("", p.stderr or ""))
-        (outdir / "exit_code.txt").write_text(f"{p.returncode}\n")
+        (outdir / "stderr.txt").write_text(ANSI.sub("", p.stderr or ""), encoding="utf-8")
+        (outdir / "exit_code.txt").write_text(f"{p.returncode}\n", encoding="utf-8")
         return p
 
 

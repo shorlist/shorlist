@@ -38,7 +38,7 @@ class CbomkitTheiaAdapter(ContainerAdapter):
     def scan(self, tree: Path, workdir: Path) -> list[Record]:
         out = self.outdir(tree, workdir)
         p = self.run_scan(tree, out, ["dir", SCAN])
-        (out / "cbom.json").write_text(p.stdout)
+        (out / "cbom.json").write_text(p.stdout, encoding="utf-8")
         try:
             bom = json.loads(p.stdout)
         except json.JSONDecodeError:

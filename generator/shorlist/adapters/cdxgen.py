@@ -56,7 +56,7 @@ class CdxgenAdapter(ContainerAdapter):
         f = out / "bom.json"
         if not f.exists():
             raise RuntimeError(f"cdxgen wrote no BOM (exit {p.returncode}): {p.stderr.strip()[-500:]}")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
 
     @staticmethod
     def parse(bom: dict) -> list[Record]:

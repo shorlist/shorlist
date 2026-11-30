@@ -48,7 +48,7 @@ class CipherIQAdapter(ContainerAdapter):
         f = out / "cbom.json"
         if not f.exists():
             raise RuntimeError(f"cbom-generator wrote no CBOM (exit {p.returncode}): {p.stderr.strip()[-500:]}")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
 
     @staticmethod
     def parse(bom: dict) -> list[Record]:
@@ -72,4 +72,4 @@ class CipherIQServicesAdapter(CipherIQAdapter):
             raise RuntimeError(f"cbom-generator wrote no CBOM (exit {p.returncode}): {p.stderr.strip()[-500:]}")
         if "Cannot open YAML file" in (p.stderr or "") + (p.stdout or ""):
             raise RuntimeError("cbom-generator could not read some of its plugins; check the image's file modes")
-        return self.parse(json.loads(f.read_text()))
+        return self.parse(json.loads(f.read_text(encoding="utf-8")))
