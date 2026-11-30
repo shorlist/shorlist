@@ -11,6 +11,7 @@ from shorlist.adapters import ADAPTERS  # noqa: E402
 from shorlist.adapters._container import ContainerAdapter, rel_path  # noqa: E402
 from shorlist.adapters._cyclonedx import family  # noqa: E402
 from shorlist.adapters.base import Record  # noqa: E402
+from shorlist.adapters.cbom_tools import CbomToolsAdapter  # noqa: E402
 from shorlist.adapters.cdxgen import CdxgenAdapter  # noqa: E402
 from shorlist.adapters.cipheriq import CipherIQAdapter, CipherIQServicesAdapter  # noqa: E402
 from shorlist.adapters.cryptoscan import CryptoScanAdapter  # noqa: E402
@@ -21,7 +22,8 @@ from shorlist.adapters.semgrep import SemgrepAdapter, family_from_check_id  # no
 
 def test_all_adapters_registered():
     assert {"qrp-mcp", "cryptoscan", "cbomkit-theia", "cipheriq-cbom-generator",
-            "cipheriq-cbom-generator-services", "cdxgen", "qscan", "semgrep", "qci-pqc"} <= set(ADAPTERS)
+            "cipheriq-cbom-generator-services", "cdxgen", "qscan", "semgrep", "qci-pqc",
+            "cbom-tools"} <= set(ADAPTERS)
 
 
 def test_family_uses_only_the_families_yaml_vocabulary():
@@ -138,6 +140,65 @@ def test_qci_pqc_maps_its_spellings_and_leaves_categories_unmapped():
                 "evidence": {"occurrences": [{"location": "/scan/a.conf", "line": line}]}}
     bom = {"components": [comp("ECC-P-256", 1), comp("X25519MLKEM768", 2), comp("DH/ECDH", 3)]}
     assert [(r.line, r.family) for r in QciPqcAdapter.parse(bom)] == [(1, "EC"), (2, "ML-KEM"), (3, "DH/ECDH")]
+
+
+# cbom-tools 0.3.3 (cbom-scan.cjs): components[] of type cryptographic-asset, the position in
+# evidence.occurrences[].location/line, primitive pke/key-agree, and
+# relatedCryptoMaterialProperties.size for a registered curve (EC-secp384r1 -> 384)
+def test_cbom_tools_parse():
+    bom = {"bomFormat": "CycloneDX", "specVersion": "1.7", "components": [
+        {"type": "cryptographic-asset", "name": "RSA",
+         "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "pke"}},
+         "evidence": {"occurrences": [{"location": "/scan/keys.js", "line": 3}]}},
+        {"type": "cryptographic-asset", "name": "ECDH",
+         "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "key-agree"}},
+         "evidence": {"occurrences": [{"location": "/scan/handshake.py", "line": 12}]}},
+        {"type": "cryptographic-asset", "name": "EC-secp384r1",
+         "cryptoProperties": {"assetType": "algorithm", "relatedCryptoMaterialProperties": {"size": 384}},
+         "evidence": {"occurrences": [{"location": "package.json"}]}},
+        {"type": "library", "name": "openssl"}]}
+    assert CbomToolsAdapter.parse(bom) == [
+        Record("keys.js", 3, "RSA", None, None),  # pke says nothing about the role
+        Record("handshake.py", 12, "ECDH", "key_establishment"),
+        Record("package.json", None, "EC", None, 384)]  # a manifest occurrence has no line
+
+
+def test_cbom_tools_version_reads_package_json_beside_a_node_script(tmp_path):
+    (tmp_path / "package.json").write_text(json.dumps({"name": "cbom-tools", "version": "0.3.3"}),
+                                           encoding="utf-8")
+    (tmp_path / "cbom-scan.cjs").write_text("", encoding="utf-8")
+    a = CbomToolsAdapter(["node", str(tmp_path / "cbom-scan.cjs")])
+    assert a.version() == "cbom-tools 0.3.3"
+
+
+# `cbom-scan --version` is not a thing: it scans the working directory and prints a BOM.
+# Only the cbom-tools entry point (cli.cjs) is asked, from the command or from PATH, so a
+# scanner resolved as cbom-scan on PATH still reports its version rather than "unknown".
+def test_cbom_tools_version_asks_the_cli_never_cbom_scan(monkeypatch):
+    import shutil
+    import subprocess
+    calls = []
+
+    def fake_run(argv, **kw):
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "cbom-tools 0.3.3\n", "")
+
+    monkeypatch.setattr("shorlist.adapters.cbom_tools.subprocess.run", fake_run)
+    assert CbomToolsAdapter(["cbom-tools"]).version() == "cbom-tools 0.3.3"
+    assert calls == [["cbom-tools", "--version"]]
+
+    calls.clear()
+    monkeypatch.setattr(shutil, "which", lambda name: "/usr/local/bin/cbom-tools" if name == "cbom-tools" else None)
+    a = CbomToolsAdapter(["cbom-scan", "scan"])
+    assert a.version() == "cbom-tools 0.3.3"
+    assert calls == [["/usr/local/bin/cbom-tools", "--version"]]
+
+    # a pinned npx run lives in a temporary tree that shutil.which never sees: ask the same spec
+    calls.clear()
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    a = CbomToolsAdapter(["npx", "--yes", "cbom-tools@0.3.3", "scan"])
+    assert a.version() == "cbom-tools 0.3.3"
+    assert calls == [["npx", "--yes", "cbom-tools@0.3.3", "--version"]]
 
 
 # Semgrep CLI JSON output: results[].check_id, path, start.line
