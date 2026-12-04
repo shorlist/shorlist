@@ -123,7 +123,7 @@ def test_observed_cbom_is_valid_and_neutral():
 
 # ---------------------------------------------------------------- adapters on captured outputs
 def recorded(tool):
-    return {s["id"]: s for s in json.loads((RESULTS / f"{tool}.json").read_text())["rows_scored"]}
+    return {s["id"]: s for s in json.loads((RESULTS / f"{tool}.json").read_text(encoding="utf-8"))["rows_scored"]}
 
 
 @pytest.mark.parametrize("tool", ["sbom-tools", "cyclonedx-cli"])
@@ -135,14 +135,14 @@ def test_adapter_parses_captured_outputs_like_the_recorded_run(tool):
     for f in files:
         rid = f.name.split(".")[0]
         r = ROWS[rid]
-        out = t.parse(f.read_text(), r["declaration"], observed.build(obs_of(rid)))
+        out = t.parse(f.read_text(encoding="utf-8"), r["declaration"], observed.build(obs_of(rid)))
         s = scoring.score(r, out)
         assert s["outcome"] == rec[rid]["outcome"], (rid, s, rec[rid])
 
 
 def test_sbom_tools_combiner_decoy_is_a_false_alarm_from_removed_algorithm_components():
     r = ROWS["SLD-0001"]
-    out = adapters.SbomTools().parse((FIX / "sbom-tools" / "SLD-0001.stdout.txt").read_text(), r["declaration"],
+    out = adapters.SbomTools().parse((FIX / "sbom-tools" / "SLD-0001.stdout.txt").read_text(encoding="utf-8"), r["declaration"],
                                      observed.build(obs_of("SLD-0001")))
     refs = {f["element"]["ref"] for f in out["findings"] if f["category"] == "group"}
     assert refs == {"alg/mlkem768", "alg/x25519", "alg/hybrid"}
@@ -152,7 +152,7 @@ def test_tools_say_nothing_about_tlsgroups_inside_a_paired_component():
     # SLD-0008: declared secp384r1, accepted secp256r1, both inside the paired "TLSv1.3" component
     for tool in ("sbom-tools", "cyclonedx-cli"):
         r = ROWS["SLD-0008"]
-        out = adapters.TOOLS[tool]().parse((FIX / tool / "SLD-0008.stdout.txt").read_text(), r["declaration"],
+        out = adapters.TOOLS[tool]().parse((FIX / tool / "SLD-0008.stdout.txt").read_text(encoding="utf-8"), r["declaration"],
                                            observed.build(obs_of("SLD-0008")))
         assert [f for f in out["findings"] if f["category"] == "group"] == []
 
@@ -191,7 +191,7 @@ def test_extra_findings_and_other_categories():
 
 @pytest.mark.parametrize("tool", ["reference", "sbom-tools", "cyclonedx-cli"])
 def test_recorded_fingerprint_reproduces(tool):
-    res = json.loads((RESULTS / f"{tool}.json").read_text())
+    res = json.loads((RESULTS / f"{tool}.json").read_text(encoding="utf-8"))
     assert res["rows"]["sha256"] == rows.rows_sha256()
     assert scoring.fingerprint(res["rows"]["sha256"], res["generator"]["version"], res["tool"]["version"],
                                res["rows_scored"]) == res["fingerprint"]
@@ -279,7 +279,7 @@ def test_run_carries_the_exposure_label_and_keeps_the_fingerprint():
     assert by["SLD-0026"]["exposure"] == "hides_exposure" and by["SLD-0028"]["forward_secrecy"] is False
     assert all(s["exposure"] in reference.EXPOSURE_LABELS for s in res["rows_scored"] if s["outcome"] != "not_scored")
     assert set(res["by_exposure"]) == set(reference.EXPOSURE_LABELS)
-    rec = json.loads((RESULTS / "reference.json").read_text())
+    rec = json.loads((RESULTS / "reference.json").read_text(encoding="utf-8"))
     assert res["fingerprint"] == rec["fingerprint"]
     assert "By exposure label" in scoring.markdown(res)
 
