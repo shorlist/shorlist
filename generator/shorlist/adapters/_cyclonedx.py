@@ -61,7 +61,16 @@ def component_family(c: dict, aliases: dict[str, str] | None = None) -> str:
     name = c.get("name")
     if aliases and name in aliases:
         return aliases[name]
-    return family(ap.get("algorithmFamily")) or family(name) or str(name or "")
+    # A component name can be more specific than the enumeration. CycloneDX 1.7
+    # has no X25519 or X448 family, so a Curve25519 key-agreement component
+    # declares algorithmFamily=ECDH while its name still says which curve it is.
+    # The name is the finer signal, so it wins; the declared field is the
+    # fallback for components whose name the vocabulary cannot resolve.
+    by_name = family(name)
+    by_field = family(ap.get("algorithmFamily"))
+    if by_name and by_name != by_field:
+        return by_name
+    return by_field or by_name or str(name or "")
 
 
 def component_role(c: dict) -> str | None:
