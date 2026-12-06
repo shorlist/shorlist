@@ -46,7 +46,7 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.4.0"
+  "version": "0.4.1"
  },
  "tool": {
   "name": "sbom-tools",
@@ -1586,10 +1586,10 @@
    "listener": "-"
   }
  ],
- "fingerprint": "62e3a59c3b0601c82a8858b9f4a86995099de2e16c1bde304bfc3800ded7dddc",
+ "fingerprint": "5d41186c4509fe8ce1c3866a10290f584529928710bffd678481d5e42ba38f9b",
  "fingerprint_rule": "sha256(canonical JSON {rows_sha256, generator_version, tool_version, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-12-01T13:46:30Z",
+  "at": "2026-12-06T15:23:10Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },

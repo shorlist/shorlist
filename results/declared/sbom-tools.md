@@ -1,4 +1,4 @@
-**sbom-tools 0.3.0** on the ShorList declaration axis (60 rows, rows sha256 `fd4daaf39186`, fingerprint `62e3a59c3b0601c8`)
+**sbom-tools 0.3.0** on the ShorList declaration axis (60 rows, rows sha256 `fd4daaf39186`, fingerprint `5d41186c4509fe8c`)
 
 Of 33 non-consistent pairs on the ShorList declaration axis, sbom-tools 0.3.0 reproduces 3 verdicts (0 partial); of 25 consistent pairs (20 of them decoys), it raises 12 false alarms. 2 SSH rows are not scored (no_spec_structure, CycloneDX #1162).
 

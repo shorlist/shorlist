@@ -1,7 +1,7 @@
 {
  "result_format": "declared-0.1",
  "axis": "declared",
- "statement": "Of 33 non-consistent pairs on the ShorList declaration axis, shorlist reference comparator 0.4.0 (reference comparator: positive control, not a scanner) reproduces 33 verdicts (0 partial); of 25 consistent pairs (20 of them decoys), it raises 0 false alarms. 2 SSH rows are not scored (no_spec_structure, CycloneDX #1162).",
+ "statement": "Of 33 non-consistent pairs on the ShorList declaration axis, shorlist reference comparator 0.4.1 (reference comparator: positive control, not a scanner) reproduces 33 verdicts (0 partial); of 25 consistent pairs (20 of them decoys), it raises 0 false alarms. 2 SSH rows are not scored (no_spec_structure, CycloneDX #1162).",
  "rows": {
   "n": 60,
   "sha256": "fd4daaf3918662fa15ea80f565d743e18e40b51bcc49c29b5d43b769ea31f2d4",
@@ -46,11 +46,11 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.4.0"
+  "version": "0.4.1"
  },
  "tool": {
   "name": "reference",
-  "version": "shorlist reference comparator 0.4.0",
+  "version": "shorlist reference comparator 0.4.1",
   "image": "-",
   "image_id": "-",
   "command": "in process: shorlist.declared.reference.compare (reference comparator (positive control; not a scanner))"
@@ -1577,10 +1577,10 @@
    "listener": "-"
   }
  ],
- "fingerprint": "2da586d3dc972791f85a2b2668354355462ce06e30bd1c7637af744106a3c053",
+ "fingerprint": "ddacbd41eac16057fb64fa7e4d3de40e598cf1750f8d9b50ceab0eed54a98599",
  "fingerprint_rule": "sha256(canonical JSON {rows_sha256, generator_version, tool_version, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-12-01T13:46:05Z",
+  "at": "2026-12-06T15:21:33Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },
