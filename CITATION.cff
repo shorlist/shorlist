@@ -10,13 +10,13 @@ abstract: >-
   expected detection and a primary source; decoy rows measure false alarms. A generator
   plants each row and scores a scanner's output against it, repeatably.
 type: dataset
-version: 0.4.0
+version: 0.4.1
 authors:
   - family-names: Tenev
     given-names: Stanimir
     affiliation: Elkan Electronic
 license: CC-BY-4.0
-date-released: 2026-12-01
+date-released: 2026-12-06
 keywords:
   - cryptography
   - post-quantum cryptography
