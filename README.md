@@ -6,7 +6,7 @@ post-quantum ones that replace them.**
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23974515.svg)](https://doi.org/10.5281/zenodo.23974515)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
-[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-informational.svg)](VERSION)
+[![Version 0.4.1](https://img.shields.io/badge/version-0.4.1-informational.svg)](VERSION)
 [![Rows: 2121](https://img.shields.io/badge/rows-2121-success.svg)](forms/)
 [![ci](https://github.com/shorlist/shorlist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shorlist/shorlist/actions/workflows/ci.yml)
 
@@ -29,18 +29,18 @@ or loses nothing on the quantum axis for a weak or a defect row.
 
 ```mermaid
 flowchart LR
-    C["ShorList v0.4.0<br/>2121 rows, a primary source on each"] --> Q["quantum<br/>1623 rows (180 decoys)<br/>Shor-vulnerable + post-quantum"]
+    C["ShorList v0.4.1<br/>2121 rows, a primary source on each"] --> Q["quantum<br/>1623 rows (180 decoys)<br/>Shor-vulnerable + post-quantum"]
     C --> W["weak<br/>311 rows (31 decoys)<br/>SHA-1, MD5, 3DES, RSA-1024 …"]
     C --> D["defect<br/>187 rows (25 decoys)<br/>misuse, scored on the CWE"]
 ```
 
-Version **0.4.0** · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
+Version **0.4.1** · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
 (all versions).
 
 **Contents:** [Quick start](#quick-start) · [Use it](#use-it) · [Why](#why) ·
 [The unit of measure](#the-unit-of-measure) · [What it does not measure](#what-it-does-not-measure) ·
 [Scope of v0.4](#scope-of-v04) · [A row](#a-row) · [Running the generator](#running-the-generator) ·
-[Results](#results) · [What changed in 0.4.0](#what-changed-in-040) · [in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
+[Results](#results) · [What changed in 0.4.1](#what-changed-in-041) · [in 0.4.0](#what-changed-in-040) · [in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
 [Conflict of interest](#conflict-of-interest) · [Citing](#citing) · [Licences](#licences)
 
 ## Quick start
@@ -60,9 +60,9 @@ way; see [Running the generator](#running-the-generator) for the full options.
 - **Score your scanner**: write or pick an adapter and run the generator, as in
   [Quick start](#quick-start) and [Adding a scanner](#adding-a-scanner).
 - **Filter to your stack**: run only the rows for your languages and products. *Planned; not
-  in v0.4.0.*
+  in v0.4.1.*
 - **Add it to CI**: a GitHub Action that scores a scanner on every pull request. *Planned; not
-  in v0.4.0.*
+  in v0.4.1.*
 
 ## Why
 
@@ -394,7 +394,10 @@ Results are in [`results/live/`](results/live/).
 ## Results
 
 Measured on ShorList 0.4.0, catalogue sha256 `d047b6a86167b740…`, generator 0.4.0, with the same
-scanner versions as on 0.3.x, on 2026-12-01; cbom-tools 0.3.3 is new. Semgrep and cdxgen were not
+scanner versions as on 0.3.x, on 2026-12-01; cbom-tools 0.3.3 was new then. ShorList 0.4.1 has the
+same rows (same catalogue sha256) and changes only the cbom-tools adapter, so only cbom-tools was
+re-run, on 2026-12-06 with generator 0.4.1 and cbom-tools 0.3.5; its row is that result, in
+[`results/v0.4.1/`](results/v0.4.1/), and every other row is the 0.4.0 result, unchanged. Semgrep and cdxgen were not
 re-run for 0.4.0 (they run on GitHub's runners, see below): their rows are the 0.3.0 results, on
 the 2099 rows of 0.3.0, and are marked so. The 0.3.0 results stay in
 [`results/v0.3.0/`](results/v0.3.0/), the 0.2.0 results in [`results/v0.2.0/`](results/v0.2.0/), the
@@ -419,7 +422,7 @@ are the fairer comparison. Both columns are always given.
 | scanner | quantum: hit / 1443 | without registry rows: hit / 891 | decoys reported as a use / 180 | of them PQC-washing / 8 | parent only | weak: hit / 280 (false alarm / 31) | defect: hit / 162 | result |
 |---|---|---|---|---|---|---|---|---|
 | qrp-mcp 0.44.0 | 1137 | 649 | 34 | 8 | 57 | 247 (0) | 0 | [md](results/v0.4.0/qrp-mcp-0.44.0.md) |
-| cbom-tools 0.3.3 ([Lennonhaha/fibemate-tools](https://github.com/Lennonhaha/fibemate-tools), npm) | 807 | 345 | 4 | 4 | 0 | 130 (0) | 0 | [md](results/v0.4.0/cbom-tools-0.3.3.md) |
+| cbom-tools 0.3.5 ([Lennonhaha/fibemate-tools](https://github.com/Lennonhaha/fibemate-tools), npm), **0.4.1 result** | 893 | 431 | 4 | 4 | 1 | 140 (0) | 0 | [md](results/v0.4.1/cbom-tools-0.3.5.md) |
 | CSNP CryptoScan v1.5.0 | 266 | 207 | 50 | 3 | 139 | 123 (14) | 0 | [md](results/v0.4.0/cryptoscan-1.5.0.md) |
 | qci-pqc 2.3.4.5 ([Quantum-Core-Institute-Inc/qci-pqc-scanner](https://github.com/Quantum-Core-Institute-Inc/qci-pqc-scanner) @3bb2298) | 165 | 152 | 17 | 1 | 4 | 77 (4) | 0 | [md](results/v0.4.0/qci-pqc-2.3.4.5.md) |
 | qscan 1.0.0 ([EthanCratchley/qscan](https://github.com/EthanCratchley/qscan) @8b73799) | 82 | 37 | 16 | 0 | 0 | 54 (4) | 0 | [md](results/v0.4.0/qscan-1.0.0.md) |
@@ -442,13 +445,22 @@ name is in [schema/registries.yaml](#registered-names)): qrp-mcp reports every q
 of the name on 376, cbom-tools on 359, qscan on 18, CryptoScan on 13, qci-pqc on 3. No scanner
 has a `wrong_family` outcome that is another component of the same name.
 
-**cbom-tools 0.3.3** (Apache-2.0; adapter contributed in PR #4) ran from the npm tarball, whose
-sha512 matches the registry's, with `node` inside a `node:22-alpine` container pinned by digest,
-with no network, mounting only the planted trees and the package; the result records the
-command as `node …/cbom-scan.cjs`. On the 1429 positive and 172 decoy rows that 0.3.x had, it
-recognises 807, with 0 wrong families and 0 false alarms; the defensive publication cited under
-[Registered names](#registered-names) reports the same three figures for this version (807,
-4 → 0, 16 → 0), measured by its author.
+**cbom-tools 0.3.5** (Apache-2.0; adapter contributed in PR #4, changed in PR #5, both by
+Lennonhaha) ran from the npm tarball, whose sha512 matches the registry's, with `node` inside a
+`node:22-alpine` container pinned by digest, with no network, mounting only the planted trees and
+the package; the result records the command as `node …/cbom-scan.cjs`. It recognises 893 of 1443,
+reports 4 of 180 decoys as a use (the same four PQC-washing rows as 0.3.3) and has no wrong
+family. Since 0.3.4 the scanner also writes `algorithmFamily`, which for X25519 and X448 is
+`ECDH` (CycloneDX 1.7 has no member for either curve). The 0.4.0 adapter read that field before
+the component name, so on 0.3.5 it gives 850 of 1443, with 43 X25519/X448 rows as wrong
+families; since PR #5 the name wins when it names a different family, and those 43 rows are
+hits. Against 0.3.3 (807, [`results/v0.4.0/`](results/v0.4.0/cbom-tools-0.3.3.md)) 86 more rows
+are hits, 1 is parent only and 10 more weak-axis rows are hits; no row that was a hit stopped
+being one, and the decoys reported are the same four. cbom-tools 0.3.4 is not measured here: its
+author reports that it reads quoted `echo` text in shell files as a use (2 more decoys), fixed in
+0.3.5. On 0.3.3, on the 1429 positive and 172 decoy rows that 0.3.x had, the defensive publication
+cited under [Registered names](#registered-names) reports the same three figures as ShorList 0.4.0
+measured (807, 4 → 0, 16 → 0), measured by its author.
 
 Adapter caveats (unchanged since v0.1, details in each adapter): CryptoScan's `ECC` maps to
 `EC`, so its ECDSA and ECDH rows score `parent only`, and it reports no size; qscan reports
@@ -590,6 +602,22 @@ a fix is proposed in
 [#456](https://github.com/CycloneDX/cyclonedx-dotnet-library/pull/456), still open on 2026-12-01. The declaration adapter reads these fields from the document the tool was given,
 so the scores above do not depend on the loss.
 
+## What changed in 0.4.1
+
+- **cbom-tools adapter** (PR #5, by Lennonhaha): when a component's name and its
+  `algorithmFamily` name different families, the name wins; the field remains the fallback for
+  names the vocabulary cannot resolve. CycloneDX 1.7 has no X25519 or X448 family, so the field
+  says `ECDH` for both curves while the name says which one.
+- **Results**: cbom-tools re-measured with **0.3.5** and the new adapter, in
+  [`results/v0.4.1/`](results/v0.4.1/): 893 of 1443 recognised (807 with 0.3.3 in 0.4.0), 4 of
+  180 decoys reported as a use (the same four), 0 wrong families, 140 of 280 on the weak axis
+  (130). With the 0.4.0 adapter, 0.3.5 gives 850 of 1443 and 43 X25519/X448 rows as wrong
+  families; the adapter change turns exactly those 43 into hits. The other scanners' results are
+  unchanged and were not re-run.
+- **Rows**: none added or changed (catalogue sha256 `d047b6a8…`, as in 0.4.0).
+- **Version** 0.4.1 for the catalogue and the generator; the generator version is part of every
+  fingerprint.
+
 ## What changed in 0.4.0
 
 - **22 rows** (2099 → 2121), all on the quantum axis:
@@ -687,7 +715,7 @@ from people with no tie to Elkan Electronic are explicitly sought.
 
 See [`CITATION.cff`](CITATION.cff).
 
-> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.4.0, 2026.
+> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.4.1, 2026.
 > Zenodo. https://doi.org/10.5281/zenodo.23974515
 
 ## Licences
