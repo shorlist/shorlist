@@ -614,7 +614,9 @@ so the scores above do not depend on the loss.
   180 decoys reported as a use (the same four), 0 wrong families, 140 of 280 on the weak axis
   (130). With the 0.4.0 adapter, 0.3.5 gives 850 of 1443 and 43 X25519/X448 rows as wrong
   families; the adapter change turns exactly those 43 into hits. The other scanners' results are
-  the 0.4.0 results and were not re-run, nor were the network results. The declaration results
+  the 0.4.0 results and were not re-run, nor were the network results; qscan and CipherIQ, whose
+  output also carries `algorithmFamily`, were re-scored with generator
+  0.4.1 as a check, and every outcome is the same. The declaration results
   were re-run, because the generator version is part of their fingerprint; every outcome is
   unchanged.
 - **Rows**: none added or changed (catalogue sha256 `d047b6a8…`, as in 0.4.0).
