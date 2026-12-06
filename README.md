@@ -395,9 +395,10 @@ Results are in [`results/live/`](results/live/).
 
 Measured on ShorList 0.4.0, catalogue sha256 `d047b6a86167b740…`, generator 0.4.0, with the same
 scanner versions as on 0.3.x, on 2026-12-01; cbom-tools 0.3.3 was new then. ShorList 0.4.1 has the
-same rows (same catalogue sha256) and changes only the cbom-tools adapter, so only cbom-tools was
+same rows (same catalogue sha256) and changes how the shared CycloneDX reader picks a family when
+the component name and `algorithmFamily` disagree (PR #5, made for cbom-tools); only cbom-tools was
 re-run, on 2026-12-06 with generator 0.4.1 and cbom-tools 0.3.5; its row is that result, in
-[`results/v0.4.1/`](results/v0.4.1/), and every other row is the 0.4.0 result, unchanged. Semgrep and cdxgen were not
+[`results/v0.4.1/`](results/v0.4.1/), and every other row is the 0.4.0 result as published then. Semgrep and cdxgen were not
 re-run for 0.4.0 (they run on GitHub's runners, see below): their rows are the 0.3.0 results, on
 the 2099 rows of 0.3.0, and are marked so. The 0.3.0 results stay in
 [`results/v0.3.0/`](results/v0.3.0/), the 0.2.0 results in [`results/v0.2.0/`](results/v0.2.0/), the
@@ -450,15 +451,14 @@ Lennonhaha) ran from the npm tarball, whose sha512 matches the registry's, with 
 `node:22-alpine` container pinned by digest, with no network, mounting only the planted trees and
 the package; the result records the command as `node …/cbom-scan.cjs`. It recognises 893 of 1443,
 reports 4 of 180 decoys as a use (the same four PQC-washing rows as 0.3.3) and has no wrong
-family. Since 0.3.4 the scanner also writes `algorithmFamily`, which for X25519 and X448 is
+family. Unlike 0.3.3, cbom-tools 0.3.5 writes `algorithmFamily`, which for X25519 and X448 is
 `ECDH` (CycloneDX 1.7 has no member for either curve). The 0.4.0 adapter read that field before
 the component name, so on 0.3.5 it gives 850 of 1443, with 43 X25519/X448 rows as wrong
 families; since PR #5 the name wins when it names a different family, and those 43 rows are
 hits. Against 0.3.3 (807, [`results/v0.4.0/`](results/v0.4.0/cbom-tools-0.3.3.md)) 86 more rows
 are hits, 1 is parent only and 10 more weak-axis rows are hits; no row that was a hit stopped
 being one, and the decoys reported are the same four. cbom-tools 0.3.4 is not measured here: its
-author reports that it reads quoted `echo` text in shell files as a use (2 more decoys), fixed in
-0.3.5. On 0.3.3, on the 1429 positive and 172 decoy rows that 0.3.x had, the defensive publication
+changelog says it read quoted `echo` text in shell files as a use, fixed in 0.3.5. On 0.3.3, on the 1429 positive and 172 decoy rows that 0.3.x had, the defensive publication
 cited under [Registered names](#registered-names) reports the same three figures as ShorList 0.4.0
 measured (807, 4 → 0, 16 → 0), measured by its author.
 
@@ -604,7 +604,8 @@ so the scores above do not depend on the loss.
 
 ## What changed in 0.4.1
 
-- **cbom-tools adapter** (PR #5, by Lennonhaha): when a component's name and its
+- **cbom-tools adapter** (PR #5, by Lennonhaha; the change is in the CycloneDX reader the
+  adapters share): when a component's name and its
   `algorithmFamily` name different families, the name wins; the field remains the fallback for
   names the vocabulary cannot resolve. CycloneDX 1.7 has no X25519 or X448 family, so the field
   says `ECDH` for both curves while the name says which one.
@@ -613,7 +614,9 @@ so the scores above do not depend on the loss.
   180 decoys reported as a use (the same four), 0 wrong families, 140 of 280 on the weak axis
   (130). With the 0.4.0 adapter, 0.3.5 gives 850 of 1443 and 43 X25519/X448 rows as wrong
   families; the adapter change turns exactly those 43 into hits. The other scanners' results are
-  unchanged and were not re-run.
+  the 0.4.0 results and were not re-run, nor were the network results. The declaration results
+  were re-run, because the generator version is part of their fingerprint; every outcome is
+  unchanged.
 - **Rows**: none added or changed (catalogue sha256 `d047b6a8…`, as in 0.4.0).
 - **Version** 0.4.1 for the catalogue and the generator; the generator version is part of every
   fingerprint.
