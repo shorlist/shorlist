@@ -1,0 +1,36 @@
+id: "candidate"
+title: "liboqs 0.7: OQS_SIG_new(OQS_SIG_alg_rainbow_III_classic)"
+family: "Rainbow"
+parameter_set: "Rainbow-III-Classic"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "C / liboqs 0.7.2"
+negative: false
+literal: "    OQS_SIG *sig = OQS_SIG_new(OQS_SIG_alg_rainbow_III_classic);"
+context_filename: "main.c"
+context_template: |
+  #include <oqs/oqs.h>
+
+  int main(void)
+  {
+      OQS_SIG *sig = OQS_SIG_new(OQS_SIG_alg_rainbow_III_classic);
+      OQS_SIG_free(sig);
+      return 0;
+  }
+expected:
+  family: "Rainbow"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/open-quantum-safe/liboqs/blob/0.7.2/src/sig/sig.h"
+    section: "algorithm identifiers"
+    read_at: "2026-12-08"
+    quote: "#define OQS_SIG_alg_rainbow_III_classic \"Rainbow-III-Classic\""
+  - url: "https://eprint.iacr.org/2022/214"
+    section: "W. Beullens, Breaking Rainbow Takes a Weekend on a Laptop, abstract"
+    read_at: "2026-12-08"
+    quote: "our attack returns the corresponding secret key after on average 53 hours (one weekend) of computation time on a standard laptop"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "Not a row: Rainbow, a multivariate signature broken by a classical key-recovery attack (Beullens 2022, ePrint 2022/214), is not in families.yaml. It would belong on the weak axis as a broken post-quantum candidate; that needs a family (and an anchor) decision before it can enter forms/. liboqs 0.8.0 no longer has Rainbow (src/sig/sig.h at tag 0.8.0)."
