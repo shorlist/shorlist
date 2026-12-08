@@ -385,7 +385,7 @@ def check(filename: str, text: str) -> tuple[str, str]:
         if not shutil.which(tool[0]):
             return _csharp(text)
         return _run(tool, text, filename[filename.rindex("."):])
-    if filename.endswith((".kt", ".swift")):
+    if filename.endswith((".kt", ".swift", ".sol")):
         return _csharp(text)
     if filename.endswith((".yaml", ".yml")):
         return _yaml(text)
