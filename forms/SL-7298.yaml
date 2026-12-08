@@ -1,0 +1,35 @@
+id: "SL-7298"
+title: "Fabric CA client config: csr.keyrequest ecdsa size 384"
+family: "ECDSA"
+parameter_set: "P-384"
+role: "signature"
+form_kind: "config_value"
+language_or_product: "Hyperledger Fabric CA 1.5 / fabric-ca-client-config.yaml"
+negative: false
+literal: "    size: 384"
+context_filename: "fabric-ca-client-config.yaml"
+context_template: |
+  csr:
+    cn: admin
+    keyrequest:
+      algo: ecdsa
+      size: 384
+    hosts:
+      - peer0.org1.example.com
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 384
+source:
+  - url: "https://github.com/hyperledger/fabric-ca/blob/v1.5.23/cmd/fabric-ca-client/command/config.go"
+    section: "default fabric-ca-client-config.yaml, csr.keyrequest"
+    read_at: "2026-12-08"
+    quote: "#     size - size of key to generate (ecdsa: 256 or 384, mldsa: 44, 65 or 87)"
+  - url: "https://github.com/hyperledger/fabric-ca/blob/v1.5.23/docs/source/users-guide.rst"
+    section: "Algorithms and key sizes"
+    read_at: "2026-12-08"
+    quote: "| 384    | secp384r1    | ecdsa-with-SHA384     |"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The literal is the size line; algo: ecdsa on the line above sets what the size means."
