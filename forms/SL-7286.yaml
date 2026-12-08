@@ -1,0 +1,40 @@
+id: "SL-7286"
+title: "ffjavascript: buildBn128() (snarkjs curve)"
+family: "EC"
+parameter_set: "bn254"
+role: "both"
+form_kind: "api_call"
+language_or_product: "JavaScript / ffjavascript (snarkjs)"
+negative: false
+literal: "    const bn128 = await buildBn128();"
+context_filename: "curve.js"
+context_template: |
+  const { buildBn128 } = require('ffjavascript');
+
+  async function main() {
+      const bn128 = await buildBn128();
+      return bn128;
+  }
+
+  main();
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/iden3/ffjavascript/blob/aaaa04f9beac9fa6a3fbfe28db3a555678631e51/main.js"
+    section: "exports"
+    read_at: "2026-12-08"
+    quote: "export {default as buildBn128} from \"./src/bn128.js\";"
+  - url: "https://github.com/iden3/ffjavascript/blob/aaaa04f9beac9fa6a3fbfe28db3a555678631e51/src/bn128.js"
+    section: "buildBn128: curve parameters"
+    read_at: "2026-12-08"
+    quote: "q: Scalar.e(\"21888242871839275222246405745257275088696311157297823662689037894645226208583\"),"
+  - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/curves/bn254/src/lib.rs"
+    section: "crate documentation: base field of BN254"
+    read_at: "2026-12-08"
+    quote: "21888242871839275222246405745257275088696311157297823662689037894645226208583"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The base field modulus q in buildBn128 is that of BN254 (arkworks ark-bn254). BN254 (alt_bn128, bn128, bn256) is a pairing-friendly Barreto-Naehrig curve: Shor's algorithm breaks its discrete logarithm like any elliptic curve, so it is scored as EC. Its classical strength below 128 bits (arkworks ark-bn254: \"does not satisfy the 128-bit security level anymore\"; gnark-crypto: \"estimated 103-bit level\") is not scored: the vocabulary has no pairing family and no standard that disallows the curve is anchored yet."

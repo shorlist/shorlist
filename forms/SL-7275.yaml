@@ -1,0 +1,31 @@
+id: "SL-7275"
+title: "ethers: ethers.Wallet.createRandom() (secp256k1 key)"
+family: "EC"
+parameter_set: "secp256k1"
+role: "both"
+form_kind: "api_call"
+language_or_product: "JavaScript / ethers 6"
+negative: false
+literal: "const wallet = ethers.Wallet.createRandom();"
+context_filename: "wallet.js"
+context_template: |
+  const { ethers } = require('ethers');
+
+  const wallet = ethers.Wallet.createRandom();
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/wallet.ts"
+    section: "class Wallet: static createRandom()"
+    read_at: "2026-12-08"
+    quote: "static createRandom(provider?: null | Provider): HDNodeWallet {"
+  - url: "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/signing-key.ts"
+    section: "SigningKey: the curve it uses"
+    read_at: "2026-12-08"
+    quote: "import { secp256k1 } from \"@noble/curves/secp256k1\";"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "An ethers Wallet holds a SigningKey, and SigningKey works only on secp256k1 (signing and computeSharedSecret), so the call pins the curve though the line does not name it, like a named platform constant. Key generation does not pin the role: EC."

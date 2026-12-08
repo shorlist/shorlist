@@ -1,0 +1,36 @@
+id: "SL-7278"
+title: "Solidity: ecrecover (ECDSA secp256k1 signer recovery)"
+family: "ECDSA"
+parameter_set: "secp256k1"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Solidity 0.8 / EVM precompile 0x01"
+negative: false
+literal: "        return ecrecover(hash, v, r, s);"
+context_filename: "Verify.sol"
+context_template: |
+  // SPDX-License-Identifier: MIT
+  pragma solidity ^0.8.20;
+
+  contract Verify {
+      function signer(bytes32 hash, uint8 v, bytes32 r, bytes32 s) external pure returns (address) {
+          return ecrecover(hash, v, r, s);
+      }
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/ethereum/solidity/blob/2f47aa1075cdaa2225d8162773bc0328dd403f1f/docs/units-and-global-variables.rst"
+    section: "Mathematical and Cryptographic Functions: ecrecover"
+    read_at: "2026-12-08"
+    quote: "The function parameters correspond to ECDSA values of the signature:"
+  - url: "https://github.com/ethereum/execution-specs/blob/05a99ac9a75818255482e6bf9aafd541c9a241f0/src/ethereum/forks/prague/vm/precompiled_contracts/ecrecover.py"
+    section: "Ethereum execution specification (Prague): the ECRECOVER precompile"
+    read_at: "2026-12-08"
+    quote: "public_key = secp256k1_recover(r, s, v - U256(27), message_hash)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "ecrecover verifies an ECDSA signature over secp256k1 by recovering the signer's address."

@@ -1,0 +1,37 @@
+id: "SL-7285"
+title: "arkworks: ark_bn254::G1Affine::generator()"
+family: "EC"
+parameter_set: "bn254"
+role: "both"
+form_kind: "api_call"
+language_or_product: "Rust / ark-bn254 (arkworks)"
+negative: false
+literal: "    let g1 = ark_bn254::G1Affine::generator();"
+context_filename: "main.rs"
+context_template: |
+  use ark_ec::AffineRepr;
+
+  fn main() {
+      let g1 = ark_bn254::G1Affine::generator();
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/curves/bn254/src/curves/mod.rs"
+    section: "type aliases"
+    read_at: "2026-12-08"
+    quote: "pub type G1Affine = bn::G1Affine<Config>;"
+  - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/curves/bn254/src/lib.rs"
+    section: "crate documentation"
+    read_at: "2026-12-08"
+    quote: "This library implements the BN254 curve"
+  - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/ec/src/lib.rs"
+    section: "trait AffineRepr"
+    read_at: "2026-12-08"
+    quote: "fn generator() -> Self;"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "BN254 (alt_bn128, bn128, bn256) is a pairing-friendly Barreto-Naehrig curve: Shor's algorithm breaks its discrete logarithm like any elliptic curve, so it is scored as EC. Its classical strength below 128 bits (arkworks ark-bn254: \"does not satisfy the 128-bit security level anymore\"; gnark-crypto: \"estimated 103-bit level\") is not scored: the vocabulary has no pairing family and no standard that disallows the curve is anchored yet."
