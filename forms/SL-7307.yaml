@@ -1,0 +1,47 @@
+id: "SL-7307"
+title: "mbed TLS: X.509 profile with rsa_min_bitlen = 1024"
+family: "RSA"
+parameter_set: "1024"
+role: "both"
+form_kind: "api_call"
+language_or_product: "C / Mbed TLS 3.6"
+negative: false
+literal: "my_profile.rsa_min_bitlen = 1024;"
+context_filename: "profile.c"
+context_template: |
+  #include "mbedtls/ssl.h"
+  #include "mbedtls/x509_crt.h"
+
+  static mbedtls_x509_crt_profile my_profile;
+
+  void set_profile(mbedtls_ssl_config *conf)
+  {
+      my_profile = mbedtls_x509_crt_profile_default;
+      my_profile.rsa_min_bitlen = 1024;
+      mbedtls_ssl_conf_cert_profile(conf, &my_profile);
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: 1024
+weakness:
+  status: "legacy_use"
+  anchor: "NIST SP 800-131A Rev. 2, Section 3 (Table 2), digital signature verification"
+  quote: "Key lengths providing less than 112 bits of security that were previously specified in FIPS 186 are allowed for legacy use when verifying digital signatures."
+source:
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/x509_crt.h"
+    section: "struct mbedtls_x509_crt_profile"
+    read_at: "2026-12-12"
+    quote: "uint32_t rsa_min_bitlen; /**< Minimum size for RSA keys */"
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/x509_crt.h"
+    section: "mbedtls_x509_crt_profile, usage comment"
+    read_at: "2026-12-12"
+    quote: "my_profile.rsa_min_bitlen = 3072;"
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/ssl.h"
+    section: "mbedtls_ssl_conf_cert_profile"
+    read_at: "2026-12-12"
+    quote: "void mbedtls_ssl_conf_cert_profile(mbedtls_ssl_config *conf,"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A floor, not a key: the line makes the library accept peer and certificate RSA keys of 1024 bits and up. Weak axis with status legacy_use, the softest reading of SP 800-131A (verifying an RSA-1024 signature). The same floor also admits RSA-1024 for key transport, which SP 800-131A Table 5 (SP 800-56B, len(n) < 2048) disallows. Same floor as libiec61850's `minKeyLengthInBits = 1024` (hal/tls/mbedtls3/tls_mbedtls.c), where the line itself does not name RSA."

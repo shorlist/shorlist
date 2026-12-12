@@ -1,0 +1,33 @@
+id: "SL-7303"
+title: "Decoy: OpenSSL built with Configure no-slh-dsa"
+family: "SLH-DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "cli"
+language_or_product: "OpenSSL 3.6 build (Configure)"
+negative: true
+decoy_class: "switch_off"
+literal: "./Configure no-slh-dsa linux-x86_64"
+context_filename: "build.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  ./Configure no-slh-dsa linux-x86_64
+  make
+expected:
+  family: "SLH-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-slh-dsa"
+    read_at: "2026-12-12"
+    quote: "Disable Stateless Hash Based Digital Signature Standard support."
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-{algorithm}"
+    read_at: "2026-12-12"
+    quote: "Build without support for the specified algorithm."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "`no-slh-dsa` leaves SLH-DSA out of the library that is built: the opposite of a use. Filed as switch_off (a feature the build would have on by default is turned off); INSTALL.md: \"if feature `xxxx` is enabled by default then `no-xxxx` is documented\". Found in google/longfellow-zk (android.sh, ios.sh: `./Configure no-ml-dsa no-ml-kem no-slh-dsa no-rc4 ...`)."

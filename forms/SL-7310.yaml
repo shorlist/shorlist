@@ -1,0 +1,39 @@
+id: "SL-7310"
+title: "Go: GODEBUG=rsa1024min=0 re-enables RSA keys below 1024 bits"
+family: "RSA"
+parameter_set: null
+role: "both"
+form_kind: "config_value"
+language_or_product: "Go / crypto/rsa (GODEBUG)"
+negative: false
+literal: "export GODEBUG=rsa1024min=0"
+context_filename: "run.sh"
+context_template: |
+  #!/bin/sh
+  export GODEBUG=rsa1024min=0
+  exec ./server
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "NIST SP 800-131A Rev. 2, Section 3 (Table 2), digital signature verification"
+  quote: "the verification of signatures that used key lengths less than these lower bounds shall be regarded as having unacceptable risks."
+source:
+  - url: "https://github.com/golang/go/blob/go1.25.14/src/crypto/rsa/rsa.go"
+    section: "package doc: Minimum key size"
+    read_at: "2026-12-12"
+    quote: "The rsa1024min=0 GODEBUG setting suppresses this error, but we recommend"
+  - url: "https://github.com/golang/go/blob/go1.25.14/src/crypto/rsa/rsa.go"
+    section: "rsa1024min"
+    read_at: "2026-12-12"
+    quote: "// rsa1024min is a GODEBUG that re-enables weak RSA keys if set to \"0\"."
+  - url: "https://github.com/golang/go/blob/go1.25.14/doc/godebug.md"
+    section: "Go 1.24"
+    read_at: "2026-12-12"
+    quote: "Using `rsa1024min=0` restores the Go 1.23 behavior."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A floor removed, not a key: with rsa1024min=0, crypto/rsa accepts keys below 1024 bits again (rsa.go: \"Such keys are insecure and should not be used.\"). The line names no size, so size is undetermined. Same shape as SL-0028 (GODEBUG in a start script)."

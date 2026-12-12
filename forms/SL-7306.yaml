@@ -1,0 +1,37 @@
+id: "SL-7306"
+title: "Decoy: OpenSSL built with Configure no-rc4"
+family: "RC4"
+parameter_set: null
+role: "n.a."
+form_kind: "cli"
+language_or_product: "OpenSSL 3.6 build (Configure)"
+negative: true
+decoy_class: "switch_off"
+literal: "./Configure no-rc4 linux-x86_64"
+context_filename: "build.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  ./Configure no-rc4 linux-x86_64
+  make
+expected:
+  family: "RC4"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "RFC 7465, Section 2"
+  quote: "TLS servers MUST NOT select an RC4 cipher suite when a TLS client sends such a cipher suite in the ClientHello message."
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-{algorithm}"
+    read_at: "2026-12-12"
+    quote: "ml-kem|ocb|poly1305|rc2|rc4|rmd160|scrypt|"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-{algorithm}"
+    read_at: "2026-12-12"
+    quote: "Build without support for the specified algorithm."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "`no-rc4` leaves RC4 out of the library that is built: the opposite of a use. Filed as switch_off (a feature the build would have on by default is turned off); INSTALL.md: \"if feature `xxxx` is enabled by default then `no-xxxx` is documented\". Found in google/longfellow-zk (android.sh, ios.sh: `./Configure no-ml-dsa no-ml-kem no-slh-dsa no-rc4 ...`). Weak axis: RC4 is classically weak, so the decoy carries `weakness` like the other RC4 decoys."

@@ -1,0 +1,38 @@
+id: "SL-7309"
+title: "wolfSSL user_settings.h: #define WOLFSSL_MIN_RSA_BITS 1024"
+family: "RSA"
+parameter_set: "1024"
+role: "both"
+form_kind: "config_value"
+language_or_product: "C / wolfSSL 5.8 (user_settings.h)"
+negative: false
+literal: "#define WOLFSSL_MIN_RSA_BITS 1024"
+context_filename: "user_settings.h"
+context_template: |
+  #ifndef USER_SETTINGS_H
+  #define USER_SETTINGS_H
+
+  #define WOLFSSL_MIN_RSA_BITS 1024
+
+  #endif
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: 1024
+weakness:
+  status: "legacy_use"
+  anchor: "NIST SP 800-131A Rev. 2, Section 3 (Table 2), digital signature verification"
+  quote: "Key lengths providing less than 112 bits of security that were previously specified in FIPS 186 are allowed for legacy use when verifying digital signatures."
+source:
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/wolfssl/internal.h"
+    section: "minimum RSA key size"
+    read_at: "2026-12-12"
+    quote: "/* set minimum RSA key size allowed */"
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/wolfssl/internal.h"
+    section: "minimum RSA key size, default branch"
+    read_at: "2026-12-12"
+    quote: "#define WOLFSSL_MIN_RSA_BITS 1024"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A floor, not a key: the line makes the library accept peer and certificate RSA keys of 1024 bits and up. Weak axis with status legacy_use, the softest reading of SP 800-131A (verifying an RSA-1024 signature). The same floor also admits RSA-1024 for key transport, which SP 800-131A Table 5 (SP 800-56B, len(n) < 2048) disallows. 1024 is also wolfSSL's default when neither WOLFSSL_HARDEN_TLS nor WOLFSSL_MAX_STRENGTH is defined (internal.h); the row is the explicit setting."
