@@ -1,0 +1,48 @@
+id: "SL-7319"
+title: "Laravel .env: APP_KEY=base64:... committed with the code"
+family: "AES"
+parameter_set: null
+role: "encryption"
+form_kind: "config_value"
+language_or_product: "PHP / Laravel 12 (.env)"
+negative: false
+row_kind: "defect"
+literal: "APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+context_filename: ".env"
+context_template: |
+  APP_NAME=Laravel
+  APP_ENV=production
+  APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+  APP_DEBUG=false
+right_template: |
+  APP_NAME=Laravel
+  APP_ENV=production
+  APP_KEY=
+  APP_DEBUG=false
+expected:
+  family: "AES"
+  role: "encryption"
+  size: 256
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/config/app.php"
+    section: "Encryption Key"
+    read_at: "2026-12-12"
+    quote: "'cipher' => 'AES-256-CBC',"
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/config/app.php"
+    section: "Encryption Key"
+    read_at: "2026-12-12"
+    quote: "'key' => env('APP_KEY'),"
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/.env.example"
+    section: ".env.example"
+    read_at: "2026-12-12"
+    quote: "APP_KEY="
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "APP_KEY is the AES-256-CBC key config/app.php reads (`'key' => env('APP_KEY')`). The defect is the .env with the key in it, kept with the code; the fixed file is the shipped .env.example shape, with the key left empty. Key value is synthetic (32 bytes). Rewritten in place before publication (it was the literal in config/app.php)."

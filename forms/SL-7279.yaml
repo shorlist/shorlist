@@ -1,0 +1,28 @@
+id: "SL-7279"
+title: "Decoy: secp256k1 named in a Python comment, no use"
+family: "EC"
+parameter_set: "secp256k1"
+role: "n.a."
+form_kind: "curve_name"
+language_or_product: "Python / any"
+negative: true
+decoy_class: "comment"
+literal: "    # secp256k1 signing moved to the wallet service; nothing is signed here"
+context_filename: "wallet_client.py"
+context_template: |
+  def wallet_url():
+      # secp256k1 signing moved to the wallet service; nothing is signed here
+      return "https://wallet.internal/sign"
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/ofek/coincurve/blob/2d11b1160c75ae8fd94fe8fe3f226aec176bf9bf/README.md"
+    section: "README: secp256k1 as the name of a curve"
+    read_at: "2026-12-08"
+    quote: "for operations on the elliptic curve [secp256k1]"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A comment that names the curve; the file imports nothing and creates no key."

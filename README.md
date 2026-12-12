@@ -314,8 +314,8 @@ Node `node --check`, PHP `php -l`, Ruby `ruby -c`, shell `sh -n`, YAML/JSON load
 line-shape check for nginx, Apache, `sshd_config`, strongSwan, FortiOS, Cisco IOS, MikroTik
 `.rsc`, `postgresql.conf`, OpenSSL `.cnf`, PEM, `authorized_keys`, `known_hosts` and
 `java.security`; XML is parsed with Python's `ElementTree`, and SPIRE `server.conf` /
-`agent.conf` get the string and bracket check used for Terraform `*.tf`. C#, Kotlin and
-Swift get only a balanced-brace check. See
+`agent.conf` get the string and bracket check used for Terraform `*.tf`. C#, Kotlin,
+Swift and Solidity get only a balanced-brace check. See
 [`generator/shorlist/parsecheck.py`](generator/shorlist/parsecheck.py).
 
 **Repeatability.** Every result carries the catalogue version and **catalogue sha256**

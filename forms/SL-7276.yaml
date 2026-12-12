@@ -1,0 +1,32 @@
+id: "SL-7276"
+title: "RustCrypto k256: k256::ecdsa::SigningKey::random"
+family: "ECDSA"
+parameter_set: "secp256k1"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Rust / k256 0.13"
+negative: false
+literal: "let signing_key = k256::ecdsa::SigningKey::random(&mut OsRng);"
+context_filename: "main.rs"
+context_template: |
+  use rand_core::OsRng;
+
+  fn main() {
+      let signing_key = k256::ecdsa::SigningKey::random(&mut OsRng);
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/RustCrypto/elliptic-curves/blob/k256/v0.13.4/k256/src/ecdsa.rs"
+    section: "module ecdsa: Signing/Verification Example"
+    read_at: "2026-12-08"
+    quote: "let signing_key = SigningKey::random(&mut OsRng);"
+  - url: "https://github.com/RustCrypto/elliptic-curves/blob/k256/v0.13.4/k256/src/ecdsa.rs"
+    section: "module ecdsa: documentation"
+    read_at: "2026-12-08"
+    quote: "ECDSA/secp256k1 signing and"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"

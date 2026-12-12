@@ -1,0 +1,27 @@
+id: "SL-7274"
+title: "noble-curves: secp256k1.keygen()"
+family: "EC"
+parameter_set: "secp256k1"
+role: "both"
+form_kind: "api_call"
+language_or_product: "JavaScript / @noble/curves 2"
+negative: false
+literal: "const { secretKey, publicKey } = secp256k1.keygen();"
+context_filename: "keys.js"
+context_template: |
+  const { secp256k1 } = require('@noble/curves/secp256k1.js');
+
+  const { secretKey, publicKey } = secp256k1.keygen();
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://github.com/paulmillr/noble-curves/blob/5220e380e5ae5ec84f6d9f4291906e671f09fc26/README.md"
+    section: "Usage: secp256k1"
+    read_at: "2026-12-08"
+    quote: "const { secretKey, publicKey } = secp256k1.keygen();"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A library that works only on secp256k1 and does both signatures and key agreement; key generation does not pin the role, so the family is EC, as for the dependency rows of the same libraries. The README imports with ESM `import`; the template uses require(), as the other Node rows do, so that `node --check` reads it as CommonJS."

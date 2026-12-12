@@ -1,0 +1,33 @@
+id: "SL-7304"
+title: "Decoy: OpenSSL built with Configure no-dsa"
+family: "DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "cli"
+language_or_product: "OpenSSL 3.6 build (Configure)"
+negative: true
+decoy_class: "switch_off"
+literal: "./Configure no-dsa linux-x86_64"
+context_filename: "build.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  ./Configure no-dsa linux-x86_64
+  make
+expected:
+  family: "DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-{algorithm}"
+    read_at: "2026-12-12"
+    quote: "des|dh|dsa|ecdh|ecdsa|idea|md4|mdc2|ml-dsa|"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/INSTALL.md"
+    section: "Enable and Disable Features: no-{algorithm}"
+    read_at: "2026-12-12"
+    quote: "Build without support for the specified algorithm."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "`no-dsa` leaves DSA out of the library that is built: the opposite of a use. Filed as switch_off (a feature the build would have on by default is turned off); INSTALL.md: \"if feature `xxxx` is enabled by default then `no-xxxx` is documented\". Found in google/longfellow-zk (android.sh, ios.sh: `./Configure no-ml-dsa no-ml-kem no-slh-dsa no-rc4 ...`)."

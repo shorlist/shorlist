@@ -1,0 +1,43 @@
+id: "SL-7308"
+title: "wolfSSL: wolfSSL_CTX_SetMinRsaKey_Sz(ctx, 1024)"
+family: "RSA"
+parameter_set: "1024"
+role: "both"
+form_kind: "api_call"
+language_or_product: "C / wolfSSL 5.8"
+negative: false
+literal: "wolfSSL_CTX_SetMinRsaKey_Sz(ctx, 1024);"
+context_filename: "tls.c"
+context_template: |
+  #include <wolfssl/options.h>
+  #include <wolfssl/ssl.h>
+
+  WOLFSSL_CTX *make_ctx(void)
+  {
+      WOLFSSL_CTX *ctx = wolfSSL_CTX_new(wolfTLSv1_2_client_method());
+      if (ctx == NULL)
+          return NULL;
+      wolfSSL_CTX_SetMinRsaKey_Sz(ctx, 1024);
+      return ctx;
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: 1024
+weakness:
+  status: "legacy_use"
+  anchor: "NIST SP 800-131A Rev. 2, Section 3 (Table 2), digital signature verification"
+  quote: "Key lengths providing less than 112 bits of security that were previously specified in FIPS 186 are allowed for legacy use when verifying digital signatures."
+source:
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/doc/dox_comments/header_files/ssl.h"
+    section: "wolfSSL_CTX_SetMinRsaKey_Sz"
+    read_at: "2026-12-12"
+    quote: "\\brief Sets the minimum RSA key size in both the WOLFSSL_CTX structure"
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/wolfssl/ssl.h"
+    section: "wolfSSL_CTX_SetMinRsaKey_Sz declaration"
+    read_at: "2026-12-12"
+    quote: "wolfSSL_CTX_SetMinRsaKey_Sz"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A floor, not a key: the line makes the library accept peer and certificate RSA keys of 1024 bits and up. Weak axis with status legacy_use, the softest reading of SP 800-131A (verifying an RSA-1024 signature). The same floor also admits RSA-1024 for key transport, which SP 800-131A Table 5 (SP 800-56B, len(n) < 2048) disallows. Not the same as the Java decoys SL-0021/SL-3586 (`jdk.*.disabledAlgorithms=... RSA keySize < 1024`): a disabledAlgorithms constraint names what is refused (a ban list), a minimum-key-size setting names what is accepted."

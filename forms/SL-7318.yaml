@@ -1,0 +1,48 @@
+id: "SL-7318"
+title: "Rails config/secrets.yml: secret_key_base written in clear"
+family: "PBKDF2"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Ruby / Rails 7.1 (config/secrets.yml)"
+negative: false
+row_kind: "defect"
+literal: "  secret_key_base: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+context_filename: "secrets.yml"
+context_template: |
+  production:
+    secret_key_base: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+right_template: |
+  production:
+    secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+expected:
+  family: "PBKDF2"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application/configuration.rb"
+    section: "Configuration#paths: config/secrets"
+    read_at: "2026-12-12"
+    quote: "paths.add \"config/secrets\", with: \"config\", glob: \"secrets.yml{,.enc}\""
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application.rb"
+    section: "Rails::Application#secret_key_base"
+    read_at: "2026-12-12"
+    quote: "then +credentials.secret_key_base+, and finally +secrets.secret_key_base+."
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application.rb"
+    section: "Rails::Application#secret_key_base"
+    read_at: "2026-12-12"
+    quote: "The secret_key_base is used as the input secret to the application's key generator"
+  - url: "https://github.com/rails/rails/blob/v7.1.6/activesupport/lib/active_support/key_generator.rb"
+    section: "ActiveSupport::KeyGenerator"
+    read_at: "2026-12-12"
+    quote: "KeyGenerator is a simple wrapper around OpenSSL's implementation of PBKDF2."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "secret_key_base is the input secret from which Rails derives (PBKDF2) the keys of signed and encrypted cookies and message verifiers; the family is the derivation it feeds. Rails 7.1 still reads config/secrets.yml (deprecated there, removed in 7.2: railties CHANGELOG 7.2.0, \"Remove deprecated `Rails.application.secrets`.\"), so the row is for applications on 7.1 or earlier and for the file left in a repository. The fixed file takes the value from the environment through ERB. Planted as secrets.yml (in an application: config/secrets.yml). Key value is synthetic. Rewritten in place before publication (it was config.secret_key_base in production.rb)."

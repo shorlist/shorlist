@@ -1,0 +1,42 @@
+id: "SL-7282"
+title: "Solidity: staticcall to precompile 0x08 (alt_bn128 pairing check)"
+family: "EC"
+parameter_set: "bn254"
+role: "both"
+form_kind: "api_call"
+language_or_product: "Solidity 0.8 / EVM precompile 0x08"
+negative: false
+literal: "        assembly { ok := staticcall(gas(), 0x08, input, 384, out, 0x20) }"
+context_filename: "Pairing.sol"
+context_template: |
+  // SPDX-License-Identifier: MIT
+  pragma solidity ^0.8.20;
+
+  contract Pairing {
+      function check(uint256[12] memory input) internal view returns (bool ok) {
+          uint256[1] memory out;
+          assembly { ok := staticcall(gas(), 0x08, input, 384, out, 0x20) }
+          ok = ok && out[0] == 1;
+      }
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/ethereum/EIPs/blob/32f754e11941d58dc8768e84c05d4ba19a22b4c8/EIPS/eip-197.md"
+    section: "EIP-197: Specification"
+    read_at: "2026-12-08"
+    quote: "Address: 0x8"
+  - url: "https://github.com/ethereum/EIPs/blob/32f754e11941d58dc8768e84c05d4ba19a22b4c8/EIPS/eip-197.md"
+    section: "EIP-197: title"
+    read_at: "2026-12-08"
+    quote: "Precompiled contracts for optimal ate pairing check on the elliptic curve alt_bn128"
+  - url: "https://github.com/ethereum/execution-specs/blob/05a99ac9a75818255482e6bf9aafd541c9a241f0/src/ethereum/forks/prague/vm/precompiled_contracts/__init__.py"
+    section: "Ethereum execution specification (Prague): precompile addresses"
+    read_at: "2026-12-08"
+    quote: "ALT_BN128_PAIRING_CHECK_ADDRESS = hex_to_address(\"0x08\")"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The address 0x08 is the curve's pairing check: a fixed platform constant, like a named constant, though the line does not spell the curve. BN254 (alt_bn128, bn128, bn256) is a pairing-friendly Barreto-Naehrig curve: Shor's algorithm breaks its discrete logarithm like any elliptic curve, so it is scored as EC. Its classical strength below 128 bits (arkworks ark-bn254: \"does not satisfy the 128-bit security level anymore\"; gnark-crypto: \"estimated 103-bit level\") is not scored: the vocabulary has no pairing family and no standard that disallows the curve is anchored yet."

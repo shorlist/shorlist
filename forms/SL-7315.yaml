@@ -1,0 +1,40 @@
+id: "SL-7315"
+title: "IEEE 2030.5 (EPRI client): CIPHER_LIST \"ECDHE-ECDSA-AES128-CCM8\""
+family: "ECDH"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "IEEE 2030.5 / EPRI IEEE-2030.5-Client (OpenSSL)"
+negative: false
+literal: "#define CIPHER_LIST \"ECDHE-ECDSA-AES128-CCM8\""
+context_filename: "openssl.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  #define CIPHER_LIST "ECDHE-ECDSA-AES128-CCM8"
+
+  int set_ciphers(SSL_CTX *ssl_ctx)
+  {
+      return SSL_CTX_set_cipher_list(ssl_ctx, CIPHER_LIST);
+  }
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/epri-dev/IEEE-2030.5-Client/blob/505ee47d9c3ed43ce63087198d09f77338da627d/openssl.c"
+    section: "openssl.c, CIPHER_LIST"
+    read_at: "2026-12-12"
+    quote: "#define CIPHER_LIST \"ECDHE-ECDSA-AES128-CCM8\""
+  - url: "https://github.com/epri-dev/IEEE-2030.5-Client/blob/505ee47d9c3ed43ce63087198d09f77338da627d/cipher_suite.md"
+    section: "OpenSSL Cipher Suite"
+    read_at: "2026-12-12"
+    quote: "The 2030.5 protocol requires the cipher suite TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man1/openssl-ciphers.pod.in"
+    section: "AES CCM cipher suites from RFC 6655"
+    read_at: "2026-12-12"
+    quote: "TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 ECDHE-ECDSA-AES128-CCM8"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "The OpenSSL name of the one suite IEEE 2030.5 requires. Scored on the key exchange (ECDH), as the TLS cipher-suite rows are; the suite also fixes ECDSA. The curve (P-256 in IEEE 2030.5) is not on the line, so size is undetermined. IEEE 2030.5 itself is paywalled; the source is EPRI's client."

@@ -1,0 +1,39 @@
+id: "SL-7299"
+title: "Fabric CA client config: csr.keyrequest algo mldsa"
+family: "ML-DSA"
+parameter_set: "65"
+role: "signature"
+form_kind: "config_value"
+language_or_product: "Hyperledger Fabric CA 1.5.23 / fabric-ca-client-config.yaml"
+negative: false
+literal: "    algo: mldsa"
+context_filename: "fabric-ca-client-config.yaml"
+context_template: |
+  csr:
+    cn: admin
+    keyrequest:
+      algo: mldsa
+      size: 65
+    hosts:
+      - peer0.org1.example.com
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/hyperledger/fabric-ca/blob/v1.5.23/cmd/fabric-ca-client/command/config.go"
+    section: "default fabric-ca-client-config.yaml, csr.keyrequest"
+    read_at: "2026-12-08"
+    quote: "#     algo - key generation algorithm to use (ecdsa or mldsa)"
+  - url: "https://github.com/hyperledger/fabric-ca/blob/v1.5.23/cmd/fabric-ca-client/command/config.go"
+    section: "default fabric-ca-client-config.yaml, csr.keyrequest"
+    read_at: "2026-12-08"
+    quote: "#     size - size of key to generate (ecdsa: 256 or 384, mldsa: 44, 65 or 87)"
+  - url: "https://github.com/hyperledger/fabric-ca/blob/v1.5.23/docs/source/users-guide.rst"
+    section: "Algorithms and key sizes"
+    read_at: "2026-12-08"
+    quote: "ML-DSA is selected with the algorithm ``mldsa``. The size is the ML-DSA"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "ML-DSA came with Fabric CA 1.5.23 (2026-12-07). The parameter set (65) is on the line below the literal."

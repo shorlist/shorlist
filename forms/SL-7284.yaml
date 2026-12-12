@@ -1,0 +1,36 @@
+id: "SL-7284"
+title: "gnark-crypto: bn254.Generators()"
+family: "EC"
+parameter_set: "bn254"
+role: "both"
+form_kind: "api_call"
+language_or_product: "Go / gnark-crypto"
+negative: false
+literal: "\t_, _, g1, g2 := bn254.Generators()"
+context_filename: "main.go"
+context_template: |
+  package main
+
+  import "github.com/consensys/gnark-crypto/ecc/bn254"
+
+  func main() {
+  	_, _, g1, g2 := bn254.Generators()
+  	_, _ = g1, g2
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/Consensys/gnark-crypto/blob/ab8d0bc4707b1dd0e20811be12807f269fdd3628/ecc/bn254/bn254.go"
+    section: "func Generators"
+    read_at: "2026-12-08"
+    quote: "func Generators() (g1Jac G1Jac, g2Jac G2Jac, g1Aff G1Affine, g2Aff G2Affine) {"
+  - url: "https://github.com/Consensys/gnark-crypto/blob/ab8d0bc4707b1dd0e20811be12807f269fdd3628/ecc/bn254/bn254.go"
+    section: "package comment"
+    read_at: "2026-12-08"
+    quote: "Ethereum pre-compiles as altbn128."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "BN254 (alt_bn128, bn128, bn256) is a pairing-friendly Barreto-Naehrig curve: Shor's algorithm breaks its discrete logarithm like any elliptic curve, so it is scored as EC. Its classical strength below 128 bits (arkworks ark-bn254: \"does not satisfy the 128-bit security level anymore\"; gnark-crypto: \"estimated 103-bit level\") is not scored: the vocabulary has no pairing family and no standard that disallows the curve is anchored yet."

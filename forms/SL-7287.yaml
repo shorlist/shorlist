@@ -1,0 +1,29 @@
+id: "SL-7287"
+title: "Decoy: BN254 named in a Go comment, no use"
+family: "EC"
+parameter_set: "bn254"
+role: "n.a."
+form_kind: "curve_name"
+language_or_product: "Go / any"
+negative: true
+decoy_class: "comment"
+literal: "// BN254 (alt_bn128) proofs are no longer accepted; see the migration note."
+context_filename: "main.go"
+context_template: |
+  package main
+
+  // BN254 (alt_bn128) proofs are no longer accepted; see the migration note.
+  func main() {}
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/curves/bn254/src/lib.rs"
+    section: "crate documentation"
+    read_at: "2026-12-08"
+    quote: "This library implements the BN254 curve"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A comment that names the curve; the file imports nothing."

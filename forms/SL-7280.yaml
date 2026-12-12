@@ -1,0 +1,26 @@
+id: "SL-7280"
+title: "Decoy: secp256k1 in a log string, no use"
+family: "EC"
+parameter_set: "secp256k1"
+role: "n.a."
+form_kind: "curve_name"
+language_or_product: "JavaScript / Node"
+negative: true
+decoy_class: "log_string"
+literal: "console.log('secp256k1 keys are not handled by this service');"
+context_filename: "status.js"
+context_template: |
+  console.log('secp256k1 keys are not handled by this service');
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/paulmillr/noble-curves/blob/5220e380e5ae5ec84f6d9f4291906e671f09fc26/README.md"
+    section: "Usage: secp256k1 as the name of a curve"
+    read_at: "2026-12-08"
+    quote: "import { secp256k1 } from '@noble/curves/secp256k1.js';"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A log message that names the curve; the file loads no library and creates no key."

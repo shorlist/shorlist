@@ -1,0 +1,37 @@
+id: "SL-7314"
+title: "DLMS/COSEM (Gurux Python): ciphering.securitySuite = SecuritySuite.SUITE_1"
+family: "ECDH"
+parameter_set: "P-256"
+role: "key_establishment"
+form_kind: "registry_id"
+language_or_product: "DLMS/COSEM / Gurux.DLMS.Python"
+negative: false
+literal: "client.ciphering.securitySuite = SecuritySuite.SUITE_1"
+context_filename: "meter.py"
+context_template: |
+  from gurux_dlms.objects.enums import SecuritySuite
+
+
+  def use_suite_1(client):
+      client.ciphering.securitySuite = SecuritySuite.SUITE_1
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: 256
+source:
+  - url: "https://github.com/Gurux/Gurux.DLMS.Python/blob/90f9a96198f564b04686ad4d7835ab41abdb206d/Gurux.DLMS.python/gurux_dlms/objects/enums/SecuritySuite.py"
+    section: "SecuritySuite.SUITE_1"
+    read_at: "2026-12-12"
+    quote: "# ECDH-ECDSAAES-GCM-128SHA-256."
+  - url: "https://github.com/Gurux/Gurux.DLMS.Python/blob/90f9a96198f564b04686ad4d7835ab41abdb206d/Gurux.DLMS.python/gurux_dlms/objects/enums/SecuritySuite.py"
+    section: "SecuritySuite.SUITE_1"
+    read_at: "2026-12-12"
+    quote: "# ECDSA P-256 ciphering is used."
+  - url: "https://github.com/Gurux/Gurux.DLMS.Python/blob/90f9a96198f564b04686ad4d7835ab41abdb206d/Gurux.DLMS.Client.Example.python/GXSettings.py"
+    section: "client example, option -V"
+    read_at: "2026-12-12"
+    quote: "self.client.ciphering.securitySuite = SecuritySuite.SUITE_1"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A DLMS/COSEM security suite pins its algorithms (Gurux SecuritySuite.py). Scored on the key-agreement half (ECDH), as the TLS cipher-suite rows are (e.g. SL-0466); the suite also fixes ECDSA P-256 for signatures. The DLMS standard itself (Blue/Green Book) is paywalled; the source is the Gurux library's own definition of the suite."

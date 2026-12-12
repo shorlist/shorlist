@@ -1,0 +1,55 @@
+id: "SL-7320"
+title: "OpenSSL: SSL_CTX_set_options(ctx, SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION)"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / OpenSSL 3.6"
+negative: false
+row_kind: "defect"
+literal: "SSL_CTX_set_options(ctx, SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION);"
+context_filename: "server.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  SSL_CTX *server_ctx(void)
+  {
+      SSL_CTX *ctx = SSL_CTX_new(TLS_server_method());
+      if (ctx == NULL)
+          return NULL;
+      SSL_CTX_set_options(ctx, SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION);
+      return ctx;
+  }
+right_template: |
+  #include <openssl/ssl.h>
+
+  SSL_CTX *server_ctx(void)
+  {
+      SSL_CTX *ctx = SSL_CTX_new(TLS_server_method());
+      if (ctx == NULL)
+          return NULL;
+      return ctx;
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-757"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/757.html"
+    section: "CWE-757 Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade'): Description"
+    read_at: "2026-12-12"
+    quote: "but it does not select the strongest algorithm that is available to both parties."
+  - url: "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2009-3555"
+    section: "CVE-2009-3555: description"
+    read_at: "2026-12-12"
+    quote: "does not properly associate renegotiation handshakes with an existing connection"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man3/SSL_CTX_set_options.pod"
+    section: "SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION"
+    read_at: "2026-12-12"
+    quote: "Allow legacy insecure renegotiation between OpenSSL and unpatched clients or servers."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "CWE-757: the setting lets the handshake fall back to the unprotected legacy renegotiation of CVE-2009-3555 when the secure one (RFC 5746) is available. NVD maps the CVE to CWE-295 (primary) and CWE-300 (CISA-ADP, which MITRE marks DISCOURAGED); neither describes the setting. No earlier defect row covers renegotiation (grep 'renegot' over forms/ gave none), so no CWE was already in use for it. "
