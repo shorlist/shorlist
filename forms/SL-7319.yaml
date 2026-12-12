@@ -1,0 +1,54 @@
+id: "SL-7319"
+title: "Laravel config/app.php: 'key' as a literal instead of env('APP_KEY')"
+family: "AES"
+parameter_set: null
+role: "encryption"
+form_kind: "config_value"
+language_or_product: "PHP / Laravel 12 (config/app.php)"
+negative: false
+row_kind: "defect"
+literal: "'key' => 'base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',"
+context_filename: "app.php"
+context_template: |
+  <?php
+
+  return [
+
+      'cipher' => 'AES-256-CBC',
+
+      'key' => 'base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',
+
+  ];
+right_template: |
+  <?php
+
+  return [
+
+      'cipher' => 'AES-256-CBC',
+
+      'key' => env('APP_KEY'),
+
+  ];
+expected:
+  family: "AES"
+  role: "encryption"
+  size: 256
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/config/app.php"
+    section: "Encryption Key"
+    read_at: "2026-12-12"
+    quote: "'cipher' => 'AES-256-CBC',"
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/config/app.php"
+    section: "Encryption Key"
+    read_at: "2026-12-12"
+    quote: "'key' => env('APP_KEY'),"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "The fixed file is the shipped config/app.php, which reads the key from the environment (APP_KEY in .env). The literal is a 32-byte key (AES-256-CBC, the cipher on the line above); the value is synthetic. Planted as app.php (in an application: config/app.php)."

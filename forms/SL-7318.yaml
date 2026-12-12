@@ -1,0 +1,46 @@
+id: "SL-7318"
+title: "Rails: config.secret_key_base as a string literal"
+family: "PBKDF2"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Ruby / Rails 8.1 (config/environments/production.rb)"
+negative: false
+row_kind: "defect"
+literal: "config.secret_key_base = \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\""
+context_filename: "production.rb"
+context_template: |
+  Rails.application.configure do
+    config.secret_key_base = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  end
+right_template: |
+  Rails.application.configure do
+    config.secret_key_base = ENV.fetch("SECRET_KEY_BASE")
+  end
+expected:
+  family: "PBKDF2"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/rails/rails/blob/v8.1.4/railties/lib/rails/application.rb"
+    section: "Rails::Application#secret_key_base"
+    read_at: "2026-12-12"
+    quote: "The secret_key_base is used as the input secret to the application's key generator"
+  - url: "https://github.com/rails/rails/blob/v8.1.4/activesupport/lib/active_support/key_generator.rb"
+    section: "ActiveSupport::KeyGenerator"
+    read_at: "2026-12-12"
+    quote: "KeyGenerator is a simple wrapper around OpenSSL's implementation of PBKDF2."
+  - url: "https://github.com/rails/rails/blob/v8.1.4/railties/lib/rails/application/configuration.rb"
+    section: "Configuration#secret_key_base="
+    read_at: "2026-12-12"
+    quote: "def secret_key_base=(new_secret_key_base)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "secret_key_base is the input secret from which Rails derives (PBKDF2) the keys of signed and encrypted cookies and message verifiers; the family is the derivation it feeds. Key value is synthetic. Planted as production.rb (in an application: config/environments/production.rb). The older spelling, `secret_key_base:` in config/secrets.yml, is not read since Rails 7.2 (railties CHANGELOG 7.2.0: \"Remove deprecated `Rails.application.secrets`.\"), so this row uses the current one."
