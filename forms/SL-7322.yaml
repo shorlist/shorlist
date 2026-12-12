@@ -1,0 +1,47 @@
+id: "SL-7322"
+title: "Apache mod_ssl: SSLInsecureRenegotiation on"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Apache httpd 2.4 (mod_ssl)"
+negative: false
+row_kind: "defect"
+literal: "SSLInsecureRenegotiation on"
+context_filename: "httpd.conf"
+context_template: |
+  <VirtualHost *:443>
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/server.crt
+    SSLCertificateKeyFile /etc/ssl/server.key
+    SSLInsecureRenegotiation on
+  </VirtualHost>
+right_template: |
+  <VirtualHost *:443>
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/server.crt
+    SSLCertificateKeyFile /etc/ssl/server.key
+  </VirtualHost>
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-757"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/757.html"
+    section: "CWE-757 Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade'): Description"
+    read_at: "2026-12-12"
+    quote: "but it does not select the strongest algorithm that is available to both parties."
+  - url: "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2009-3555"
+    section: "CVE-2009-3555: description"
+    read_at: "2026-12-12"
+    quote: "does not properly associate renegotiation handshakes with an existing connection"
+  - url: "https://github.com/apache/httpd/blob/2.4.72/docs/manual/mod/mod_ssl.xml"
+    section: "SSLInsecureRenegotiation"
+    read_at: "2026-12-12"
+    quote: "renegotiation will be allowed with old (unpatched) clients, albeit insecurely."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "CWE-757: the setting lets the handshake fall back to the unprotected legacy renegotiation of CVE-2009-3555 when the secure one (RFC 5746) is available. NVD maps the CVE to CWE-295 (primary) and CWE-300 (CISA-ADP, which MITRE marks DISCOURAGED); neither describes the setting. No earlier defect row covers renegotiation (grep 'renegot' over forms/ gave none), so no CWE was already in use for it. "

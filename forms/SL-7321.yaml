@@ -1,0 +1,52 @@
+id: "SL-7321"
+title: "Mbed TLS: mbedtls_ssl_conf_legacy_renegotiation(..., MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION)"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / Mbed TLS 3.6"
+negative: false
+row_kind: "defect"
+literal: "mbedtls_ssl_conf_legacy_renegotiation(conf, MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION);"
+context_filename: "conf.c"
+context_template: |
+  #include "mbedtls/ssl.h"
+
+  void tune(mbedtls_ssl_config *conf)
+  {
+      mbedtls_ssl_conf_legacy_renegotiation(conf, MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION);
+  }
+right_template: |
+  #include "mbedtls/ssl.h"
+
+  void tune(mbedtls_ssl_config *conf)
+  {
+      mbedtls_ssl_conf_legacy_renegotiation(conf, MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION);
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-757"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/757.html"
+    section: "CWE-757 Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade'): Description"
+    read_at: "2026-12-12"
+    quote: "but it does not select the strongest algorithm that is available to both parties."
+  - url: "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2009-3555"
+    section: "CVE-2009-3555: description"
+    read_at: "2026-12-12"
+    quote: "does not properly associate renegotiation handshakes with an existing connection"
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/ssl.h"
+    section: "mbedtls_ssl_conf_legacy_renegotiation"
+    read_at: "2026-12-12"
+    quote: "MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION allows renegotiations"
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/ssl.h"
+    section: "mbedtls_ssl_conf_legacy_renegotiation"
+    read_at: "2026-12-12"
+    quote: "(Most interoperable and least secure option)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "CWE-757: the setting lets the handshake fall back to the unprotected legacy renegotiation of CVE-2009-3555 when the secure one (RFC 5746) is available. NVD maps the CVE to CWE-295 (primary) and CWE-300 (CISA-ADP, which MITRE marks DISCOURAGED); neither describes the setting. No earlier defect row covers renegotiation (grep 'renegot' over forms/ gave none), so no CWE was already in use for it. Found in libiec61850 (hal/tls/mbedtls3/tls_mbedtls.c), the IEC 61850 / 62351-3 stack."
