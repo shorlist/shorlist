@@ -1,0 +1,40 @@
+id: "SL-7313"
+title: "DLMS/COSEM (Gurux C): Security Setup object with securitySuite = DLMS_SECURITY_SUITE_V1"
+family: "ECDH"
+parameter_set: "P-256"
+role: "key_establishment"
+form_kind: "registry_id"
+language_or_product: "DLMS/COSEM / GuruxDLMS.c (server)"
+negative: false
+literal: "securitySetupHighEcdsa.securitySuite = DLMS_SECURITY_SUITE_V1;"
+context_filename: "server.c"
+context_template: |
+  #include "gxobjects.h"
+
+  static gxSecuritySetup securitySetupHighEcdsa;
+
+  void init_security_setup(void)
+  {
+      securitySetupHighEcdsa.securitySuite = DLMS_SECURITY_SUITE_V1;
+  }
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: 256
+source:
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/development/include/enums.h"
+    section: "DLMS_SECURITY_SUITE"
+    read_at: "2026-12-12"
+    quote: "AES-GCM-128 authenticated encryption, ECDSA P-256 digital signature, ECDH P-256 key agreement, SHA-256 hash, V.44 compression and AES-128 key wrap."
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/development/include/gxobjects.h"
+    section: "gxSecuritySetup: securitySuite"
+    read_at: "2026-12-12"
+    quote: "Suites 1 and 2 support digital signatures and key agreement in addition to authenticated"
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/GuruxDLMSServerExample/src/exampleserver.c"
+    section: "Security Setup object for HIGH_ECDSA"
+    read_at: "2026-12-12"
+    quote: "securitySetupHighEcdsa.securitySuite = DLMS_SECURITY_SUITE_V1;"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "The server side: suite 1 set on a Security Setup (IC 64) object; the line is verbatim from the Gurux server example, whose object serves ECDSA (HIGH_ECDSA) authentication. Scored on ECDH like the other suite rows (SL-7311, SL-7312, SL-7314): the constant, not the variable name, pins the algorithms, and suite 1 also fixes ECDSA P-256. The DLMS standard itself is paywalled; the source is Gurux's definition."
