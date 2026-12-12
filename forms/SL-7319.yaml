@@ -1,34 +1,24 @@
 id: "SL-7319"
-title: "Laravel config/app.php: 'key' as a literal instead of env('APP_KEY')"
+title: "Laravel .env: APP_KEY=base64:... committed with the code"
 family: "AES"
 parameter_set: null
 role: "encryption"
 form_kind: "config_value"
-language_or_product: "PHP / Laravel 12 (config/app.php)"
+language_or_product: "PHP / Laravel 12 (.env)"
 negative: false
 row_kind: "defect"
-literal: "'key' => 'base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',"
-context_filename: "app.php"
+literal: "APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+context_filename: ".env"
 context_template: |
-  <?php
-
-  return [
-
-      'cipher' => 'AES-256-CBC',
-
-      'key' => 'base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',
-
-  ];
+  APP_NAME=Laravel
+  APP_ENV=production
+  APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+  APP_DEBUG=false
 right_template: |
-  <?php
-
-  return [
-
-      'cipher' => 'AES-256-CBC',
-
-      'key' => env('APP_KEY'),
-
-  ];
+  APP_NAME=Laravel
+  APP_ENV=production
+  APP_KEY=
+  APP_DEBUG=false
 expected:
   family: "AES"
   role: "encryption"
@@ -48,7 +38,11 @@ source:
     section: "Encryption Key"
     read_at: "2026-12-12"
     quote: "'key' => env('APP_KEY'),"
+  - url: "https://github.com/laravel/laravel/blob/v12.12.2/.env.example"
+    section: ".env.example"
+    read_at: "2026-12-12"
+    quote: "APP_KEY="
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-12"
-notes: "The fixed file is the shipped config/app.php, which reads the key from the environment (APP_KEY in .env). The literal is a 32-byte key (AES-256-CBC, the cipher on the line above); the value is synthetic. Planted as app.php (in an application: config/app.php)."
+notes: "APP_KEY is the AES-256-CBC key config/app.php reads (`'key' => env('APP_KEY')`). The defect is the .env with the key in it, kept with the code; the fixed file is the shipped .env.example shape, with the key left empty. Key value is synthetic (32 bytes). Rewritten in place before publication (it was the literal in config/app.php)."

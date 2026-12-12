@@ -1,22 +1,20 @@
 id: "SL-7318"
-title: "Rails: config.secret_key_base as a string literal"
+title: "Rails config/secrets.yml: secret_key_base written in clear"
 family: "PBKDF2"
 parameter_set: null
 role: "n.a."
 form_kind: "config_value"
-language_or_product: "Ruby / Rails 8.1 (config/environments/production.rb)"
+language_or_product: "Ruby / Rails 7.1 (config/secrets.yml)"
 negative: false
 row_kind: "defect"
-literal: "config.secret_key_base = \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\""
-context_filename: "production.rb"
+literal: "  secret_key_base: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+context_filename: "secrets.yml"
 context_template: |
-  Rails.application.configure do
-    config.secret_key_base = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-  end
+  production:
+    secret_key_base: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 right_template: |
-  Rails.application.configure do
-    config.secret_key_base = ENV.fetch("SECRET_KEY_BASE")
-  end
+  production:
+    secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
 expected:
   family: "PBKDF2"
   role: "undetermined"
@@ -28,19 +26,23 @@ source:
     section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
     read_at: "2026-12-12"
     quote: "The product uses a hard-coded, unchangeable cryptographic key."
-  - url: "https://github.com/rails/rails/blob/v8.1.4/railties/lib/rails/application.rb"
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application/configuration.rb"
+    section: "Configuration#paths: config/secrets"
+    read_at: "2026-12-12"
+    quote: "paths.add \"config/secrets\", with: \"config\", glob: \"secrets.yml{,.enc}\""
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application.rb"
+    section: "Rails::Application#secret_key_base"
+    read_at: "2026-12-12"
+    quote: "then +credentials.secret_key_base+, and finally +secrets.secret_key_base+."
+  - url: "https://github.com/rails/rails/blob/v7.1.6/railties/lib/rails/application.rb"
     section: "Rails::Application#secret_key_base"
     read_at: "2026-12-12"
     quote: "The secret_key_base is used as the input secret to the application's key generator"
-  - url: "https://github.com/rails/rails/blob/v8.1.4/activesupport/lib/active_support/key_generator.rb"
+  - url: "https://github.com/rails/rails/blob/v7.1.6/activesupport/lib/active_support/key_generator.rb"
     section: "ActiveSupport::KeyGenerator"
     read_at: "2026-12-12"
     quote: "KeyGenerator is a simple wrapper around OpenSSL's implementation of PBKDF2."
-  - url: "https://github.com/rails/rails/blob/v8.1.4/railties/lib/rails/application/configuration.rb"
-    section: "Configuration#secret_key_base="
-    read_at: "2026-12-12"
-    quote: "def secret_key_base=(new_secret_key_base)"
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-12"
-notes: "secret_key_base is the input secret from which Rails derives (PBKDF2) the keys of signed and encrypted cookies and message verifiers; the family is the derivation it feeds. Key value is synthetic. Planted as production.rb (in an application: config/environments/production.rb). The older spelling, `secret_key_base:` in config/secrets.yml, is not read since Rails 7.2 (railties CHANGELOG 7.2.0: \"Remove deprecated `Rails.application.secrets`.\"), so this row uses the current one."
+notes: "secret_key_base is the input secret from which Rails derives (PBKDF2) the keys of signed and encrypted cookies and message verifiers; the family is the derivation it feeds. Rails 7.1 still reads config/secrets.yml (deprecated there, removed in 7.2: railties CHANGELOG 7.2.0, \"Remove deprecated `Rails.application.secrets`.\"), so the row is for applications on 7.1 or earlier and for the file left in a repository. The fixed file takes the value from the environment through ERB. Planted as secrets.yml (in an application: config/secrets.yml). Key value is synthetic. Rewritten in place before publication (it was config.secret_key_base in production.rb)."
