@@ -36,4 +36,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-12"
-notes: "A floor removed, not a key: with rsa1024min=0, crypto/rsa accepts keys below 1024 bits again (rsa.go: \"Such keys are insecure and should not be used.\"). The line names no size, so size is undetermined. Same shape as SL-0028 (GODEBUG in a start script)."
+notes: "A floor removed, not a key: with rsa1024min=0, crypto/rsa accepts keys below 1024 bits again (rsa.go: \"Such keys are insecure and should not be used.\"). The line names no size, so size is undetermined. Same shape as SL-0028 (GODEBUG in a start script). Unlike the Java ban-list decoys (SL-0021/SL-3586), which name what is refused, this setting widens what is accepted."
