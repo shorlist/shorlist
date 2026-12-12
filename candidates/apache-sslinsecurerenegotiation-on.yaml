@@ -1,0 +1,44 @@
+id: "candidate"
+title: "Apache mod_ssl: SSLInsecureRenegotiation on"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Apache httpd 2.4 (mod_ssl)"
+negative: false
+row_kind: "defect"
+literal: "SSLInsecureRenegotiation on"
+context_filename: "httpd.conf"
+context_template: |
+  <VirtualHost *:443>
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/server.crt
+    SSLCertificateKeyFile /etc/ssl/server.key
+    SSLInsecureRenegotiation on
+  </VirtualHost>
+right_template: |
+  <VirtualHost *:443>
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/server.crt
+    SSLCertificateKeyFile /etc/ssl/server.key
+  </VirtualHost>
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-295"
+source:
+  - url: "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2009-3555"
+    section: "CVE-2009-3555: description"
+    read_at: "2026-12-12"
+    quote: "does not properly associate renegotiation handshakes with an existing connection"
+  - url: "https://github.com/apache/httpd/blob/2.4.72/docs/manual/mod/mod_ssl.xml"
+    section: "SSLInsecureRenegotiation"
+    read_at: "2026-12-12"
+    quote: "renegotiation will be allowed with old (unpatched) clients, albeit insecurely."
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+candidate_reason: "Waiting for a CWE. The defect is clear (RFC 5746 / CVE-2009-3555), the CWE is not: NVD's primary mapping of CVE-2009-3555 is CWE-295 (certificate validation, which does not describe this flaw), the secondary (CISA-ADP) is CWE-300, which MITRE marks DISCOURAGED for mapping. Root-cause candidates are CWE-327 (risky protocol, as the TLS 1.0 rows) or CWE-757. `defect.cwe` below is NVD's primary mapping, as a placeholder."
+notes: "Checked against the source; only the CWE is undecided."

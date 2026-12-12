@@ -1,0 +1,53 @@
+id: "candidate"
+title: "ASP.NET web.config: <machineKey> with literal validationKey and decryptionKey"
+family: "HMAC"
+parameter_set: null
+role: "mac"
+form_kind: "config_value"
+language_or_product: "ASP.NET (web.config, system.web/machineKey)"
+negative: false
+row_kind: "defect"
+literal: "<machineKey validationKey=\"0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF\" decryptionKey=\"FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210\" validation=\"HMACSHA256\" decryption=\"AES\" />"
+context_filename: "web.config"
+context_template: |
+  <?xml version="1.0" encoding="utf-8"?>
+  <configuration>
+    <system.web>
+      <machineKey validationKey="0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF" decryptionKey="FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210" validation="HMACSHA256" decryption="AES" />
+    </system.web>
+  </configuration>
+right_template: |
+  <?xml version="1.0" encoding="utf-8"?>
+  <configuration>
+    <system.web>
+      <machineKey validationKey="AutoGenerate,IsolateApps" decryptionKey="AutoGenerate,IsolateApps" validation="HMACSHA256" decryption="AES" />
+    </system.web>
+  </configuration>
+expected:
+  family: "HMAC"
+  role: "mac"
+  size: "undetermined"
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/w8h3skw9(v=vs.100)"
+    section: "machineKey Element: validationKey and decryptionKey, value key value"
+    read_at: "2026-12-12"
+    quote: "Specifies a manually assigned key."
+  - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/w8h3skw9(v=vs.100)"
+    section: "machineKey Element: validationKey and decryptionKey, value AutoGenerate, IsolateApps"
+    read_at: "2026-12-12"
+    quote: "Specifies that the key is automatically generated. This is the default value."
+  - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/w8h3skw9(v=vs.100)"
+    section: "machineKey Element: decryptionKey"
+    read_at: "2026-12-12"
+    quote: "Specifies the key that is used to encrypt and decrypt data or the process by which the key is generated."
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+candidate_reason: "Planted as web.config, the only name IIS reads, and ShorList's parsecheck has no check for that name (it picks XML by extension; adding one means a README line, frozen in this batch). Planting it as Web.config.xml to pass the check would change the result: qrp-mcp 0.58.0 finds the key only in a file named web.config. Sources checked; becomes a row when parsecheck knows web.config."
+notes: "The fixed file is the documented default (AutoGenerate,IsolateApps), which is not an embedded key. validationKey keys HMACSHA256 (scored); decryptionKey on the same line keys AES and is the same defect. A leaked machineKey lets an attacker forge view state and forms-authentication tickets (IIS2Bleed). Key values are synthetic."
