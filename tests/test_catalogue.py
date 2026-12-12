@@ -185,6 +185,10 @@ def test_catalogue_hash_is_stable_and_content_sensitive(tmp_path):
     ("Cargo.toml", "[dependencies]\nrsa = \"0.10.0\"\n", True),
     ("Verify.sol", "pragma solidity ^0.8.20;\n\ncontract V {\n    // }\n    function f() external {}\n}\n", True),
     ("Verify.sol", "pragma solidity ^0.8.20;\n\ncontract V {\n    function f() external {}\n", False),
+    ("web.config", "<configuration><system.web /></configuration>\n", True),
+    ("web.config", "<configuration><system.web></configuration>\n", False),
+    (".env", "# app\nAPP_ENV=production\nAPP_KEY=\n", True),
+    (".env", "APP_KEY base64:x\n", False),
     ("Cargo.toml", "[dependencies\nrsa = \"0.10.0\"\n", sys.version_info < (3, 11)),
 ])
 def test_parsecheck_rejects_broken_templates(name, text, ok):

@@ -24,6 +24,8 @@
 | nginx.conf, *.conf   | balanced braces; every statement ends in ';', '{' or '}'  |
 | sshd_config          | each line is 'Keyword value', Keyword alphabetic           |
 | java.security        | each line is a comment or key=value                       |
+| .env                 | each line is a comment or KEY=value (dotenv)              |
+| web.config           | as *.xml (ASP.NET / IIS configuration)                    |
 | *.yaml, *.yml        | yaml.safe_load; the document must be a mapping            |
 | *.json               | json.loads; the document must be an object or an array    |
 | *.xml                | xml.etree.ElementTree parses it                           |
@@ -376,6 +378,10 @@ def check(filename: str, text: str) -> tuple[str, str]:
         return _properties(text)
     if filename in ("server.conf", "agent.conf"):
         return _hcl(text)
+    if filename == "web.config":
+        return _xml(text)
+    if filename == ".env":
+        return _properties(text)
     if filename == "nginx.conf" or filename.endswith(".conf"):
         return _nginx(text)
     if filename == "java.security":
