@@ -18,6 +18,10 @@ expected:
   family: "EC"
   role: "undetermined"
   size: "undetermined"
+weakness:
+  status: "deprecated"
+  anchor: "arkworks ark-bn254 (algebra @722284b), curves/bn254/src/lib.rs, crate documentation, #CAUTION"
+  quote: "This curve does not satisfy the 128-bit security level anymore."
 source:
   - url: "https://github.com/arkworks-rs/algebra/blob/722284bc16aaf3eae2c49a28840477745b37ac46/curves/bn254/src/lib.rs"
     section: "crate documentation"
@@ -26,4 +30,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-08"
-notes: "A comment that names the curve; the file imports nothing."
+notes: "A comment that names the curve; the file imports nothing. On the weak axis, as the BN254 rows SL-7282 to SL-7286 are."

@@ -9,6 +9,9 @@ Mapping:
 - family spellings: Ed25519/Ed448 -> EdDSA, FFDH -> DH; SHA1 -> SHA-1, as its rule table defines
   the name (src/qrp_mcp/detectors.py L450 at 0.44.0: `("SHA1", "SHA-1 usage", re.compile(`);
   others pass through (MD5, MD4, DES, 3DES, RC4, RC2 are already the families.yaml names);
+- Pairing -> EC: qrp-mcp 0.56.0 names a pairing-friendly curve such as BN254 (alt_bn128)
+  `algorithm: "Pairing"`. ShorList has no pairing family: Shor breaks the curve's discrete
+  logarithm like any elliptic curve, and its rows are EC (on the weak axis, below 128 bits);
 - cwe: None. qrp-mcp 0.44.0 writes no CWE: no evidence item has a CWE field, and the string
   "cwe" occurs nowhere in its package (checked with grep over the installed qrp_mcp/ tree);
 - an item with no `role` in a category qrp-mcp treats as key establishment by what it is
@@ -27,7 +30,8 @@ from pathlib import Path
 from .base import Adapter, Record
 
 NOT_USE = {"comment", "ban", "named_but_not_used", "identifier"}
-FAMILY_MAP = {"Ed25519": "EdDSA", "Ed448": "EdDSA", "FFDH": "DH", "SHA1": "SHA-1"}  # SHA1: detectors.py L450
+FAMILY_MAP = {"Ed25519": "EdDSA", "Ed448": "EdDSA", "FFDH": "DH", "SHA1": "SHA-1",  # SHA1: detectors.py L450
+              "Pairing": "EC"}  # BN254 and other pairing-friendly curves
 KEY_ESTABLISHMENT_CATEGORIES = {"tls_groups", "ssh_kex", "static_rsa_kex"}
 
 

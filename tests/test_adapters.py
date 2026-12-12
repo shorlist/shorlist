@@ -229,6 +229,15 @@ def test_qrp_mcp_maps_sha1_and_writes_no_cwe():
     assert all(r.cwe is None for r in recs)  # qrp-mcp 0.44.0 has no CWE field
 
 
+# qrp-mcp 0.56.0 names BN254 (alt_bn128) "Pairing", with curve "BN254"; ShorList scores the curve as EC.
+def test_qrp_mcp_maps_pairing_to_ec():
+    from shorlist.adapters.qrp_mcp import QrpMcpAdapter
+    res = {"evidence": {"source_code": [
+        {"path": "pairing.py", "line": 3, "algorithm": "Pairing", "curve": "BN254", "evidence_kind": "call"},
+        {"path": "main.go", "line": 3, "algorithm": "Pairing", "curve": "BN254", "evidence_kind": "comment"}]}}
+    recs = QrpMcpAdapter.parse(res)
+    assert [(r.family, r.is_use) for r in recs] == [("EC", True), ("EC", False)]
+
 # CryptoScan v1.5.0 pkg/patterns/matcher.go L1302-1310 MAC-HMAC-SHA1-001, L1317-1324 MAC-HMAC-MD5-001
 def test_cryptoscan_maps_hmac_md5_and_hmac_sha1_but_not_ambiguous_names():
     bom = {"components": [
