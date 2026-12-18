@@ -1,0 +1,35 @@
+id: "SL-7335"
+title: "OpenWrt usign -S (sign with an Ed25519 key)"
+family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "cli"
+language_or_product: "OpenWrt usign"
+negative: false
+literal: "usign -S -m Packages -s key-build -x Packages.sig"
+context_filename: "sign.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  usign -S -m Packages -s key-build -x Packages.sig
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openwrt/usign/blob/c4c72b1b07945ee192361dc751291a7c98d6adcd/main.c"
+    section: "usage"
+    read_at: "2026-12-18"
+    quote: "-S: sign (needs at least -m and -s)"
+  - url: "https://github.com/openwrt/usign/blob/c4c72b1b07945ee192361dc751291a7c98d6adcd/main.c"
+    section: "includes"
+    read_at: "2026-12-18"
+    quote: "#include \"ed25519.h\""
+  - url: "https://github.com/openwrt/usign/blob/c4c72b1b07945ee192361dc751291a7c98d6adcd/main.c"
+    section: "sign()"
+    read_at: "2026-12-18"
+    quote: "edsign_sign(sig.sig, pubkey, skey.seckey, m, mlen);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "usign (\"tiny signify replacement\") signs only with Ed25519. OpenWrt signs its package lists this way (include/package-ipkg.mk). qrp-mcp batch-0.59.0 row 912."

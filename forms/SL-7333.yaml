@@ -1,0 +1,41 @@
+id: "SL-7333"
+title: "Decoy: OpenSSL SSL_CTX_set_options(ctx, SSL_OP_NO_SSLv2)"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / OpenSSL"
+negative: true
+row_kind: "defect"
+decoy_class: "switch_off"
+literal: "SSL_CTX_set_options(ctx, SSL_OP_NO_SSLv2);"
+context_filename: "server.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  void harden(SSL_CTX *ctx)
+  {
+      SSL_CTX_set_options(ctx, SSL_OP_NO_SSLv2);
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://github.com/openssl/openssl/blob/OpenSSL_1_0_2u/doc/ssl/SSL_CTX_set_options.pod"
+    section: "SSL_OP_NO_SSLv2"
+    read_at: "2026-12-18"
+    quote: "Do not use the SSLv2 protocol."
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/include/openssl/ssl.h.in"
+    section: "SSL_OP_NO_SSLv2"
+    read_at: "2026-12-18"
+    quote: "#define SSL_OP_NO_SSLv2 0x0"
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-18"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "The option forbids SSLv2; it is not SSLv2 enabled. CWE-327 as the old-protocol rows (SL-5549). Since OpenSSL 1.1.0 the macro is 0x0 (SSLv2 is gone), so the line is a no-op there. qrp-mcp batch-0.59.0 row 915: deprecated_protocols no longer lists SSLv2 for it. qrp-mcp writes no CWE, so the generator scores this row ok for any qrp-mcp version."

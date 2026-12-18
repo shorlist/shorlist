@@ -1,0 +1,35 @@
+id: "SL-7336"
+title: "OpenWrt ucert -I (issue a certificate, signed with usign)"
+family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "cli"
+language_or_product: "OpenWrt ucert"
+negative: false
+literal: "ucert -I -c image.ucert -p key-build.pub -s key-build"
+context_filename: "sign.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  ucert -I -c image.ucert -p key-build.pub -s key-build
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openwrt/ucert/blob/57270b247c91f003db6e3ba1a71d6d1fa5710fef/ucert.c"
+    section: "usage"
+    read_at: "2026-12-18"
+    quote: "-I: issue cert and revoker (needs -c and -p and -s)"
+  - url: "https://github.com/openwrt/ucert/blob/57270b247c91f003db6e3ba1a71d6d1fa5710fef/ucert.c"
+    section: "cert_issue"
+    read_at: "2026-12-18"
+    quote: "if (usign_s(fname, seckeyfile, sfname, quiet))"
+  - url: "https://github.com/openwrt/usign/blob/c4c72b1b07945ee192361dc751291a7c98d6adcd/main.c"
+    section: "includes"
+    read_at: "2026-12-18"
+    quote: "#include \"ed25519.h\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "ucert signs through usign, i.e. with Ed25519. qrp-mcp batch-0.59.0 row 912."

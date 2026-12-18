@@ -1,0 +1,29 @@
+id: "candidate"
+title: "Decoy: Kconfig option for SLH-DSA with default n (esp-pqc)"
+family: "SLH-DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "config_key"
+language_or_product: "Kconfig / esp-pqc (ESP-IDF component)"
+negative: true
+decoy_class: "switch_off"
+literal: "bool \"Enable SLH-DSA (FIPS 205)\""
+context_filename: "Kconfig"
+context_template: |
+  config LIBOQS_ENABLE_SIG_SLH_DSA
+      bool "Enable SLH-DSA (FIPS 205)"
+      default n
+expected:
+  family: "SLH-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/espressif/esp-pqc/blob/6d5134a66cc40fd70b4718ecb749083d40281d3c/components/liboqs/Kconfig"
+    section: "LIBOQS_ENABLE_SIG_SLH_DSA"
+    read_at: "2026-12-18"
+    quote: "bool \"Enable SLH-DSA (FIPS 205)\""
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+candidate_reason: "parsecheck.py has no syntax check for 'Kconfig' (validate: 'no syntax check ... add one to parsecheck.py'); adding one means a README line, as for web.config and .env in 0.5.0. Checked against the source; only the template check is missing."
+notes: "The option exists and is off unless a configuration sets it (default n): a prompt that offers SLH-DSA, not a use. Spelling and default as in esp-pqc 6d5134a, components/liboqs/Kconfig. qrp-mcp batch-0.59.0 (K1, Kconfig default n)."

@@ -1,0 +1,26 @@
+id: "SL-7328"
+title: "Decoy: Mbed TLS config with #undef MBEDTLS_LMS_C"
+family: "LMS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_key"
+language_or_product: "C / Mbed TLS 3.6"
+negative: true
+decoy_class: "switch_off"
+literal: "#undef MBEDTLS_LMS_C"
+context_filename: "mbedtls_config.h"
+context_template: |
+  #undef MBEDTLS_LMS_C
+expected:
+  family: "LMS"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/include/mbedtls/mbedtls_config.h"
+    section: "MBEDTLS_LMS_C"
+    read_at: "2026-12-18"
+    quote: "Enable the LMS stateful-hash asymmetric signature algorithm."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "#undef removes the option the default configuration defines: LMS is not built. The spelling of SL-2114/SL-2116 (#undef) on a post-quantum family. qrp-mcp batch-0.59.0 row 910."
