@@ -28,4 +28,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-08"
-notes: "An ethers Wallet holds a SigningKey, and SigningKey works only on secp256k1 (signing and computeSharedSecret), so the call pins the curve though the line does not name it, like a named platform constant. Key generation does not pin the role: EC."
+notes: "An ethers Wallet holds a SigningKey, and SigningKey works only on secp256k1 (signing and computeSharedSecret), so the call pins the curve though the line does not name it, like a named platform constant. Key generation does not pin the role: EC. Suggested by Haito Sekino."

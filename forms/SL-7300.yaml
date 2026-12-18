@@ -31,4 +31,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-08"
-notes: "admin:adminpw is the bootstrap identity of the Fabric CA documentation, not a secret."
+notes: "admin:adminpw is the bootstrap identity of the Fabric CA documentation, not a secret. Suggested by David Molina Gámez."

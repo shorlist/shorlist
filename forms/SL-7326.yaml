@@ -1,4 +1,4 @@
-id: "candidate"
+id: "SL-7326"
 title: "liboqs 0.7: OQS_SIG_new(OQS_SIG_alg_rainbow_III_classic)"
 family: "Rainbow"
 parameter_set: "Rainbow-III-Classic"
@@ -21,6 +21,10 @@ expected:
   family: "Rainbow"
   role: "signature"
   size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "W. Beullens, Breaking Rainbow Takes a Weekend on a Laptop, IACR ePrint 2022/214, abstract"
+  quote: "our attack returns the corresponding secret key after on average 53 hours (one weekend) of computation time on a standard laptop"
 source:
   - url: "https://github.com/open-quantum-safe/liboqs/blob/0.7.2/src/sig/sig.h"
     section: "algorithm identifiers"
@@ -30,7 +34,7 @@ source:
     section: "W. Beullens, Breaking Rainbow Takes a Weekend on a Laptop, abstract"
     read_at: "2026-12-08"
     quote: "our attack returns the corresponding secret key after on average 53 hours (one weekend) of computation time on a standard laptop"
-status: "candidate"
+status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-08"
-notes: "Not a row: Rainbow, a multivariate signature broken by a classical key-recovery attack (Beullens 2022, ePrint 2022/214), is not in families.yaml. It would belong on the weak axis as a broken post-quantum candidate; that needs a family (and an anchor) decision before it can enter forms/. liboqs 0.8.0 no longer has Rainbow (src/sig/sig.h at tag 0.8.0)."
+notes: "Rainbow, a multivariate post-quantum signature (a NIST round-3 finalist), broken by a classical key-recovery attack (Beullens 2022, ePrint 2022/214), as SIKE was: on the weak axis, with the paper as the anchor (status disallowed: the secret key is recovered on a laptop; no standard lists Rainbow). Promoted from candidates/ in ShorList 0.5.0, when Rainbow became a family. liboqs 0.7.2 is the last release with Rainbow: 0.8.0 no longer has it (src/sig/sig.h at tag 0.8.0)."

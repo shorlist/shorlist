@@ -1,0 +1,30 @@
+id: "SL-7329"
+title: "Decoy: wolfSSL STM32Cube configuration with WOLF_CONF_KYBER 0"
+family: "ML-KEM"
+parameter_set: null
+role: "n.a."
+form_kind: "config_key"
+language_or_product: "C / wolfSSL 5.8 (STM32Cube pack)"
+negative: true
+decoy_class: "switch_off"
+literal: "#define WOLF_CONF_KYBER 0"
+context_filename: "wolfSSL.I-CUBE-wolfSSL_conf.h"
+context_template: |
+  #define WOLF_CONF_KYBER 0
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/IDE/STM32Cube/default_conf.ftl"
+    section: "WOLF_CONF_KYBER"
+    read_at: "2026-12-18"
+    quote: "#if defined(WOLF_CONF_KYBER) && WOLF_CONF_KYBER == 1"
+  - url: "https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/IDE/STM32Cube/default_conf.ftl"
+    section: "WOLF_CONF_KYBER"
+    read_at: "2026-12-18"
+    quote: "#define WOLFSSL_HAVE_MLKEM"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "wolfSSL turns ML-KEM on (WOLFSSL_HAVE_MLKEM) only when WOLF_CONF_KYBER == 1; defined as 0 it stays off. qrp-mcp batch-0.59.0 row 910 (#define X 0)."

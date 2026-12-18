@@ -1,0 +1,31 @@
+id: "candidate"
+title: "Decoy: CMake option(OQS_ENABLE_KEM_ML_KEM ... OFF) before liboqs"
+family: "ML-KEM"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "CMake / liboqs 0.17"
+negative: true
+decoy_class: "switch_off"
+literal: "option(OQS_ENABLE_KEM_ML_KEM \"Enable ML-KEM\" OFF)"
+context_filename: "CMakeLists.txt"
+context_template: |
+  option(OQS_ENABLE_KEM_ML_KEM "Enable ML-KEM" OFF)
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/open-quantum-safe/liboqs/blob/0.17.0/CONFIGURE.md"
+    section: "OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG"
+    read_at: "2026-12-18"
+    quote: "When `OFF`, `ALG` and its code are excluded from the build process."
+  - url: "https://github.com/Kitware/CMake/blob/v4.5.2/Help/command/option.rst"
+    section: "option"
+    read_at: "2026-12-18"
+    quote: "option(<variable> \"<help_text>\" [value])"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+candidate_reason: "parsecheck.py has no syntax check for 'CMakeLists.txt' (validate: 'no syntax check ... add one to parsecheck.py'); adding one means a README line, as for web.config and .env in 0.5.0. Checked against the source; only the template check is missing."
+notes: "The option is created OFF: ML-KEM is excluded from the liboqs build. qrp-mcp batch-0.59.0 (K1, CMake OFF forms; row 874)."
