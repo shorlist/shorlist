@@ -28,4 +28,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-18"
-notes: "signify keys and signatures are Ed25519 (PKALG \"Ed\"). qrp-mcp batch-0.59.0 row 912 (signify). minisign is left out on purpose: by default it signs a prehash (Ed25519ph), and P4 of the batch did not settle what a row would expect."
+notes: "signify keys and signatures are Ed25519 (PKALG \"Ed\"). qrp-mcp batch-0.59.0 row 912 (signify). minisign is left out on purpose: by default it signs with SLH-DSA, Ed25519 only with -E (minisign README and main.c, as read for the batch)."

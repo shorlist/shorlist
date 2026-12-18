@@ -6,7 +6,7 @@ role: "n.a."
 form_kind: "api_string"
 language_or_product: "Python / ssl (OpenSSL cipher list)"
 negative: true
-decoy_class: "ban_list"
+decoy_class: "removal_list"
 literal: "ctx.set_ciphers(\"HIGH:-ECDSA\")"
 context_filename: "tls.py"
 context_template: |
@@ -34,4 +34,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-18"
-notes: "The `-` prefix deletes the ECDSA-authenticated suites, and nothing later in the string adds them back. The `!` spelling is in SL-2607's string. qrp-mcp batch-0.59.0 (K1, `!`/`-` in a cipher string)."
+notes: "The `-` prefix deletes the ECDSA-authenticated suites, and nothing later in the string adds them back. removal_list as the other `-X` rows (e.g. `DEFAULT:-X25519MLKEM768`); the `!` spelling is in SL-2607's string. qrp-mcp batch-0.59.0 (K1, `!`/`-` in a cipher string)."

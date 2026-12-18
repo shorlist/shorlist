@@ -29,4 +29,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-18"
-notes: "xmlsec's configure defines XMLSEC_NO_MLDSA=1 unless --enable-ml-dsa is given: the macro set to 1 means ML-DSA is left out. The guard (#ifndef) only keeps a value passed on the command line. qrp-mcp batch-0.59.0 row 835 (libdigidocpp vcpkg-ports/xmlsec)."
+notes: "xmlsec's configure defines XMLSEC_NO_MLDSA=1 unless --enable-ml-dsa is given: the macro set to 1 means ML-DSA is left out. The guard (#ifndef) only keeps a value passed on the command line. qrp-mcp batch-0.59.0 row 835."

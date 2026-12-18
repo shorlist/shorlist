@@ -30,4 +30,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-18"
-notes: "The module `xmss` (src/lib/pubkey/xmss) is left out of the build. qrp-mcp batch-0.59.0 row 852 (b) (strongSwan scripts/test.sh: --disable-modules=pkcs11,tls,x509,xmss)."
+notes: "The module `xmss` (src/lib/pubkey/xmss) is left out of the build. qrp-mcp batch-0.59.0 row 852 (b)."
