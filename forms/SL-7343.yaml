@@ -1,0 +1,33 @@
+id: "SL-7343"
+title: "Decoy: hostap test with openssl_ciphers=\"HIGH:!ADH\""
+family: "DH"
+parameter_set: null
+role: "n.a."
+form_kind: "api_string"
+language_or_product: "Python / hostap hwsim tests (OpenSSL cipher list)"
+negative: true
+decoy_class: "ban_list"
+literal: "openssl_ciphers=\"HIGH:!ADH\","
+context_filename: "test_ap_eap.py"
+context_template: |
+  def test_ttls_pap_ciphers(dev, apdev):
+      eap_connect(dev[2], hapd, "TTLS", "pap user",
+                  openssl_ciphers="HIGH:!ADH",
+                  ca_cert="auth_serv/ca.pem", phase2="auth=PAP")
+expected:
+  family: "DH"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://git.w1.fi/cgit/hostap/plain/tests/hwsim/test_ap_eap.py?id=0c4d1511cd249a69b014b09d231fd88449dd6a27"
+    section: "test_ap_eap.py"
+    read_at: "2026-12-21"
+    quote: "openssl_ciphers=\"HIGH:!ADH\","
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man1/openssl-ciphers.pod.in"
+    section: "CIPHER LIST FORMAT"
+    read_at: "2026-12-21"
+    quote: "the ciphers are permanently deleted from the list."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-21"
+notes: "`!ADH` strikes the anonymous Diffie-Hellman suites out of the list. qrp-mcp 0.59.1 row 961 (a struck-out entry is a ban of its family)."

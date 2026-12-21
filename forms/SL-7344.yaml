@@ -1,0 +1,34 @@
+id: "SL-7344"
+title: "Decoy: ESP-IDF ESP_LOGE with \"Unsupported ECDSA curve\""
+family: "ECDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / ESP-IDF (PSA ECDSA driver)"
+negative: true
+decoy_class: "log_string"
+literal: "ESP_LOGE(TAG, \"Unsupported ECDSA curve: %ld\", curve);"
+context_filename: "ecdsa_driver.c"
+context_template: |
+  #include "esp_log.h"
+
+  static const char *TAG = "drv";
+
+  int check_curve(long curve)
+  {
+      ESP_LOGE(TAG, "Unsupported ECDSA curve: %ld", curve);
+      return -1;
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/espressif/esp-idf/blob/a2c3a03446a23e173a92424d38a70934b5f6e9e5/components/mbedtls/port/psa_driver/esp_ecdsa/psa_crypto_driver_esp_ecdsa.c"
+    section: "esp_ecdsa curve check"
+    read_at: "2026-12-21"
+    quote: "ESP_LOGE(TAG, \"Unsupported ECDSA curve: %ld\", curve);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-21"
+notes: "The message is text: it neither uses nor forbids ECDSA. qrp-mcp 0.59.1 row 962 (a negative word in a log message bans nothing; the name in it is text)."

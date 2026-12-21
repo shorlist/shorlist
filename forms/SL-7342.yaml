@@ -1,0 +1,26 @@
+id: "SL-7342"
+title: "PKCS #11: mechanism constant CKM_RSA_PKCS defined in a header"
+family: "RSA"
+parameter_set: null
+role: "both"
+form_kind: "api_call"
+language_or_product: "C / PKCS #11 header (strongSwan copy)"
+negative: false
+literal: "#define CKM_RSA_PKCS 0x00000001UL"
+context_filename: "pkcs11.h"
+context_template: |
+  #define CKM_RSA_PKCS_KEY_PAIR_GEN 0x00000000UL
+  #define CKM_RSA_PKCS 0x00000001UL
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/strongswan/strongswan/blob/b969ce45d05c2905fa0d2fd53f0dead351dc72f7/src/libstrongswan/plugins/pkcs11/pkcs11.h"
+    section: "mechanism types"
+    read_at: "2026-12-21"
+    quote: "#define CKM_RSA_PKCS 0x00000001UL"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-21"
+notes: "A definition offers the mechanism; it uses none. RSA stays a finding (the header names it); qrp-mcp 0.59.1 row 960 marks the row offered: constant. Not a decoy: SL-3513/3515 pass such constants to C_* calls."
