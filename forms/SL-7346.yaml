@@ -1,0 +1,31 @@
+id: "SL-7346"
+title: "Decoy: ECDSA-secp521r1 named in the prose of a YAML notes block scalar"
+family: "ECDSA"
+parameter_set: "P-521"
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "YAML / BF-CBOM scanner-adapter spec"
+negative: true
+decoy_class: "comment"
+literal: "  ECDSA-secp521r1, HKDF-SHA-256, AES-128-GCM) or JCA spellings (DESede, NATIVEPRNG, HMACSHA2); MGF1 and RAW appear"
+context_filename: "_cbomkit.yaml"
+context_template: |
+  spec: _cbomkit
+  version: 1
+  notes: >
+    One component per algorithm with all its occurrences. Names follow the registry (
+    ECDSA-secp521r1, HKDF-SHA-256, AES-128-GCM) or JCA spellings (DESede, NATIVEPRNG, HMACSHA2); MGF1 and RAW appear
+    as separate algorithm components.
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 521
+source:
+  - url: "https://github.com/SEG-UNIBE/BF-CBOM/blob/f3e6dbaf9b8e835c47cf153af93b9a69a634ede5/analysis/adapters/_cbomkit.yaml"
+    section: "notes"
+    read_at: "2026-12-23"
+    quote: "ECDSA-secp521r1, HKDF-SHA-256, AES-128-GCM) or JCA spellings (DESede, NATIVEPRNG, HMACSHA2); MGF1 and RAW appear"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+notes: "The `notes: >` folded scalar is a sentence about how another tool names algorithms; no key, curve or signature is configured by it. Classed `comment` as SL-1090 (a docstring) is: documentation text outside comment syntax. The source's first line also names RSA-PKCS1-1.5-SHA-256; the template leaves that name out so that the decoy names one quantum family. DESede (3DES) stays: on the quantum axis it is out of scope. qrp-mcp 0.60.0 row 985(a)."

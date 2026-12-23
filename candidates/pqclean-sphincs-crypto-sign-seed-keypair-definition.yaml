@@ -1,0 +1,35 @@
+id: "candidate"
+title: "Decoy: crypto_sign_seed_keypair defined in PQClean SPHINCS+ (not libsodium Ed25519)"
+family: "EdDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / PQClean SPHINCS+ (NIST signature API)"
+negative: true
+decoy_class: "comment"
+literal: "int crypto_sign_seed_keypair(uint8_t *pk, uint8_t *sk,"
+context_filename: "sign.c"
+context_template: |
+  #include <stdint.h>
+  #include <string.h>
+
+  int crypto_sign_seed_keypair(uint8_t *pk, uint8_t *sk,
+                               const uint8_t *seed) {
+      memcpy(sk, seed, 48);
+      memcpy(pk, sk + 32, 16);
+      return 0;
+  }
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/PQClean/PQClean/blob/0586a824fc0d49df0b6b6e9179d8d15d06d0974f/crypto_sign/sphincs-sha2-128f-simple/clean/sign.c"
+    section: "crypto_sign_seed_keypair"
+    read_at: "2026-12-23"
+    quote: "int crypto_sign_seed_keypair(uint8_t *pk, uint8_t *sk, const uint8_t *seed) {"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; it is the definition of the NIST/SUPERCOP signature API name, spelt as libsodium's Ed25519 function, in a SPHINCS+ implementation. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. homonym: a name spelt as a classical API that is other code's own) before it can be a row."
+notes: "The file defines the function: it implements a signature API, it does not call libsodium. A caller of crypto_sign_seed_keypair with sodium.h is Ed25519. qrp-mcp 0.60.0 row 982."

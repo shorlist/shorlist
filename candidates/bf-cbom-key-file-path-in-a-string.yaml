@@ -1,0 +1,33 @@
+id: "candidate"
+title: "Decoy: cert_path = \"config/certs/ca_ecdsa.pem\" (a key file's name in a string)"
+family: "ECDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "api_string"
+language_or_product: "Python / BF-CBOM micro corpus"
+negative: true
+decoy_class: "comment"
+literal: "    cert_path = \"config/certs/ca_ecdsa.pem\""
+context_filename: "crypto_demo.py"
+context_template: |
+  def step22():
+      cert_path = "config/certs/ca_ecdsa.pem"
+      print(cert_path.endswith(".pem"))
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/SEG-UNIBE/BF-CBOM/blob/f3e6dbaf9b8e835c47cf153af93b9a69a634ede5/experiments/corpus/micro/python/app/crypto_demo.py"
+    section: "step22"
+    read_at: "2026-12-23"
+    quote: "cert_path = \"config/certs/ca_ecdsa.pem\""
+  - url: "https://github.com/SEG-UNIBE/BF-CBOM/blob/f3e6dbaf9b8e835c47cf153af93b9a69a634ede5/experiments/corpus/micro/java/src/main/java/app/CryptoDemo.java"
+    section: "certPath"
+    read_at: "2026-12-23"
+    quote: "String certPath = \"config/certs/ca_ecdsa.pem\";"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; the only thing that names ECDSA is a file's name inside a string; nothing loads or builds a key by it (the file is not in the tree). decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. file_name: a key or certificate file's name) before it can be a row."
+notes: "BF-CBOM's own micro corpus carries this as its cert-path decoy (Java, Python, Go). A TLS or build setting that loads the file by name is a configuration and stays a finding. qrp-mcp 0.60.0 row 978."

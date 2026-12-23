@@ -1,0 +1,43 @@
+id: "candidate"
+title: "Decoy: SQIsign typedef struct ec_point_t (isogeny curve arithmetic, not OpenSSL EC_POINT)"
+family: "EC"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / SQIsign reference code"
+negative: true
+decoy_class: "comment"
+literal: "typedef struct ec_point_t"
+context_filename: "ec.h"
+context_template: |
+  #include <stdint.h>
+
+  typedef struct fp2_t
+  {
+      uint64_t re[8];
+      uint64_t im[8];
+  } fp2_t;
+
+  typedef struct ec_point_t
+  {
+      fp2_t x;
+      fp2_t z;
+  } ec_point_t;
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/SQISign/the-sqisign/blob/4392da594bbd099b6ecd7b2fa8431c2ba498c4cc/src/ec/ref/include/ec.h"
+    section: "ec_point_t"
+    read_at: "2026-12-23"
+    quote: "typedef struct ec_point_t { fp2_t x; fp2_t z; } ec_point_t;"
+  - url: "https://github.com/SQISign/the-sqisign/blob/4392da594bbd099b6ecd7b2fa8431c2ba498c4cc/src/ec/ref/include/ec.h"
+    section: "ec_dbl"
+    read_at: "2026-12-23"
+    quote: "void ec_dbl(ec_point_t *res, const ec_point_t *P, const ec_curve_t *curve);"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; ec_point_t is SQIsign's own point type on a supersingular curve over GF(p^2), not OpenSSL's EC_POINT; the scheme is isogeny-based, not an elliptic-curve discrete logarithm. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. homonym: a name spelt as a classical API that is other code's own) before it can be a row."
+notes: "The template's fp2_t is ours (the real one is in the field-arithmetic headers). Open question for the class: the code is elliptic-curve arithmetic, but not on a curve whose discrete logarithm the scheme relies on. qrp-mcp 0.60.0 row 984."

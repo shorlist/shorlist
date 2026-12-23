@@ -1,0 +1,42 @@
+id: "candidate"
+title: "Decoy: \"ecdsa\" in a gitleaks rule's stopwords"
+family: "ECDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "TOML / gitleaks configuration"
+negative: true
+decoy_class: "comment"
+literal: "    \"ecdsa\","
+context_filename: "gitleaks.toml"
+context_template: |
+  title = "gitleaks config"
+
+  [[rules]]
+  description = "Generic API Key"
+  id = "generic-api-key"
+  regex = '''(?i)(?:key|api|token|secret)=[0-9a-z]{16,}'''
+  [rules.allowlist]
+  stopwords= [
+      "client",
+      "example",
+      "ecdsa",
+  ]
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core/blob/5988be9b9a5331e15909eb3e2318fb3d028961b8/security/gitleaks/gitleaks.toml"
+    section: "generic-api-key stopwords"
+    read_at: "2026-12-23"
+    quote: "\"ecdsa\","
+  - url: "https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core/blob/5988be9b9a5331e15909eb3e2318fb3d028961b8/security/gitleaks/gitleaks.toml"
+    section: "generic-api-key"
+    read_at: "2026-12-23"
+    quote: "id = \"generic-api-key\""
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; it is a word a secret scanner is told to ignore. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. detection_rule) before it can be a row."
+notes: "The regex in the template is shortened (ours); the stop word list is cut to three of its entries. qrp-mcp 0.60.0 row 778 (with 985(b))."

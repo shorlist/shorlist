@@ -1,0 +1,36 @@
+id: "candidate"
+title: "Decoy: a ciphersift rule's `- call: crypto/ed25519.Sign` (another scanner's detection rule)"
+family: "EdDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "YAML / ciphersift rules"
+negative: true
+decoy_class: "comment"
+literal: "- call: crypto/ed25519.Sign"
+context_filename: "go.asym.ed25519.yaml"
+context_template: |
+  id: go.asym.ed25519
+  kind: source
+  language: go
+  match:
+  - call: crypto/ed25519.GenerateKey
+  - call: crypto/ed25519.Sign
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/SEG-UNIBE/ciphersift/blob/a82b3ae7b35e8917ddc062195f49ebb023318166/rules/go/go.asym.ed25519.yaml"
+    section: "match"
+    read_at: "2026-12-23"
+    quote: "- call: crypto/ed25519.Sign"
+  - url: "https://github.com/SEG-UNIBE/ciphersift/blob/a82b3ae7b35e8917ddc062195f49ebb023318166/rules/go/go.asym.ed25519.yaml"
+    section: "id"
+    read_at: "2026-12-23"
+    quote: "id: go.asym.ed25519"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; it is another scanner's detection rule: the line says what to look for, not what is used. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. detection_rule) before it can be a row."
+notes: "qrp-mcp 0.60.0 row 985(b): a YAML file shaped as a detection rule set names and does not use."
