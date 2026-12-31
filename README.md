@@ -7,7 +7,7 @@ post-quantum ones that replace them.**
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-informational.svg)](VERSION)
-[![Rows: 2293](https://img.shields.io/badge/rows-2293-success.svg)](forms/)
+[![Rows: 2294](https://img.shields.io/badge/rows-2294-success.svg)](forms/)
 [![ci](https://github.com/shorlist/shorlist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shorlist/shorlist/actions/workflows/ci.yml)
 
 For **scanner vendors**, who want to show what their tool recognises against a public list,
@@ -29,7 +29,7 @@ or loses nothing on the quantum axis for a weak or a defect row.
 
 ```mermaid
 flowchart LR
-    C["ShorList v0.5.0<br/>2293 rows, a primary source on each"] --> Q["quantum<br/>1735 rows (204 decoys)<br/>Shor-vulnerable + post-quantum"]
+    C["ShorList v0.5.0<br/>2294 rows, a primary source on each"] --> Q["quantum<br/>1736 rows (204 decoys)<br/>Shor-vulnerable + post-quantum"]
     C --> W["weak<br/>339 rows (33 decoys)<br/>SHA-1, MD5, 3DES, RSA-1024, BN254, Rainbow …"]
     C --> D["defect<br/>219 rows (28 decoys)<br/>misuse, scored on the CWE"]
 ```
@@ -141,13 +141,13 @@ broken down by `form_kind`, family and language or product.
 
 ## Scope of v0.5
 
-2293 rows, every one checked against a primary source; 95 more wait in
+2294 rows, every one checked against a primary source; 94 more wait in
 [`candidates/`](candidates/) (no primary source yet, no family in the vocabulary, or
 no decoy class that fits).
 
 | axis | rows | positive | decoys | families |
 |---|---|---|---|---|
-| quantum | 1735 | 1531 | 204 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
+| quantum | 1736 | 1532 | 204 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
 | weak | 339 | 306 | 33 | SHA-1, MD5, MD4, DES, 3DES, RC4, RC2; Rainbow, a post-quantum signature broken by a classical attack; and weak parameters of quantum families (RSA-1024, DH-1024, P-192, the BN254 pairing curve …) |
 | defect | 219 | 191 | 28 | 15 CWE classes, e.g. CWE-327 (ECB, old TLS), CWE-321 (hard-coded key, framework secrets in configuration), CWE-295 (certificate validation off), CWE-780 (RSA without OAEP), CWE-916 (too few iterations), CWE-323 (nonce reuse), CWE-757 (insecure legacy renegotiation) |
 
@@ -388,7 +388,7 @@ planted as a **running server** in a container, and the scanner is pointed at it
   protocol; 51 of them (39 positive, 12 decoys) can be stood up and scored here. The other 85 are
   cloud or appliance rows, configurations the server rejects, comment decoys, items no adapter
   reports, or items not on the wire (`live --stats`). A network scanner that sees every one of the
-  51 has seen 51 of the catalogue's 2293 rows, not the cryptography of the product.
+  51 has seen 51 of the catalogue's 2294 rows, not the cryptography of the product.
 - **TLS 1.2-only items.** SL-2064's `rsa_pkcs1_sha256` is on the wire only in TLS 1.2: RFC 8446
   §4.2.3 defines the RSASSA-PKCS1-v1_5 schemes in TLS 1.3 for certificates only, so a client
   offering TLS 1.3 gets alert 40 from that listener, and the reference client retries with TLS 1.2.
@@ -625,7 +625,7 @@ so the scores above do not depend on the loss.
 
 Unreleased.
 
-- **172 rows** (2121 → 2293), SL-7272 to SL-7443: 112 on the quantum axis (88 positive, 24 decoys),
+- **173 rows** (2121 → 2294), SL-7272 to SL-7444: 113 on the quantum axis (89 positive, 24 decoys),
   28 weak (26 and 2) and 32 defect (29 and 3). No row of 0.4.1 was changed or removed.
   - SL-7272 to SL-7346: libraries that work only on secp256k1, Solidity, BN254 pairing curves,
     FIDO P-384 and hybrid ML-DSA SSH keys, AWS KMS calls in Boto3, Hyperledger Fabric CA, DLMS/COSEM
@@ -641,11 +641,12 @@ Unreleased.
     TKIP and WEP (RC4), SNMPv3 with MD5 or DES.
   - SL-7423 to SL-7443, defect: old TLS or SSL versions left on, in 18 products, and ECB on the
     command line; two decoys that turn old versions off.
+  - SL-7444, quantum: a BIP 340 Schnorr signature in libsecp256k1, named by its curve (EC).
 - **New family `Rainbow`** on the weak axis: a post-quantum signature broken by a classical attack.
 - **BN254 pairing rows are EC on the weak axis**, below 128 bits; the qrp-mcp adapter maps its
   `Pairing` to EC.
-- **Candidates**: three became rows (Go `crypto/mldsa`, released in Go 1.27, and two Postfix
-  settings). Among the new ones are names that no decoy class describes: the text hashed by a
+- **Candidates**: four became rows (Go `crypto/mldsa`, released in Go 1.27, two Postfix
+  settings and the Schnorr signature). Among the new ones are names that no decoy class describes: the text hashed by a
   sound hash, a recorded checksum, an account name in a module path.
 - **Template checks** for Solidity, `web.config`, `.env`, Postfix `main.cf`, `vsftpd.conf`,
   `hostapd.conf`, `rabbitmq.conf`, `*.properties`, `redis.conf`, `haproxy.cfg`, `squid.conf`,
