@@ -645,6 +645,11 @@ Unreleased.
 - **New family `Rainbow`** on the weak axis: a post-quantum signature broken by a classical attack.
 - **BN254 pairing rows are EC on the weak axis**, below 128 bits; the qrp-mcp adapter maps its
   `Pairing` to EC.
+- **The qrp-mcp adapter reads `build_state`**: a line that qrp-mcp marks `off`, because no build holds
+  it (`#if 0`, or a guard whose macro the file itself defines), is no longer counted as a use. A key in
+  the file still is. qrp-mcp and this catalogue have the same author, so the effect is stated: with a
+  development version of qrp-mcp 0.64.0, three decoys change from reported to not reported (SL-7327,
+  SL-7341, SL-7406) and no other row changes. A positive row wrongly marked `off` would count as missed.
 - **Candidates**: four became rows (Go `crypto/mldsa`, released in Go 1.27, two Postfix
   settings and the Schnorr signature). Among the new ones are names that no decoy class describes: the text hashed by a
   sound hash, a recorded checksum, an account name in a module path.

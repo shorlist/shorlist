@@ -238,6 +238,17 @@ def test_qrp_mcp_maps_pairing_to_ec():
     recs = QrpMcpAdapter.parse(res)
     assert [(r.family, r.is_use) for r in recs] == [("EC", True), ("EC", False)]
 
+
+# qrp-mcp src/qrp_mcp/failon.py: a line no build holds (`build_state: off`) is set aside, a key is not.
+def test_qrp_mcp_a_line_no_build_holds_is_not_a_use_unless_it_is_a_key():
+    from shorlist.adapters.qrp_mcp import QrpMcpAdapter
+    row = {"path": "config.h", "line": 2, "algorithm": "ML-DSA", "evidence_kind": "declaration"}
+    res = {"evidence": {
+        "source_code": [row, *({**row, "build_state": s} for s in ("off", "conditional", "active"))],
+        "embedded_keys": [{**row, "algorithm": "RSA", "build_state": "off"}],
+        "weak_keys": [{**row, "algorithm": "RSA", "build_state": "off"}]}}
+    assert [r.is_use for r in QrpMcpAdapter.parse(res)] == [True, False, True, True, True, True]
+
 # CryptoScan v1.5.0 pkg/patterns/matcher.go L1302-1310 MAC-HMAC-SHA1-001, L1317-1324 MAC-HMAC-MD5-001
 def test_cryptoscan_maps_hmac_md5_and_hmac_sha1_but_not_ambiguous_names():
     bom = {"components": [

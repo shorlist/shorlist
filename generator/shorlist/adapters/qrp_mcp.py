@@ -6,6 +6,11 @@ Mapping:
 - `is_use` is False when `evidence_kind` is one of {comment, ban, named_but_not_used,
   identifier}: the set qrp-mcp itself treats as "not a use" (src/qrp_mcp/mandates.py,
   `_NOT_USE`, at 0.44.0);
+- `is_use` is False also when `build_state` is `off`: qrp-mcp read the preprocessor conditions and
+  no build holds the line (`#if 0`, or a guard whose macro the same file defines). Not for
+  `embedded_keys` and `weak_keys`: a key in the file is exposed whether or not the line is built
+  (src/qrp_mcp/failon.py). The rule counts both ways: a positive row the scanner wrongly marks
+  `off` is no longer a hit. Versions that do not write the field are read as before;
 - family spellings: Ed25519/Ed448 -> EdDSA, FFDH -> DH; SHA1 -> SHA-1, as its rule table defines
   the name (src/qrp_mcp/detectors.py L450 at 0.44.0: `("SHA1", "SHA-1 usage", re.compile(`);
   others pass through (MD5, MD4, DES, 3DES, RC4, RC2 are already the families.yaml names);
@@ -32,6 +37,7 @@ from .base import Adapter, Record
 NOT_USE = {"comment", "ban", "named_but_not_used", "identifier"}
 FAMILY_MAP = {"Ed25519": "EdDSA", "Ed448": "EdDSA", "FFDH": "DH", "SHA1": "SHA-1",  # SHA1: detectors.py L450
               "Pairing": "EC"}  # BN254 and other pairing-friendly curves
+KEY_CATEGORIES = {"embedded_keys", "weak_keys"}
 KEY_ESTABLISHMENT_CATEGORIES = {"tls_groups", "ssh_kex", "static_rsa_kex"}
 
 
@@ -68,6 +74,7 @@ class QrpMcpAdapter(Adapter):
                     family=FAMILY_MAP.get(alg, alg),
                     role=e.get("role") or ("key_establishment" if category in KEY_ESTABLISHMENT_CATEGORIES else None),
                     size=e.get("key_size"),
-                    is_use=e.get("evidence_kind") not in NOT_USE,
+                    is_use=e.get("evidence_kind") not in NOT_USE
+                    and (e.get("build_state") != "off" or category in KEY_CATEGORIES),
                 ))
         return recs
