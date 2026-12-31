@@ -1,0 +1,28 @@
+id: "SL-7405"
+title: "Decoy: PEM header as a form field's placeholder text"
+family: "RSA"
+parameter_set: null
+role: "n.a."
+form_kind: "file_format"
+language_or_product: "JavaScript / HTML placeholder attribute"
+negative: true
+decoy_class: "log_string"
+literal: "input.placeholder = '-----BEGIN RSA PRIVATE KEY-----...';"
+context_filename: "form.js"
+context_template: |
+  const input = document.createElement('textarea');
+  input.placeholder = '-----BEGIN RSA PRIVATE KEY-----...';
+  document.body.append(input);
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://html.spec.whatwg.org/multipage/input.html"
+    section: "The placeholder attribute"
+    read_at: "2026-12-31"
+    quote: "The placeholder attribute represents a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "Text shown to the user, with no key under the header, as the error message of SL-3605."

@@ -1,0 +1,33 @@
+id: "SL-7404"
+title: "Decoy: Kubernetes label group: mldsa-team"
+family: "ML-DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Kubernetes (metadata.labels)"
+negative: true
+decoy_class: "log_string"
+literal: "    group: mldsa-team"
+context_filename: "configmap.yaml"
+context_template: |
+  apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: settings
+    labels:
+      group: mldsa-team
+  data:
+    color: blue
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/kubernetes/website/blob/7e299f07554187bc46c7d46b854190d8d90c74e8/content/en/docs/concepts/overview/working-with-objects/labels.md"
+    section: "Labels and Selectors"
+    read_at: "2026-12-31"
+    quote: "but do not directly imply semantics to the core system."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The label names a team. Free text, as the label values of SL-3118 and SL-3222."

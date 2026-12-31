@@ -1,0 +1,36 @@
+id: "SL-7406"
+title: "Decoy: RSA key generation under #if 0"
+family: "RSA"
+parameter_set: "2048"
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / preprocessor (GCC cpp)"
+negative: true
+decoy_class: "switch_off"
+literal: "    RSA_generate_key_ex(rsa, 2048, e, NULL);"
+context_filename: "legacy.c"
+context_template: |
+  #if 0
+  void make_key(RSA *rsa, BIGNUM *e)
+  {
+      RSA_generate_key_ex(rsa, 2048, e, NULL);
+  }
+  #endif
+
+  int legacy_enabled(void)
+  {
+      return 0;
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: 2048
+source:
+  - url: "https://gcc.gnu.org/onlinedocs/cpp/Deleted-Code.html"
+    section: "Deleted Code"
+    read_at: "2026-12-31"
+    quote: "#if 0 can be counted on to fail."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The preprocessor removes the lines before compilation; nothing in the file is built from them."
