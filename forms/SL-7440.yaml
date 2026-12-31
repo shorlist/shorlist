@@ -1,0 +1,47 @@
+id: "SL-7440"
+title: "GnuTLS priority string with +VERS-TLS1.0"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "api_string"
+language_or_product: "C / GnuTLS"
+row_kind: "defect"
+negative: false
+literal: "\"NORMAL:-VERS-ALL:+VERS-TLS1.0\""
+context_filename: "client.c"
+context_template: |
+  #include <gnutls/gnutls.h>
+
+  int setup(gnutls_session_t session)
+  {
+      return gnutls_priority_set_direct(session, "NORMAL:-VERS-ALL:+VERS-TLS1.0", NULL);
+  }
+right_template: |
+  #include <gnutls/gnutls.h>
+
+  int setup(gnutls_session_t session)
+  {
+      return gnutls_priority_set_direct(session, "NORMAL:-VERS-ALL:+VERS-TLS1.2", NULL);
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://github.com/gnutls/gnutls/blob/09b0893e9c4c459168a6b05f926e4fc00280311d/doc/cha-gtls-app.texi"
+    section: "Interoperability"
+    read_at: "2026-12-31"
+    quote: "NORMAL:-VERS-ALL:+VERS-TLS1.0:+VERS-SSL3.0:%COMPAT"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
