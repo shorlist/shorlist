@@ -199,6 +199,8 @@ def test_catalogue_hash_is_stable_and_content_sensitive(tmp_path):
     ("redis.conf", "= 6379\n", False),
     ("haproxy.cfg", "global\n    maxconn 100\n", True),
     ("haproxy.cfg", "global {\n}\n", False),
+    ("mongod.conf", "net:\n  port: 27017\n", True),
+    ("mongod.conf", "net:\n  port: [\n", False),
     ("t.reg", 'Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\A 1.0]\n"On"=dword:00000001\n', True),
     ("t.reg", '[HKEY_LOCAL_MACHINE\\SYSTEM]\n"On"=dword:00000001\n', False),
     ("t.reg", 'Windows Registry Editor Version 5.00\n\n"On"=dword:00000001\n', False),

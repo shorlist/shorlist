@@ -141,7 +141,7 @@ broken down by `form_kind`, family and language or product.
 
 ## Scope of v0.5
 
-2293 rows, every one checked against a primary source; 94 more wait in
+2293 rows, every one checked against a primary source; 95 more wait in
 [`candidates/`](candidates/) (no primary source yet, no family in the vocabulary, or
 no decoy class that fits).
 
@@ -328,7 +328,7 @@ line-shape check for nginx, Apache, `sshd_config`, strongSwan, FortiOS, Cisco IO
 `.rsc`, `postgresql.conf`, OpenSSL `.cnf`, PEM, `authorized_keys`, `known_hosts`,
 `java.security`, `.env` (comments and `KEY=value` lines), Postfix `main.cf`, `vsftpd.conf`,
 `hostapd.conf`, `rabbitmq.conf`, `*.properties`, `redis.conf`, `haproxy.cfg`, `squid.conf`,
-`snmp.conf` and Windows `.reg`; XML, ASP.NET `web.config` included,
+`snmp.conf` and Windows `.reg`; `mongod.conf` is loaded as YAML; XML, ASP.NET `web.config` included,
 is parsed with Python's `ElementTree`, and SPIRE `server.conf` /
 `agent.conf` get the string and bracket check used for Terraform `*.tf`. C#, Kotlin,
 Swift, Solidity, Perl and PowerShell get only a balanced-brace check. See
@@ -649,7 +649,7 @@ Unreleased.
   sound hash, a recorded checksum, an account name in a module path.
 - **Template checks** for Solidity, `web.config`, `.env`, Postfix `main.cf`, `vsftpd.conf`,
   `hostapd.conf`, `rabbitmq.conf`, `*.properties`, `redis.conf`, `haproxy.cfg`, `squid.conf`,
-  `snmp.conf` and `.reg`; a brace check for Perl and PowerShell.
+  `snmp.conf`, `mongod.conf` and `.reg`; a brace check for Perl and PowerShell.
 - **Results**: no scanner was measured on 0.5.0 yet; see [Results](#results). The declaration results
   carry the new generator version in their fingerprint; every outcome is unchanged.
 - **Version** 0.5.0 for the catalogue and the generator.

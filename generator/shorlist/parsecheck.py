@@ -29,6 +29,7 @@
 | web.config           | as *.xml (ASP.NET / IIS configuration)                    |
 | main.cf, vsftpd.conf, hostapd.conf, rabbitmq.conf, *.properties | each line is a comment or key=value |
 | redis.conf, haproxy.cfg, squid.conf, snmp.conf | each line is a comment or 'directive [args]' |
+| mongod.conf          | as *.yaml                                                 |
 | *.reg                | version line, then '[key]' or '"name"=value' (regedit)    |
 | *.yaml, *.yml        | yaml.safe_load; the document must be a mapping            |
 | *.json               | json.loads; the document must be an object or an array    |
@@ -415,6 +416,8 @@ def check(filename: str, text: str) -> tuple[str, str]:
         return _directives(text)
     if filename.endswith(".reg"):
         return _reg(text)
+    if filename == "mongod.conf":
+        return _yaml(text)
     if filename == "nginx.conf" or filename.endswith(".conf"):
         return _nginx(text)
     if filename == "java.security":

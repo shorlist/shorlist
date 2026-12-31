@@ -4,12 +4,12 @@ family: "TLS"
 parameter_set: null
 role: "n.a."
 form_kind: "config_value"
-language_or_product: "MongoDB (mongod.conf, YAML)"
+language_or_product: "MongoDB (mongod.conf)"
 row_kind: "defect"
 negative: true
 decoy_class: "ban_list"
 literal: "    disabledProtocols: TLS1_0,TLS1_1"
-context_filename: "mongod.yaml"
+context_filename: "mongod.conf"
 context_template: |
   net:
     tls:
@@ -33,4 +33,3 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-31"
-notes: "Planted as mongod.yaml, because *.conf files other than the named ones get the nginx check."
