@@ -1,0 +1,36 @@
+id: "SL-7420"
+title: "hostapd: wep_key0"
+family: "RC4"
+parameter_set: null
+role: "encryption"
+form_kind: "config_value"
+language_or_product: "hostapd (hostapd.conf)"
+negative: false
+literal: "wep_key0=123456789a"
+context_filename: "hostapd.conf"
+context_template: |
+  interface=wlan0
+  ssid=example
+  wep_default_key=0
+  wep_key0=123456789a
+expected:
+  family: "RC4"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Cipher Algorithms: RC4 (D)"
+  quote: "| RC4 | | D |"
+source:
+  - url: "https://github.com/freebsd/freebsd-src/blob/225a89e16f2a7d6156d8f91da0bab216bade6801/contrib/wpa/hostapd/hostapd.conf"
+    section: "Static WEP key configuration"
+    read_at: "2026-12-31"
+    quote: "#wep_key0=123456789a"
+  - url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-97.pdf"
+    section: "NIST SP 800-97, Section 3.2"
+    read_at: "2026-12-31"
+    quote: "The WEP protocol, part of the IEEE 802.11 standard, uses the RC4 stream cipher algorithm to encrypt"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "WEP encrypts with RC4. The key is the example in hostapd.conf. hostapd.conf is read in FreeBSD's copy: the project's own server answers automated reading with a bot check."

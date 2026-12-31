@@ -1,0 +1,30 @@
+id: "SL-7291"
+title: "ssh-keygen: hybrid mldsa44-ed25519 key"
+family: "ML-DSA"
+parameter_set: "ssh-mldsa44-ed25519"
+role: "signature"
+form_kind: "cli"
+language_or_product: "OpenSSH 10.6 ssh-keygen"
+negative: false
+literal: "ssh-keygen -t mldsa44-ed25519 -f id_mldsa44_ed25519"
+context_filename: "genkey.sh"
+context_template: |
+  #!/bin/sh
+  ssh-keygen -t mldsa44-ed25519 -f id_mldsa44_ed25519
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssh/openssh-portable/blob/V_10_6_P2/ssh-keygen.1"
+    section: "ssh-keygen(1) OpenSSH 10.6p2, -t"
+    read_at: "2026-12-08"
+    quote: ".It Fl t Cm ecdsa | ecdsa-sk | ed25519 | ed25519-sk | mldsa44-ed25519 | rsa"
+  - url: "https://github.com/openssh/openssh-portable/blob/V_10_6_P2/ssh-mldsa-eddsa.c"
+    section: "SSH_MLDSA44_ED25519_ALG_NAME"
+    read_at: "2026-12-08"
+    quote: "\"ssh-mldsa44-ed25519\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "Hybrid (ML-DSA-44 with Ed25519): scored on the post-quantum half (ML-DSA). The classical half (Ed25519) is not scored while families.yaml has no hybrid family."

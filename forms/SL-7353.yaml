@@ -1,0 +1,32 @@
+id: "SL-7353"
+title: "gnark-crypto: bls12381.PairingCheck"
+family: "EC"
+parameter_set: "BLS12-381"
+role: "both"
+form_kind: "api_call"
+language_or_product: "Go / gnark-crypto"
+negative: false
+literal: "ok, err := bls12381.PairingCheck(ps, qs)"
+context_filename: "main.go"
+context_template: |
+  package main
+
+  import bls12381 "github.com/consensys/gnark-crypto/ecc/bls12-381"
+
+  func check(ps []bls12381.G1Affine, qs []bls12381.G2Affine) bool {
+  	ok, err := bls12381.PairingCheck(ps, qs)
+  	return err == nil && ok
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/Consensys/gnark-crypto/blob/144d2aae8fa426a0a63770081068b4e93a04eadb/ecc/bls12-381/pairing.go"
+    section: "func PairingCheck"
+    read_at: "2026-12-31"
+    quote: "// PairingCheck calculates the reduced pairing for a set of points and returns True if the result is One"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A pairing on the curve, not a BLS signature: the call names no signature scheme. Shor's algorithm breaks the curve's discrete logarithm, so the family is EC, as for the curve name (SL-1095). No weakness is claimed for the curve (compare BN254, SL-7284)."

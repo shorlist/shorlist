@@ -1,0 +1,39 @@
+id: "candidate"
+title: "Decoy: SageMath E = EllipticCurve(Fp2, [1, 0]) in SQIsign precomputation (not Java's EllipticCurve)"
+family: "EC"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "Python / SageMath (SQIsign scripts)"
+negative: true
+decoy_class: "comment"
+literal: "    E = EllipticCurve(Fp2, [1, 0])"
+context_filename: "torsion_basis.py"
+context_template: |
+  from sage.all import ZZ, GF, EllipticCurve
+
+
+  def curve():
+      p, f = 27 * 2**500 - 1, 500
+      Fp2 = GF(p**2, modulus=[1, 0, 1], names="i")
+      E = EllipticCurve(Fp2, [1, 0])
+      E.set_order((p + 1) ** 2)
+      return E
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/SQISign/the-sqisign/blob/4392da594bbd099b6ecd7b2fa8431c2ba498c4cc/scripts/precomp/torsion_basis.py"
+    section: "EllipticCurve"
+    read_at: "2026-12-23"
+    quote: "E = EllipticCurve(Fp2, [1, 0])"
+  - url: "https://github.com/SQISign/the-sqisign/blob/4392da594bbd099b6ecd7b2fa8431c2ba498c4cc/scripts/precomp/torsion_basis.py"
+    section: "import"
+    read_at: "2026-12-23"
+    quote: "from sage.all import ZZ, GF, EllipticCurve, parallel"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; SageMath's EllipticCurve over GF(p^2) is a supersingular curve built for SQIsign's precomputation, not a classical elliptic-curve key. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. homonym) before it can be a row."
+notes: "Same open question as the ec_point_t candidate. qrp-mcp 0.60.0 row 984 (SageMath half)."

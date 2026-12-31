@@ -1,0 +1,29 @@
+id: "candidate"
+title: "Net-SNMP snmpd.conf: createUser ... MD5 ... DES"
+family: "DES"
+parameter_set: null
+role: "encryption"
+form_kind: "config_value"
+language_or_product: "Net-SNMP (snmpd.conf)"
+negative: false
+literal: "createUser monitor MD5 \"authpassphrase\" DES"
+context_filename: "snmpd.conf"
+context_template: |
+  createUser monitor MD5 "authpassphrase" DES
+expected:
+  family: "DES"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Cipher Algorithms: DES (D)"
+  quote: "| DES | | D |"
+source:
+  - url: "https://github.com/net-snmp/net-snmp/blob/f278dbe89964cd558a8f728e9a16597d1ba00049/man/snmpd.conf.5.def"
+    section: "createUser"
+    read_at: "2026-12-31"
+    quote: "username (MD5|SHA|SHA-512|SHA-384|SHA-256|SHA-224) authpassphrase [DES|AES] [privpassphrase]"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "One line pins two weak families (MD5 for authentication, DES for privacy); a row scores one. SL rows with one family per line are defAuthType and defPrivType in snmp.conf."

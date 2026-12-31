@@ -1,0 +1,35 @@
+id: "candidate"
+title: "Decoy: \"name\": \"bitcoinjs-lib\" in bitcoinjs-lib's own package.json"
+family: "ECDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "dependency"
+language_or_product: "Node.js / npm (package.json)"
+negative: true
+decoy_class: "comment"
+literal: "  \"name\": \"bitcoinjs-lib\","
+context_filename: "package.json"
+context_template: |
+  {
+    "name": "bitcoinjs-lib",
+    "version": "7.0.5",
+    "description": "Client-side Bitcoin JavaScript library"
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/bitcoinjs/bitcoinjs-lib/blob/213563ff6b6ee363541449ebc0f6927d4d556921/package.json"
+    section: "name"
+    read_at: "2026-12-23"
+    quote: "\"name\": \"bitcoinjs-lib\","
+  - url: "https://github.com/bitcoinjs/bitcoinjs-lib/blob/213563ff6b6ee363541449ebc0f6927d4d556921/package.json"
+    section: "description"
+    read_at: "2026-12-23"
+    quote: "\"description\": \"Client-side Bitcoin JavaScript library\","
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; it is the package's own name in its own manifest; the package is what it is, it does not depend on itself. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. own_name) before it can be a row."
+notes: "Another package declaring bitcoinjs-lib as a dependency is a dependency form. qrp-mcp 0.60.0 row 781."

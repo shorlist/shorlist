@@ -1,0 +1,40 @@
+id: "candidate"
+title: "Decoy: SPDX checksum record, algorithm SHA1"
+family: "SHA-1"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "SPDX 2.3 (JSON)"
+negative: true
+decoy_class: "comment"
+literal: "{ \"algorithm\": \"SHA1\", \"checksumValue\": \"85ed0817af83a24ad8da68c2b5094de69833983c\" }"
+context_filename: "app.spdx.json"
+context_template: |
+  {
+    "spdxVersion": "SPDX-2.3",
+    "packages": [
+      {
+        "name": "app",
+        "checksums": [
+          { "algorithm": "SHA1", "checksumValue": "85ed0817af83a24ad8da68c2b5094de69833983c" }
+        ]
+      }
+    ]
+  }
+expected:
+  family: "SHA-1"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "legacy_use"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: SHA-1 (L)"
+  quote: "| SHA-1 | [RFC 3174](https://www.rfc-editor.org/info/rfc3174) & [RFC 6194](https://www.rfc-editor.org/info/rfc6194) | L | Not suitable for HMAC, KDF, RBG, digital signatures |"
+source:
+  - url: "https://github.com/spdx/spdx-spec/blob/v2.3/chapters/package-information.md"
+    section: "7.10 Package checksum field"
+    read_at: "2026-12-31"
+    quote: "PackageChecksum: SHA1: 85ed0817af83a24ad8da68c2b5094de69833983c"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; it is a record of a digest that something else computed; the same holds for the hash named beside a Git object id. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. recorded: a value written down, not computed here) before it can be a row. Open too: whether a recorded SHA-1 digest is a use, since a reader of the SBOM checks against it."

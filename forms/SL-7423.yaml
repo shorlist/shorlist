@@ -1,0 +1,53 @@
+id: "SL-7423"
+title: "nginx: ssl_protocols TLSv1 TLSv1.2"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "nginx"
+row_kind: "defect"
+negative: false
+literal: "ssl_protocols TLSv1 TLSv1.2;"
+context_filename: "nginx.conf"
+context_template: |
+  events {}
+  http {
+      server {
+          listen 443 ssl;
+          ssl_protocols TLSv1 TLSv1.2;
+      }
+  }
+right_template: |
+  events {}
+  http {
+      server {
+          listen 443 ssl;
+          ssl_protocols TLSv1.2 TLSv1.3;
+      }
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://github.com/nginx/nginx.org/blob/a13e0c8ca39dfa1119410ec07daa9217de24a7a7/xml/en/docs/http/ngx_http_ssl_module.xml"
+    section: "ssl_protocols"
+    read_at: "2026-12-31"
+    quote: "<default>TLSv1.2 TLSv1.3</default>"
+  - url: "https://github.com/nginx/nginx.org/blob/a13e0c8ca39dfa1119410ec07daa9217de24a7a7/xml/en/docs/http/ngx_http_ssl_module.xml"
+    section: "ssl_protocols"
+    read_at: "2026-12-31"
+    quote: "[<literal>TLSv1</literal>]"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,46 @@
+id: "SL-7317"
+title: "Flask: app.config[\"SECRET_KEY\"] as a string literal"
+family: "HMAC"
+parameter_set: null
+role: "mac"
+form_kind: "config_value"
+language_or_product: "Python / Flask 3.1"
+negative: false
+row_kind: "defect"
+literal: "app.config[\"SECRET_KEY\"] = \"0123456789abcdef0123456789abcdef\""
+context_filename: "app.py"
+context_template: |
+  from flask import Flask
+
+  app = Flask(__name__)
+  app.config["SECRET_KEY"] = "0123456789abcdef0123456789abcdef"
+right_template: |
+  import os
+
+  from flask import Flask
+
+  app = Flask(__name__)
+  app.config["SECRET_KEY"] = os.environ["FLASK_SECRET_KEY"]
+expected:
+  family: "HMAC"
+  role: "mac"
+  size: "undetermined"
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/pallets/flask/blob/3.1.3/docs/config.rst"
+    section: "SECRET_KEY"
+    read_at: "2026-12-12"
+    quote: "A secret key that will be used for securely signing the session cookie"
+  - url: "https://github.com/pallets/flask/blob/3.1.3/src/flask/sessions.py"
+    section: "SecureCookieSessionInterface.key_derivation"
+    read_at: "2026-12-12"
+    quote: "key_derivation = \"hmac\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "The secret keys the session-cookie signature (itsdangerous, HMAC key derivation). Key value is synthetic."

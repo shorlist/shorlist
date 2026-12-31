@@ -37,7 +37,7 @@ post_quantum:          # NIST FIPS 203 / 204 / 205, SP 800-208
 # ── Added in v0.2 (wave 4 and wave 5). Scored on separate axes: a scanner gains or loses
 # nothing on the quantum axis for these. See CONTRIBUTING.md, "Weak rows and defect rows".
 
-classically_weak:      # broken or disallowed by classical attack; anchors SP 800-131A r2, BSI TR-02102
+classically_weak:      # broken or disallowed by classical attack; anchors SP 800-131A r2, BSI TR-02102 (Rainbow: ePrint 2022/214)
   SHA-1:   {cyclonedx: [SHA-1], role: hash}
   MD5:     {cyclonedx: [MD5], role: hash}
   MD4:     {cyclonedx: [MD4], role: hash}
@@ -45,6 +45,7 @@ classically_weak:      # broken or disallowed by classical attack; anchors SP 80
   3DES:    {cyclonedx: [3DES], role: encryption}
   RC4:     {cyclonedx: [RC4], role: encryption}
   RC2:     {cyclonedx: [RC2], role: encryption}
+  Rainbow: {cyclonedx: [], role: signature, note: "a post-quantum signature candidate broken by a classical key-recovery attack (W. Beullens, ePrint 2022/214), as SIKE was; anchored on that paper, not on SP 800-131A or TR-02102. Last in liboqs 0.7.2"}
 
 defect_only:           # sound primitives; allowed only in rows with row_kind: defect (misuse)
   AES:      {cyclonedx: [AES], role: encryption}

@@ -1,0 +1,35 @@
+id: "SL-7410"
+title: "Go: uuid.NewMD5"
+family: "MD5"
+parameter_set: null
+role: "hash"
+form_kind: "api_call"
+language_or_product: "Go / github.com/google/uuid"
+negative: false
+literal: "return uuid.NewMD5(uuid.NameSpaceDNS, name)"
+context_filename: "ids.go"
+context_template: |
+  package main
+
+  import "github.com/google/uuid"
+
+  func id(name []byte) uuid.UUID {
+  	return uuid.NewMD5(uuid.NameSpaceDNS, name)
+  }
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://github.com/google/uuid/blob/2d3c2a9cc518326daf99a383f07c4d3c44317e4d/hash.go"
+    section: "NewMD5"
+    read_at: "2026-12-31"
+    quote: "// NewMD5 returns a new MD5 (Version 3) UUID based on the"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A name-based UUID is an identifier, not a security control; the hash is computed all the same, as with usedforsecurity=False (SL-4005)."

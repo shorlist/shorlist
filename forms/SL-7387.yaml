@@ -1,0 +1,34 @@
+id: "SL-7387"
+title: "OpenSSL: SSL_CTX_set_cipher_list(ctx, \"ECDHE-RSA-AES128-GCM-SHA256\")"
+family: "ECDH"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "C / OpenSSL 3.6"
+negative: false
+literal: "return SSL_CTX_set_cipher_list(ctx, \"ECDHE-RSA-AES128-GCM-SHA256\");"
+context_filename: "tls.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  int ciphers(SSL_CTX *ctx)
+  {
+      return SSL_CTX_set_cipher_list(ctx, "ECDHE-RSA-AES128-GCM-SHA256");
+  }
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man3/SSL_CTX_set_cipher_list.pod"
+    section: "DESCRIPTION"
+    read_at: "2026-12-31"
+    quote: "SSL_CTX_set_cipher_list() sets the list of available ciphers (TLSv1.2 and below)"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man1/openssl-ciphers.pod.in"
+    section: "AES cipher suites for TLS v1.2"
+    read_at: "2026-12-31"
+    quote: "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "Scored on the key exchange (ECDH), as the TLS cipher-suite rows and SL-7315 are; the suite also names RSA authentication."

@@ -1,0 +1,33 @@
+id: "SL-7393"
+title: ".NET: X509Certificate2.GetRSAPrivateKey()"
+family: "RSA"
+parameter_set: null
+role: "both"
+form_kind: "api_call"
+language_or_product: "C# / .NET System.Security.Cryptography"
+negative: false
+literal: "return cert.GetRSAPrivateKey();"
+context_filename: "Keys.cs"
+context_template: |
+  using System.Security.Cryptography;
+  using System.Security.Cryptography.X509Certificates;
+
+  static class Keys
+  {
+      public static RSA Load(X509Certificate2 cert)
+      {
+          return cert.GetRSAPrivateKey();
+      }
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.rsacertificateextensions.getrsaprivatekey"
+    section: "RSACertificateExtensions.GetRSAPrivateKey"
+    read_at: "2026-12-31"
+    quote: "Gets the RSA private key from the X509Certificate2."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

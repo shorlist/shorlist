@@ -1,0 +1,38 @@
+id: "SL-7348"
+title: "Go crypto/hpke: DHKEM(ecdh.X25519()).GenerateKey()"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "Go / stdlib"
+negative: false
+literal: "priv, err := hpke.DHKEM(ecdh.X25519()).GenerateKey()"
+context_filename: "hpke.go"
+context_template: |
+  package main
+
+  import (
+  	"crypto/ecdh"
+  	"crypto/hpke"
+  )
+
+  func main() {
+  	priv, err := hpke.DHKEM(ecdh.X25519()).GenerateKey()
+  	_, _ = priv, err
+  }
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://pkg.go.dev/crypto/hpke@go1.27.5"
+    section: "func DHKEM"
+    read_at: "2026-12-31"
+    quote: "DHKEM(X25519, HKDF-SHA256) depending on curve."
+  - url: "https://go.dev/doc/go1.26"
+    section: "New crypto/hpke package"
+    read_at: "2026-12-31"
+    quote: "package implements Hybrid Public Key Encryption"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,29 @@
+id: "SL-7330"
+title: "Decoy: cmake -DOQS_ENABLE_SIG_ML_DSA=OFF"
+family: "ML-DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "cli"
+language_or_product: "CMake / liboqs 0.17"
+negative: true
+decoy_class: "switch_off"
+literal: "cmake -GNinja -DOQS_ENABLE_SIG_ML_DSA=OFF .."
+context_filename: "build.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  cmake -GNinja -DOQS_ENABLE_SIG_ML_DSA=OFF ..
+  ninja
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/open-quantum-safe/liboqs/blob/0.17.0/CONFIGURE.md"
+    section: "OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG"
+    read_at: "2026-12-18"
+    quote: "When `OFF`, `ALG` and its code are excluded from the build process."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "qrp-mcp batch-0.59.0 row 874 (-DX=OFF)."

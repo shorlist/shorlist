@@ -1,0 +1,31 @@
+id: "SL-7378"
+title: "PyNaCl: nacl.signing.SigningKey.generate()"
+family: "EdDSA"
+cyclonedx_family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Python / PyNaCl"
+negative: false
+literal: "signing_key = nacl.signing.SigningKey.generate()"
+context_filename: "keys.py"
+context_template: |
+  import nacl.signing
+
+  signing_key = nacl.signing.SigningKey.generate()
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/pyca/pynacl/blob/29f19b432da07c8b81e78f36955a03557ed69266/docs/signing.rst"
+    section: "Digital Signatures: Signer's perspective"
+    read_at: "2026-12-31"
+    quote: "signing_key = SigningKey.generate()"
+  - url: "https://github.com/pyca/pynacl/blob/29f19b432da07c8b81e78f36955a03557ed69266/docs/signing.rst"
+    section: "Algorithm"
+    read_at: "2026-12-31"
+    quote: "Ed25519"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

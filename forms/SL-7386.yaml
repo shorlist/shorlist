@@ -1,0 +1,31 @@
+id: "SL-7386"
+title: "micro-ecc: uECC_sign"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "C / micro-ecc"
+negative: false
+literal: "return uECC_sign(priv, hash, 32, sig, uECC_secp256r1());"
+context_filename: "sign.c"
+context_template: |
+  #include <stdint.h>
+  #include "uECC.h"
+
+  int sign(const uint8_t *priv, const uint8_t *hash, uint8_t *sig)
+  {
+      return uECC_sign(priv, hash, 32, sig, uECC_secp256r1());
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/kmackay/micro-ecc/blob/d42483dbe7ea4c569a9f80772337c4eb067c7332/uECC.h"
+    section: "uECC_sign"
+    read_at: "2026-12-31"
+    quote: "Specifies whether ECDSA functions (uECC_sign, uECC_sign_deterministic, uECC_verify,"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

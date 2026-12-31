@@ -1,0 +1,28 @@
+id: "SL-7381"
+title: "Noise protocol name Noise_IK_448_ChaChaPoly_BLAKE2b"
+family: "X448"
+parameter_set: "X448"
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "Python / any (Noise protocol name)"
+negative: false
+literal: "NOISE_PROTOCOL = \"Noise_IK_448_ChaChaPoly_BLAKE2b\""
+context_filename: "noise_policy.py"
+context_template: |
+  NOISE_PROTOCOL = "Noise_IK_448_ChaChaPoly_BLAKE2b"
+expected:
+  family: "X448"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/noiseprotocol/noise_spec/blob/ecdf084ece2bf92b16b1201b6ae5c99d23fb4151/noise.md"
+    section: "8. Protocol names and modifiers"
+    read_at: "2026-12-31"
+    quote: "`Noise_IK_448_ChaChaPoly_BLAKE2b`"
+  - url: "https://github.com/noiseprotocol/noise_spec/blob/ecdf084ece2bf92b16b1201b6ae5c99d23fb4151/noise.md"
+    section: "12.2. The 448 DH functions"
+    read_at: "2026-12-31"
+    quote: "Executes the Curve448 DH function (aka \"X448\" in [@rfc7748])."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

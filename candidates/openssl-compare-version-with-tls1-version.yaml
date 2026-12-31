@@ -1,0 +1,40 @@
+id: "candidate"
+title: "Decoy: if (version == TLS1_VERSION), a comparison"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / OpenSSL 3.6"
+row_kind: "defect"
+negative: true
+decoy_class: "comment"
+literal: "if (version == TLS1_VERSION)"
+context_filename: "names.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  const char *name(int version)
+  {
+      if (version == TLS1_VERSION)
+          return "old";
+      return "other";
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man3/SSL_CTX_set_min_proto_version.pod"
+    section: "DESCRIPTION"
+    read_at: "2026-12-31"
+    quote: "B<TLS1_VERSION>"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; the constant is compared with, not set. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. compared) before it can be a row."

@@ -1,0 +1,33 @@
+id: "SL-7399"
+title: "Terraform aws_key_pair: public_key = \"ssh-rsa ...\""
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "config_value"
+language_or_product: "Terraform / hashicorp/aws (aws_key_pair)"
+negative: false
+literal: "  public_key = \"ssh-rsa AAAA user@example.com\""
+context_filename: "main.tf"
+context_template: |
+  resource "aws_key_pair" "deployer" {
+    key_name   = "deployer-key"
+    public_key = "ssh-rsa AAAA user@example.com"
+  }
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/hashicorp/terraform-provider-aws/blob/1666bf4cdcd065b8665545eba88ac5e5511f3a39/website/docs/r/key_pair.html.markdown"
+    section: "Example Usage"
+    read_at: "2026-12-31"
+    quote: "public_key = \"ssh-rsa AAAAB3NzaC1yc2E"
+  - url: "https://github.com/hashicorp/terraform-provider-aws/blob/1666bf4cdcd065b8665545eba88ac5e5511f3a39/website/docs/r/key_pair.html.markdown"
+    section: "Argument Reference"
+    read_at: "2026-12-31"
+    quote: "`public_key` - (Required) Public key material."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A public key written as a string. The base64 key field is a placeholder, not key material, as in SL-3617."

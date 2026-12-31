@@ -1,0 +1,27 @@
+id: "SL-7373"
+title: "ssh2: utils.generateKeyPairSync('ed25519')"
+family: "EdDSA"
+cyclonedx_family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "api_string"
+language_or_product: "JavaScript / ssh2"
+negative: false
+literal: "const keys = utils.generateKeyPairSync('ed25519');"
+context_filename: "keys.js"
+context_template: |
+  const { utils } = require('ssh2');
+
+  const keys = utils.generateKeyPairSync('ed25519');
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/mscdex/ssh2/blob/0bd819100bae2c0fb12f447f1043b3bf9372f16a/README.md"
+    section: "Generate an SSH key"
+    read_at: "2026-12-31"
+    quote: "let keys = generateKeyPairSync('ed25519');"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

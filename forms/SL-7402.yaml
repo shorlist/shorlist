@@ -1,0 +1,26 @@
+id: "SL-7402"
+title: "Postfix main.cf: tls_ffdhe_auto_groups = ffdhe2048"
+family: "DH"
+parameter_set: "ffdhe2048"
+role: "key_establishment"
+form_kind: "config_value"
+language_or_product: "Postfix (main.cf)"
+negative: false
+literal: "tls_ffdhe_auto_groups = ffdhe2048"
+context_filename: "main.cf"
+context_template: |
+  smtpd_tls_security_level = may
+  tls_ffdhe_auto_groups = ffdhe2048
+expected:
+  family: "DH"
+  role: "key_establishment"
+  size: 2048
+source:
+  - url: "https://github.com/vdukhovni/postfix/blob/d0b8ee48c32a5cacd9d91654bb21d2e245ed2766/postfix/proto/postconf.proto"
+    section: "tls_ffdhe_auto_groups"
+    read_at: "2026-12-31"
+    quote: "The prioritized list of finite-field Diffie-Hellman ephemeral (FFDHE) key exchange groups supported by the Postfix SMTP client and server."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "Was a candidate since 2026-12-23, waiting only for a syntax check of main.cf."

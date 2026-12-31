@@ -1,0 +1,32 @@
+id: "SL-7418"
+title: "PowerShell: Get-FileHash -Algorithm SHA1"
+family: "SHA-1"
+parameter_set: null
+role: "hash"
+form_kind: "cli"
+language_or_product: "PowerShell / Microsoft.PowerShell.Utility"
+negative: false
+literal: "Get-FileHash -Path .\\setup.exe -Algorithm SHA1"
+context_filename: "sum.ps1"
+context_template: |
+  Get-FileHash -Path .\setup.exe -Algorithm SHA1
+expected:
+  family: "SHA-1"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "legacy_use"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: SHA-1 (L)"
+  quote: "| SHA-1 | [RFC 3174](https://www.rfc-editor.org/info/rfc3174) & [RFC 6194](https://www.rfc-editor.org/info/rfc6194) | L | Not suitable for HMAC, KDF, RBG, digital signatures |"
+source:
+  - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    section: "Syntax"
+    read_at: "2026-12-31"
+    quote: "Get-FileHash [-Path] <String[]> [[-Algorithm] <String>]"
+  - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    section: "Description"
+    read_at: "2026-12-31"
+    quote: "While some hash algorithms, including MD5 and SHA1, are no longer"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

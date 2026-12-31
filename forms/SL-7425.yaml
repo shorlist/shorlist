@@ -1,0 +1,39 @@
+id: "SL-7425"
+title: "PostgreSQL: ssl_min_protocol_version = 'TLSv1'"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "PostgreSQL (postgresql.conf)"
+row_kind: "defect"
+negative: false
+literal: "ssl_min_protocol_version = 'TLSv1'"
+context_filename: "postgresql.conf"
+context_template: |
+  ssl = on
+  ssl_min_protocol_version = 'TLSv1'
+right_template: |
+  ssl = on
+  ssl_min_protocol_version = 'TLSv1.2'
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://github.com/postgres/postgres/blob/8a892d6cbd1e84048456bc8f0f92b67de21dea7d/doc/src/sgml/config.sgml"
+    section: "ssl_min_protocol_version"
+    read_at: "2026-12-31"
+    quote: "currently: <literal>TLSv1</literal>, <literal>TLSv1.1</literal>,"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

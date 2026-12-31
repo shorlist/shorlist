@@ -1,0 +1,33 @@
+id: "SL-7416"
+title: "Perl: Digest::MD5 md5_hex"
+family: "MD5"
+parameter_set: null
+role: "hash"
+form_kind: "api_call"
+language_or_product: "Perl / Digest::MD5"
+negative: false
+literal: "my $digest = md5_hex($data);"
+context_filename: "fp.pl"
+context_template: |
+  use strict;
+  use warnings;
+  use Digest::MD5 qw(md5_hex);
+
+  my $data = 'data';
+  my $digest = md5_hex($data);
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://github.com/Perl/perl5/blob/e122cbea1a01e2ff9382429b8c91b035513e46a0/cpan/Digest-MD5/MD5.pm"
+    section: "SYNOPSIS"
+    read_at: "2026-12-31"
+    quote: "my $digest = md5_hex($data);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

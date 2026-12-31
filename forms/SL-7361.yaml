@@ -1,0 +1,33 @@
+id: "SL-7361"
+title: "Microsoft.IdentityModel: SecurityAlgorithms.RsaSha256"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_call"
+language_or_product: "C# / Microsoft.IdentityModel.Tokens"
+negative: false
+literal: "        return new SigningCredentials(key, SecurityAlgorithms.RsaSha256);"
+context_filename: "Token.cs"
+context_template: |
+  using Microsoft.IdentityModel.Tokens;
+
+  static class Token
+  {
+      public static SigningCredentials Credentials(SecurityKey key)
+      {
+          return new SigningCredentials(key, SecurityAlgorithms.RsaSha256);
+      }
+  }
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/aac075f7df0a7662c4c01596e90e877a5d7de777/src/Microsoft.IdentityModel.Tokens/SecurityAlgorithms.cs"
+    section: "SecurityAlgorithms.RsaSha256"
+    read_at: "2026-12-31"
+    quote: "public const string RsaSha256 = \"RS256\";"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

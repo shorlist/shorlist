@@ -1,0 +1,30 @@
+id: "SL-7290"
+title: "ssh-keygen: hybrid mldsa87-p384 key"
+family: "ML-DSA"
+parameter_set: "ssh-mldsa87-p384"
+role: "signature"
+form_kind: "cli"
+language_or_product: "OpenSSH portable @0b7ebf7 ssh-keygen"
+negative: false
+literal: "ssh-keygen -t mldsa87-p384 -f id_mldsa87_p384"
+context_filename: "genkey.sh"
+context_template: |
+  #!/bin/sh
+  ssh-keygen -t mldsa87-p384 -f id_mldsa87_p384
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssh/openssh-portable/blob/0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d/ssh-keygen.1"
+    section: "ssh-keygen(1), -t"
+    read_at: "2026-12-08"
+    quote: ".Dq mldsa87-p384 ,"
+  - url: "https://github.com/openssh/openssh-portable/blob/0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d/ssh-mldsa-ecdsa.c"
+    section: "SSH_MLDSA87_P384_ALG_NAME"
+    read_at: "2026-12-08"
+    quote: "\"ssh-mldsa87-p384\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "Hybrid (ML-DSA-87 with ECDSA P-384): scored on the post-quantum half (ML-DSA). The classical half (P-384) is not scored while families.yaml has no hybrid family. The key type is in OpenSSH portable at 0b7ebf7 (2026-12-06), after the latest release 10.6p2; the 10.6p2 manual pages do not list it yet."

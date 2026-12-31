@@ -1,0 +1,30 @@
+id: "SL-7390"
+title: "Ruby: EC#dsa_sign_asn1"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: null
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Ruby / openssl"
+negative: false
+literal: "signature = key.dsa_sign_asn1(digest)"
+context_filename: "sign.rb"
+context_template: |
+  require 'openssl'
+
+  def sign(key, digest)
+    signature = key.dsa_sign_asn1(digest)
+    signature
+  end
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/ruby/openssl/blob/4293ef28c0738b706d0d76f1a3f1c6ec05006e06/lib/openssl/pkey.rb"
+    section: "class EC: dsa_sign_asn1"
+    read_at: "2026-12-31"
+    quote: "key.dsa_sign_asn1(data) -> String"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

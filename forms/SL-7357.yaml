@@ -1,0 +1,31 @@
+id: "SL-7357"
+title: "jsonwebtoken: jwt.sign(..., { algorithm: 'RS256' })"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_string"
+language_or_product: "JavaScript / jsonwebtoken"
+negative: false
+literal: "  return jwt.sign(claims, privateKey, { algorithm: 'RS256' });"
+context_filename: "token.js"
+context_template: |
+  const jwt = require('jsonwebtoken');
+
+  function issue(claims, privateKey) {
+    return jwt.sign(claims, privateKey, { algorithm: 'RS256' });
+  }
+
+  module.exports = { issue };
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/auth0/node-jsonwebtoken/blob/b924272f29192e12926b5414546f7c5bfcc9579d/README.md"
+    section: "Usage: jwt.sign"
+    read_at: "2026-12-31"
+    quote: "var token = jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256' });"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

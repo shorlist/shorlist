@@ -1,0 +1,32 @@
+id: "SL-7281"
+title: "Decoy: ecrecover named in a Solidity comment, no call"
+family: "ECDSA"
+parameter_set: "secp256k1"
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "Solidity 0.8"
+negative: true
+decoy_class: "comment"
+literal: "    // ecrecover is not called here: the relayer checks the signer off-chain"
+context_filename: "Registry.sol"
+context_template: |
+  // SPDX-License-Identifier: MIT
+  pragma solidity ^0.8.20;
+
+  contract Registry {
+      // ecrecover is not called here: the relayer checks the signer off-chain
+      mapping(address => bool) public allowed;
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/ethereum/solidity/blob/2f47aa1075cdaa2225d8162773bc0328dd403f1f/docs/units-and-global-variables.rst"
+    section: "Mathematical and Cryptographic Functions: ecrecover"
+    read_at: "2026-12-08"
+    quote: "The function parameters correspond to ECDSA values of the signature:"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A comment that names ecrecover; the contract calls no precompile."

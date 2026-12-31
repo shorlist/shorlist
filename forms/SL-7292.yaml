@@ -1,0 +1,25 @@
+id: "SL-7292"
+title: "authorized_keys: ssh-mldsa44-ed25519 public key"
+family: "ML-DSA"
+parameter_set: "ssh-mldsa44-ed25519"
+role: "signature"
+form_kind: "file_format"
+language_or_product: "OpenSSH 10.6 authorized_keys"
+negative: false
+literal: "ssh-mldsa44-ed25519 AAAA user@example.com"
+context_filename: "authorized_keys"
+context_template: |
+  ssh-mldsa44-ed25519 AAAA user@example.com
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssh/openssh-portable/blob/V_10_6_P2/sshd.8"
+    section: "sshd(8) OpenSSH 10.6p2, AUTHORIZED_KEYS FILE FORMAT: supported key types"
+    read_at: "2026-12-08"
+    quote: "ssh-mldsa44-ed25519"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The base64 key field is a placeholder, not key material. Hybrid (ML-DSA-44 with Ed25519): scored on the post-quantum half (ML-DSA). The classical half (Ed25519) is not scored while families.yaml has no hybrid family."

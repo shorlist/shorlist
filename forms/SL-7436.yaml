@@ -1,0 +1,44 @@
+id: "SL-7436"
+title: "Windows SCHANNEL: TLS 1.0 client enabled in the registry"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Windows / SCHANNEL (.reg)"
+row_kind: "defect"
+negative: false
+literal: "\"Enabled\"=dword:00000001"
+context_filename: "schannel.reg"
+context_template: |
+  Windows Registry Editor Version 5.00
+
+  [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client]
+  "Enabled"=dword:00000001
+right_template: |
+  Windows Registry Editor Version 5.00
+
+  [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Client]
+  "Enabled"=dword:00000000
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings"
+    section: "TLS, DTLS, and SSL protocol version settings"
+    read_at: "2026-12-31"
+    quote: "The following example shows TLS 1.0 client set to the Enabled state:"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The key on the line above names the version; the value turns it on or off."

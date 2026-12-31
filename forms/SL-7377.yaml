@@ -1,0 +1,27 @@
+id: "SL-7377"
+title: "python-ecdsa: SigningKey.generate(curve=NIST384p)"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-384"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Python / ecdsa"
+negative: false
+literal: "sk = ecdsa.SigningKey.generate(curve=ecdsa.NIST384p)"
+context_filename: "keys.py"
+context_template: |
+  import ecdsa
+
+  sk = ecdsa.SigningKey.generate(curve=ecdsa.NIST384p)
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 384
+source:
+  - url: "https://github.com/tlsfuzzer/python-ecdsa/blob/71e3fc7240cf31584fb0e10bd58e2830f2fc5afc/README.md"
+    section: "Usage"
+    read_at: "2026-12-31"
+    quote: "sk = SigningKey.generate(curve=NIST384p)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

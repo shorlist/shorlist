@@ -46,7 +46,7 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.4.1"
+  "version": "0.5.0"
  },
  "tool": {
   "name": "cyclonedx-cli",
@@ -1586,10 +1586,10 @@
    "listener": "-"
   }
  ],
- "fingerprint": "74f4cb1e8b55218c770590400e83b4f2ffc19525e88c470eaaeecd46c1316c7d",
+ "fingerprint": "f80c5130935ac5bb19ca8c8e1ab666c9f5a388691891fdffa14b46d90ff9ba7d",
  "fingerprint_rule": "sha256(canonical JSON {rows_sha256, generator_version, tool_version, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-12-06T15:26:54Z",
+  "at": "2026-12-18T18:57:55Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },

@@ -1,0 +1,35 @@
+id: "SL-7411"
+title: "Go: uuid.NewSHA1"
+family: "SHA-1"
+parameter_set: null
+role: "hash"
+form_kind: "api_call"
+language_or_product: "Go / github.com/google/uuid"
+negative: false
+literal: "return uuid.NewSHA1(uuid.NameSpaceDNS, name)"
+context_filename: "ids.go"
+context_template: |
+  package main
+
+  import "github.com/google/uuid"
+
+  func id(name []byte) uuid.UUID {
+  	return uuid.NewSHA1(uuid.NameSpaceDNS, name)
+  }
+expected:
+  family: "SHA-1"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "legacy_use"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: SHA-1 (L)"
+  quote: "| SHA-1 | [RFC 3174](https://www.rfc-editor.org/info/rfc3174) & [RFC 6194](https://www.rfc-editor.org/info/rfc6194) | L | Not suitable for HMAC, KDF, RBG, digital signatures |"
+source:
+  - url: "https://github.com/google/uuid/blob/2d3c2a9cc518326daf99a383f07c4d3c44317e4d/hash.go"
+    section: "NewSHA1"
+    read_at: "2026-12-31"
+    quote: "// NewSHA1 returns a new SHA1 (Version 5) UUID based on the"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A name-based UUID is an identifier, not a security control; the hash is computed all the same, as with usedforsecurity=False (SL-4005)."

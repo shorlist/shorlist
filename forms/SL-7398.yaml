@@ -1,0 +1,29 @@
+id: "SL-7398"
+title: "PowerShell: New-SelfSignedCertificate -KeyAlgorithm ECDSA_nistP256"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "cli"
+language_or_product: "PowerShell / PKI module"
+negative: false
+literal: "New-SelfSignedCertificate -DnsName 'www.example.com' -KeyAlgorithm ECDSA_nistP256 -CurveExport CurveName"
+context_filename: "cert.ps1"
+context_template: |
+  New-SelfSignedCertificate -DnsName 'www.example.com' -KeyAlgorithm ECDSA_nistP256 -CurveExport CurveName
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate"
+    section: "Examples"
+    read_at: "2026-12-31"
+    quote: "KeyAlgorithm = 'ECDSA_nistP256'"
+  - url: "https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate"
+    section: "Examples"
+    read_at: "2026-12-31"
+    quote: "CurveExport = 'CurveName'"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

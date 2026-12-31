@@ -1,0 +1,31 @@
+id: "SL-7385"
+title: "micro-ecc: uECC_shared_secret"
+family: "ECDH"
+cyclonedx_family: "ECDH"
+parameter_set: "P-256"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "C / micro-ecc"
+negative: false
+literal: "return uECC_shared_secret(peer, priv, secret, uECC_secp256r1());"
+context_filename: "ecdh.c"
+context_template: |
+  #include <stdint.h>
+  #include "uECC.h"
+
+  int agree(const uint8_t *peer, const uint8_t *priv, uint8_t *secret)
+  {
+      return uECC_shared_secret(peer, priv, secret, uECC_secp256r1());
+  }
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: 256
+source:
+  - url: "https://github.com/kmackay/micro-ecc/blob/d42483dbe7ea4c569a9f80772337c4eb067c7332/uECC.h"
+    section: "uECC_shared_secret"
+    read_at: "2026-12-31"
+    quote: "Compute a shared secret given your secret key and someone else's public key."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

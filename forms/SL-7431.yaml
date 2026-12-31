@@ -1,0 +1,47 @@
+id: "SL-7431"
+title: "Prometheus exporter-toolkit: min_version: TLS10"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Prometheus exporter-toolkit (web-config.yml)"
+row_kind: "defect"
+negative: false
+literal: "  min_version: TLS10"
+context_filename: "web-config.yml"
+context_template: |
+  tls_server_config:
+    cert_file: server.crt
+    key_file: server.key
+    min_version: TLS10
+right_template: |
+  tls_server_config:
+    cert_file: server.crt
+    key_file: server.key
+    min_version: TLS12
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://github.com/prometheus/exporter-toolkit/blob/8381369fd070ff9ea5a628f56f9fb0fb4d952b22/docs/web-configuration.md"
+    section: "tls_server_config"
+    read_at: "2026-12-31"
+    quote: "[ min_version: <string> | default = \"TLS12\" ]"
+  - url: "https://github.com/prometheus/exporter-toolkit/blob/8381369fd070ff9ea5a628f56f9fb0fb4d952b22/web/tls_config.go"
+    section: "tlsVersions"
+    read_at: "2026-12-31"
+    quote: "\"TLS10\": TLSVersion(tls.VersionTLS10),"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

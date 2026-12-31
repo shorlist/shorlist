@@ -1,0 +1,33 @@
+id: "SL-7334"
+title: "Decoy: Botan configure.py --disable-modules=xmss"
+family: "XMSS"
+parameter_set: null
+role: "n.a."
+form_kind: "cli"
+language_or_product: "Botan 3 build (configure.py)"
+negative: true
+decoy_class: "switch_off"
+literal: "./configure.py --disable-modules=xmss"
+context_filename: "build.sh"
+context_template: |
+  #!/bin/sh
+  set -e
+  ./configure.py --disable-modules=xmss
+  make
+expected:
+  family: "XMSS"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/randombit/botan/blob/3.14.1/doc/building.rst"
+    section: "Configure Script"
+    read_at: "2026-12-18"
+    quote: "``--disable-modules=MODS`` for finer grained"
+  - url: "https://github.com/randombit/botan/blob/3.14.1/src/lib/pubkey/xmss/info.txt"
+    section: "module_info"
+    read_at: "2026-12-18"
+    quote: "name -> \"XMSS\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "The module `xmss` (src/lib/pubkey/xmss) is left out of the build. qrp-mcp batch-0.59.0 row 852 (b)."

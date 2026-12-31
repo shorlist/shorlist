@@ -1,0 +1,45 @@
+id: "SL-7430"
+title: "RabbitMQ: ssl_options.versions.2 = tlsv1.1"
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "RabbitMQ (rabbitmq.conf)"
+row_kind: "defect"
+negative: false
+literal: "ssl_options.versions.2 = tlsv1.1"
+context_filename: "rabbitmq.conf"
+context_template: |
+  listeners.ssl.default = 5671
+  ssl_options.versions.1 = tlsv1.2
+  ssl_options.versions.2 = tlsv1.1
+right_template: |
+  listeners.ssl.default = 5671
+  ssl_options.versions.1 = tlsv1.2
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 5"
+    read_at: "2026-12-31"
+    quote: "TLS 1.1 MUST NOT be used."
+  - url: "https://github.com/rabbitmq/rabbitmq-website/blob/cde27b98a41baf50c664cc7918517643c2bda06e/docs/ssl/index.md"
+    section: "TLS versions on the server (#tls-versions-server)"
+    read_at: "2026-12-31"
+    quote: "To limit enabled TLS protocol versions, use the `ssl_options.versions` setting."
+  - url: "https://github.com/rabbitmq/rabbitmq-website/blob/cde27b98a41baf50c664cc7918517643c2bda06e/docs/ssl/index.md"
+    section: "Configuring Cipher Suites"
+    read_at: "2026-12-31"
+    quote: "{ssl, [{versions, ['tlsv1.2', 'tlsv1.1']}]},"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The other version rows here turn on TLS 1.0 or SSL 3.0; this one TLS 1.1, the older value the documentation writes out."

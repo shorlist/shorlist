@@ -1,0 +1,34 @@
+id: "candidate"
+title: "PEM encryption header DEK-Info: DES-EDE3-CBC"
+family: "3DES"
+parameter_set: "three-key"
+role: "encryption"
+form_kind: "file_format"
+language_or_product: "PEM / OpenSSL 3.6"
+negative: false
+literal: "DEK-Info: DES-EDE3-CBC,3F17F5316E2BAC89"
+context_filename: "key.pem"
+context_template: |
+  -----BEGIN RSA PRIVATE KEY-----
+  Proc-Type: 4,ENCRYPTED
+  DEK-Info: DES-EDE3-CBC,3F17F5316E2BAC89
+
+  VGhpcyBpcyBub3QgYSBrZXku
+  -----END RSA PRIVATE KEY-----
+expected:
+  family: "3DES"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "NIST SP 800-131A Rev. 2, Section 2, Table 1: three-key TDEA encryption"
+  quote: "After December 31, 2023, three-key TDEA is disallowed for encryption unless specifically allowed by other NIST guidance."
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man3/PEM_read_bio_PrivateKey.pod"
+    section: "PEM ENCRYPTION FORMAT"
+    read_at: "2026-12-31"
+    quote: "DEK-Info: DES-EDE3-CBC,3F17F5316E2BAC89"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "Two reasons: the PEM label above it is itself a form (RSA, SL-3596), which CONTRIBUTING rule 4 forbids in the template, and the header cannot stand without it; and the PEM check accepts only base64 between BEGIN and END, not RFC 1421 headers."

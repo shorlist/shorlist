@@ -1,0 +1,33 @@
+id: "SL-7294"
+title: "Boto3 kms.create_key KeySpec RSA_4096, KeyUsage ENCRYPT_DECRYPT"
+family: "RSA"
+cyclonedx_family: "RSAES-OAEP"
+parameter_set: "4096"
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "Python / Boto3 (kms)"
+negative: false
+literal: "key = kms.create_key(KeySpec=\"RSA_4096\", KeyUsage=\"ENCRYPT_DECRYPT\")"
+context_filename: "kms_key.py"
+context_template: |
+  import boto3
+
+  kms = boto3.client("kms")
+  key = kms.create_key(KeySpec="RSA_4096", KeyUsage="ENCRYPT_DECRYPT")
+expected:
+  family: "RSA"
+  role: "key_establishment"
+  size: 4096
+source:
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html"
+    section: "Request Parameters: KeyUsage"
+    read_at: "2026-12-08"
+    quote: "KMS keys with RSA key pairs can be used to encrypt and decrypt data or sign and verify messages (but not both)."
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+    section: "Request Parameters: EncryptionAlgorithm"
+    read_at: "2026-12-08"
+    quote: "Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The key usage on the same line (ENCRYPT_DECRYPT) makes it an RSAES-OAEP encryption key; the RSA_3072 form of the same call is SL-3025."

@@ -1,0 +1,34 @@
+id: "candidate"
+title: "Decoy: hashlib.sha256(b\"md5\"), the name as the message"
+family: "MD5"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "Python / hashlib"
+negative: true
+decoy_class: "comment"
+literal: "return hashlib.sha256(b\"md5\").hexdigest()"
+context_filename: "label.py"
+context_template: |
+  import hashlib
+
+
+  def label():
+      return hashlib.sha256(b"md5").hexdigest()
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://github.com/python/cpython/blob/281a63805b9a38c8c67eee50f6b223ae54987b55/Doc/library/hashlib.rst"
+    section: "Hash algorithms"
+    read_at: "2026-12-31"
+    quote: "There is one constructor method named for each type of :dfn:`hash`."
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; the name is the data that is hashed. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. data: text given to an operation) before it can be a row. Also CONTRIBUTING rule 4: a decoy's template may not hold a real call, and this form is one (SHA-256, not scored on the weak axis)."

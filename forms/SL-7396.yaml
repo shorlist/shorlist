@@ -1,0 +1,29 @@
+id: "SL-7396"
+title: "Perl: Crypt::PK::Ed25519->new->generate_key"
+family: "EdDSA"
+cyclonedx_family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Perl / CryptX"
+negative: false
+literal: "my $signer = Crypt::PK::Ed25519->new->generate_key;"
+context_filename: "sign.pl"
+context_template: |
+  use strict;
+  use warnings;
+  use Crypt::PK::Ed25519;
+
+  my $signer = Crypt::PK::Ed25519->new->generate_key;
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/DCIT/perl-CryptX/blob/8733b5a56d18ac415f0763a1543bf0d2bfa45527/lib/Crypt/PK/Ed25519.pm"
+    section: "SYNOPSIS"
+    read_at: "2026-12-31"
+    quote: "my $signer = Crypt::PK::Ed25519->new->generate_key;"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

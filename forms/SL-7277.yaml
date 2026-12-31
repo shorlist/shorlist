@@ -1,0 +1,40 @@
+id: "SL-7277"
+title: "btcec (Go): btcec.NewPrivateKey() (secp256k1 key)"
+family: "EC"
+parameter_set: "secp256k1"
+role: "both"
+form_kind: "api_call"
+language_or_product: "Go / btcec v2"
+negative: false
+literal: "\tpriv, err := btcec.NewPrivateKey()"
+context_filename: "main.go"
+context_template: |
+  package main
+
+  import "github.com/btcsuite/btcd/btcec/v2"
+
+  func main() {
+  	priv, err := btcec.NewPrivateKey()
+  	_, _ = priv, err
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://github.com/btcsuite/btcd/blob/2c467023f0cbbc3fee0df6ad1898d957783c6d9f/btcec/privkey.go"
+    section: "func NewPrivateKey"
+    read_at: "2026-12-08"
+    quote: "// NewPrivateKey is a wrapper for ecdsa.GenerateKey that returns a PrivateKey"
+  - url: "https://github.com/btcsuite/btcd/blob/2c467023f0cbbc3fee0df6ad1898d957783c6d9f/btcec/privkey.go"
+    section: "imports: the curve implementation"
+    read_at: "2026-12-08"
+    quote: "secp \"github.com/decred/dcrd/dcrec/secp256k1/v4\""
+  - url: "https://github.com/btcsuite/btcd/blob/2c467023f0cbbc3fee0df6ad1898d957783c6d9f/btcec/go.mod"
+    section: "module path"
+    read_at: "2026-12-08"
+    quote: "module github.com/btcsuite/btcd/btcec/v2"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "A library that works only on secp256k1 and does both signatures and key agreement; key generation does not pin the role, so the family is EC, as for the dependency rows of the same libraries."

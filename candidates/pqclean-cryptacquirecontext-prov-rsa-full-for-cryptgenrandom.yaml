@@ -1,0 +1,63 @@
+id: "candidate"
+title: "Decoy: CryptAcquireContext(..., PROV_RSA_FULL, CRYPT_VERIFYCONTEXT) only for CryptGenRandom"
+family: "RSA"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "C / Windows CryptoAPI (PQClean randombytes)"
+negative: true
+decoy_class: "comment"
+literal: "    tmp = CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL,"
+context_filename: "randombytes.c"
+context_template: |
+  #include <windows.h>
+  #include <wincrypt.h>
+
+  static int randombytes_win32_randombytes(void *buf, const size_t n) {
+      HCRYPTPROV ctx;
+      BOOL tmp;
+
+      tmp = CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL,
+                                CRYPT_VERIFYCONTEXT);
+      if (tmp == FALSE) {
+          return -1;
+      }
+
+      tmp = CryptGenRandom(ctx, (unsigned long)n, (BYTE *) buf);
+      if (tmp == FALSE) {
+          return -1;
+      }
+
+      tmp = CryptReleaseContext(ctx, 0);
+      if (tmp == FALSE) {
+          return -1;
+      }
+
+      return 0;
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/PQClean/PQClean/blob/0586a824fc0d49df0b6b6e9179d8d15d06d0974f/common/randombytes.c"
+    section: "randombytes_win32_randombytes"
+    read_at: "2026-12-23"
+    quote: "tmp = CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT);"
+  - url: "https://github.com/PQClean/PQClean/blob/0586a824fc0d49df0b6b6e9179d8d15d06d0974f/common/randombytes.c"
+    section: "randombytes_win32_randombytes"
+    read_at: "2026-12-23"
+    quote: "tmp = CryptGenRandom(ctx, (unsigned long)n, (BYTE *) buf);"
+  - url: "https://github.com/PQCMayo/MAYO-C/blob/eb67d6afa1fa58c1f1cd56de39782531831a60d4/src/common/randombytes_system.c"
+    section: "randombytes_win32_randombytes"
+    read_at: "2026-12-23"
+    quote: "tmp = CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL,"
+  - url: "https://github.com/SQISign/the-sqisign/blob/4392da594bbd099b6ecd7b2fa8431c2ba498c4cc/src/common/generic/randombytes_system.c"
+    section: "randombytes_win32_randombytes"
+    read_at: "2026-12-23"
+    quote: "tmp = CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT);"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; PROV_RSA_FULL is a CryptoAPI provider type taken only to call CryptGenRandom; no key is made, imported or used. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. rng_only: a context taken for random bytes) before it can be a row."
+notes: "The same lines are in three post-quantum trees (PQClean, MAYO-C, SQIsign). Beside a key operation (CryptGenKey, CryptImportKey, CryptSignHash ...) the provider type would be RSA. qrp-mcp 0.60.0 row 983."

@@ -1,0 +1,36 @@
+id: "candidate"
+title: "Decoy: a project's own function called md5"
+family: "MD5"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "Python / any"
+negative: true
+decoy_class: "comment"
+literal: "return md5(record)"
+context_filename: "names.py"
+context_template: |
+  def md5(record):
+      """Return the label of the record."""
+      return record["label"]
+
+
+  def show(record):
+      return md5(record)
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://docs.python.org/3/reference/compound_stmts.html"
+    section: "Function definitions"
+    read_at: "2026-12-31"
+    quote: "A function definition is an executable statement. Its execution binds the function name in the current local namespace to a function object"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; the function belongs to the project and computes no hash. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. own_name) before it can be a row."

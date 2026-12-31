@@ -1,0 +1,30 @@
+id: "candidate"
+title: "Decoy: export declare function initEccLib(...) in a TypeScript .d.ts"
+family: "ECDSA"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "TypeScript / bitcoinjs-lib (declaration file)"
+negative: true
+decoy_class: "comment"
+literal: "export declare function initEccLib(eccLib: TinySecp256k1Interface | undefined, opts?: {"
+context_filename: "ecc_lib.d.ts"
+context_template: |
+  import { TinySecp256k1Interface } from './types.js';
+  export declare function initEccLib(eccLib: TinySecp256k1Interface | undefined, opts?: {
+      DANGER_DO_NOT_VERIFY_ECCLIB: boolean;
+  }): void;
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/bitcoinjs/bitcoinjs-lib/blob/213563ff6b6ee363541449ebc0f6927d4d556921/src/cjs/ecc_lib.d.ts"
+    section: "initEccLib"
+    read_at: "2026-12-23"
+    quote: "export declare function initEccLib(eccLib: TinySecp256k1Interface | undefined, opts?: {"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+candidate_reason: "parsecheck.py has no syntax check for 'ecc_lib.d.ts' (validate: 'no syntax check ... add one to parsecheck.py'); adding one means a README line, as for web.config and .env in 0.5.0. Checked against the source; only the template check is missing. No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; a .d.ts holds declarations only, nothing that runs. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. declaration) before it can be a row."
+notes: "The call initEccLib(ecc) in a .ts or .js file is a call and stays. qrp-mcp 0.60.0 row 782."

@@ -1,0 +1,26 @@
+id: "SL-7366"
+title: "MicroProfile JWT: mp.jwt.verify.publickey.algorithm=ES256"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "config_value"
+language_or_product: "MicroProfile JWT (microprofile-config.properties)"
+negative: false
+literal: "mp.jwt.verify.publickey.algorithm=ES256"
+context_filename: "microprofile-config.properties"
+context_template: |
+  mp.jwt.verify.issuer=https://issuer.example.com
+  mp.jwt.verify.publickey.algorithm=ES256
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/eclipse/microprofile-jwt-auth/blob/6553cbf1c51324eb8838cd8595c6249a5a8fe628/spec/src/main/asciidoc/configuration.asciidoc"
+    section: "mp.jwt.verify.publickey.algorithm"
+    read_at: "2026-12-31"
+    quote: "This property can be be set to either `RS256` or `ES256`."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

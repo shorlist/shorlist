@@ -1,0 +1,31 @@
+id: "SL-7369"
+title: "@noble/post-quantum: ml_kem768.encapsulate"
+family: "ML-KEM"
+parameter_set: "ML-KEM-768"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "JavaScript / @noble/post-quantum"
+negative: false
+literal: "const { cipherText, sharedSecret } = ml_kem768.encapsulate(publicKey);"
+context_filename: "kem.js"
+context_template: |
+  const { ml_kem768 } = require('@noble/post-quantum/ml-kem.js');
+
+  function wrap(publicKey) {
+    const { cipherText, sharedSecret } = ml_kem768.encapsulate(publicKey);
+    return { cipherText, sharedSecret };
+  }
+
+  module.exports = { wrap };
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/paulmillr/noble-post-quantum/blob/03640f053f627703087f46e937c6482fb66489ae/README.md"
+    section: "ML-KEM shared secrets"
+    read_at: "2026-12-31"
+    quote: "ml_kem768.encapsulate(aliceKeys.publicKey);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

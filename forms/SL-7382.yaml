@@ -1,0 +1,28 @@
+id: "SL-7382"
+title: "rcgen: KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256)"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Rust / rcgen 0.14"
+negative: false
+literal: "let key = rcgen::KeyPair::generate_for(&rcgen::PKCS_ECDSA_P256_SHA256).unwrap();"
+context_filename: "main.rs"
+context_template: |
+  fn main() {
+      let key = rcgen::KeyPair::generate_for(&rcgen::PKCS_ECDSA_P256_SHA256).unwrap();
+      let _ = key;
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://docs.rs/rcgen/0.14.12/rcgen/"
+    section: "Statics"
+    read_at: "2026-12-31"
+    quote: "ECDSA signing using the P-256 curves and SHA-256 hashing as per RFC 5758"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

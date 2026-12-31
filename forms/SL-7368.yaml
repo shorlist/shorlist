@@ -1,0 +1,31 @@
+id: "SL-7368"
+title: "@noble/curves: x25519.getSharedSecret"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "JavaScript / @noble/curves 2"
+negative: false
+literal: "const shared = x25519.getSharedSecret(secretKey, peerPublicKey);"
+context_filename: "kex.js"
+context_template: |
+  const { x25519 } = require('@noble/curves/ed25519.js');
+
+  function agree(secretKey, peerPublicKey) {
+    const shared = x25519.getSharedSecret(secretKey, peerPublicKey);
+    return shared;
+  }
+
+  module.exports = { agree };
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/paulmillr/noble-curves/blob/99b0e0b82119e95641183a5c2350571eb66fbf77/README.md"
+    section: "ECDH"
+    read_at: "2026-12-31"
+    quote: "const sharedKey = x25519.getSharedSecret(alice.secretKey, bob.publicKey);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

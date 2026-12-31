@@ -1,0 +1,37 @@
+id: "SL-7345"
+title: "ML-KEM-768 reference code: #define KYBER_K 3 under the PQClean ML-KEM namespace"
+family: "ML-KEM"
+parameter_set: "ML-KEM-768"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "C / PQClean (ML-KEM reference code)"
+negative: false
+literal: "#define KYBER_K 3"
+context_filename: "params.h"
+context_template: |
+  #ifndef PQCLEAN_MLKEM768_CLEAN_PARAMS_H
+  #define PQCLEAN_MLKEM768_CLEAN_PARAMS_H
+
+  #define KYBER_N 256
+  #define KYBER_Q 3329
+
+  #define KYBER_K 3
+
+  #endif
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/PQClean/PQClean/blob/0586a824fc0d49df0b6b6e9179d8d15d06d0974f/crypto_kem/ml-kem-768/clean/params.h"
+    section: "params.h"
+    read_at: "2026-12-23"
+    quote: "#define KYBER_K 3"
+  - url: "https://github.com/PQClean/PQClean/blob/0586a824fc0d49df0b6b6e9179d8d15d06d0974f/crypto_kem/ml-kem-768/clean/params.h"
+    section: "include guard"
+    read_at: "2026-12-23"
+    quote: "#ifndef PQCLEAN_MLKEM768_CLEAN_PARAMS_H"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-23"
+notes: "ML-KEM's reference code keeps Kyber's internal names (KYBER_N, KYBER_K, KYBER_SYMBYTES ...); the file's namespace PQCLEAN_MLKEM768 says which scheme and set it is. The expected family is ML-KEM, not round-3 Kyber (which families.yaml does not hold). The template has no directory, so only the namespace in the file tells the two apart; outside ML-KEM code a bare KYBER_K stays round-3 Kyber. qrp-mcp 0.60.0 row 987."

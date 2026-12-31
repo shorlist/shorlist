@@ -1,0 +1,31 @@
+id: "SL-7372"
+title: "node-forge: forge.pki.ed25519.generateKeyPair()"
+family: "EdDSA"
+cyclonedx_family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "JavaScript / node-forge"
+negative: false
+literal: "const keypair = forge.pki.ed25519.generateKeyPair();"
+context_filename: "keys.js"
+context_template: |
+  const forge = require('node-forge');
+
+  const keypair = forge.pki.ed25519.generateKeyPair();
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/digitalbazaar/forge/blob/54bc271171cfc54909fe9305f6115721bbb160b9/README.md"
+    section: "ED25519"
+    read_at: "2026-12-31"
+    quote: "var ed25519 = forge.pki.ed25519;"
+  - url: "https://github.com/digitalbazaar/forge/blob/54bc271171cfc54909fe9305f6115721bbb160b9/README.md"
+    section: "ED25519"
+    read_at: "2026-12-31"
+    quote: "var keypair = ed25519.generateKeyPair();"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

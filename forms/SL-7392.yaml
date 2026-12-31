@@ -1,0 +1,35 @@
+id: "SL-7392"
+title: ".NET and Windows signature name sha384ECDSA"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: null
+role: "signature"
+form_kind: "api_string"
+language_or_product: "C# / .NET System.Security.Cryptography"
+negative: false
+literal: "Oid.FromFriendlyName(\"sha384ECDSA\", OidGroup.SignatureAlgorithm);"
+context_filename: "Algo.cs"
+context_template: |
+  using System.Security.Cryptography;
+
+  static class Algo
+  {
+      static readonly Oid Signature = Oid.FromFriendlyName("sha384ECDSA", OidGroup.SignatureAlgorithm);
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.oid.fromfriendlyname"
+    section: "Oid.FromFriendlyName"
+    read_at: "2026-12-31"
+    quote: "Creates an Oid object from an OID friendly name by searching the specified group."
+  - url: "https://github.com/dotnet/runtime/blob/56c0c682c7ba0ce9017436121d8f05bb58cb2d9e/src/libraries/System.Security.Cryptography/src/System/Security/Cryptography/OidLookup.cs"
+    section: "InitializeLookupDictionaries"
+    read_at: "2026-12-31"
+    quote: "AddEntry(\"1.2.840.10045.4.3.3\", \"sha384ECDSA\");"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The name pins the hash (SHA-384), not the curve."

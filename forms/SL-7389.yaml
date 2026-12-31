@@ -1,0 +1,30 @@
+id: "SL-7389"
+title: "Ruby: EC#dh_compute_key"
+family: "ECDH"
+cyclonedx_family: "ECDH"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "Ruby / openssl"
+negative: false
+literal: "secret = key.dh_compute_key(peer_point)"
+context_filename: "agree.rb"
+context_template: |
+  require 'openssl'
+
+  def agree(key, peer_point)
+    secret = key.dh_compute_key(peer_point)
+    secret
+  end
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/ruby/openssl/blob/4293ef28c0738b706d0d76f1a3f1c6ec05006e06/lib/openssl/pkey.rb"
+    section: "OpenSSL::PKey::EC#dh_compute_key"
+    read_at: "2026-12-31"
+    quote: "Derives a shared secret by ECDH."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

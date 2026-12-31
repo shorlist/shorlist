@@ -1,0 +1,42 @@
+id: "SL-7311"
+title: "DLMS/COSEM (Gurux C): cipher.suite = DLMS_SECURITY_SUITE_V1"
+family: "ECDH"
+parameter_set: "P-256"
+role: "key_establishment"
+form_kind: "registry_id"
+language_or_product: "DLMS/COSEM / GuruxDLMS.c"
+negative: false
+literal: "settings->cipher.suite = DLMS_SECURITY_SUITE_V1;"
+context_filename: "client.c"
+context_template: |
+  #include "dlmssettings.h"
+
+  void select_suite(dlmsSettings *settings)
+  {
+      settings->cipher.suite = DLMS_SECURITY_SUITE_V1;
+  }
+expected:
+  family: "ECDH"
+  role: "key_establishment"
+  size: 256
+source:
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/development/include/enums.h"
+    section: "DLMS_SECURITY_SUITE"
+    read_at: "2026-12-12"
+    quote: "AES-GCM-128 authenticated encryption, ECDSA P-256 digital signature, ECDH P-256 key agreement, SHA-256 hash, V.44 compression and AES-128 key wrap."
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/development/include/enums.h"
+    section: "DLMS_SECURITY_SUITE"
+    read_at: "2026-12-12"
+    quote: "DLMS_SECURITY_SUITE_V1 = 1,"
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/development/include/ciphering.h"
+    section: "ciphering: suite"
+    read_at: "2026-12-12"
+    quote: "DLMS_SECURITY_SUITE suite;"
+  - url: "https://github.com/Gurux/GuruxDLMS.c/blob/263ce57a5ad7b6f4f0867ed1d2c26d1f13243725/GuruxDLMSClientExample/src/main.c"
+    section: "client example, option -V"
+    read_at: "2026-12-12"
+    quote: "con.settings.cipher.suite = DLMS_SECURITY_SUITE_V1;"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "A DLMS/COSEM security suite pins its algorithms (Gurux enums.h). Scored on the key-agreement half (ECDH), as the TLS cipher-suite rows are (e.g. SL-0466); the suite also fixes ECDSA P-256 for signatures. The DLMS standard itself (Blue/Green Book) is paywalled; the source is the Gurux library's own definition of the suite."

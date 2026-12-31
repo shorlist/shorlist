@@ -1,0 +1,26 @@
+id: "SL-7401"
+title: "Postfix main.cf: tls_eecdh_auto_curves = x25519"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "config_value"
+language_or_product: "Postfix (main.cf)"
+negative: false
+literal: "tls_eecdh_auto_curves = x25519"
+context_filename: "main.cf"
+context_template: |
+  smtpd_tls_security_level = may
+  tls_eecdh_auto_curves = x25519
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/vdukhovni/postfix/blob/d0b8ee48c32a5cacd9d91654bb21d2e245ed2766/postfix/proto/postconf.proto"
+    section: "tls_eecdh_auto_curves"
+    read_at: "2026-12-31"
+    quote: "The prioritized list of elliptic curves, that should be enabled in the Postfix SMTP client and server."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "Was a candidate since 2026-12-23, waiting only for a syntax check of main.cf."

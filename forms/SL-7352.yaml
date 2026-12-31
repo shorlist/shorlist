@@ -1,0 +1,35 @@
+id: "SL-7352"
+title: "Tink Go: signature.ECDSAP256KeyTemplate()"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Go / tink-go"
+negative: false
+literal: "handle, err := keyset.NewHandle(signature.ECDSAP256KeyTemplate())"
+context_filename: "keys.go"
+context_template: |
+  package main
+
+  import (
+  	"github.com/tink-crypto/tink-go/v2/keyset"
+  	"github.com/tink-crypto/tink-go/v2/signature"
+  )
+
+  func main() {
+  	handle, err := keyset.NewHandle(signature.ECDSAP256KeyTemplate())
+  	_, _ = handle, err
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/tink-crypto/tink-go/blob/d8ecdaa3be6a4e5ca95b655db41e2c7b532187f4/signature/signature_key_templates.go"
+    section: "ECDSAP256KeyTemplate"
+    read_at: "2026-12-31"
+    quote: "// ECDSAP256KeyTemplate is a KeyTemplate that generates a new ECDSA private key with the following parameters:"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,32 @@
+id: "SL-7417"
+title: "PowerShell: Get-FileHash -Algorithm MD5"
+family: "MD5"
+parameter_set: null
+role: "hash"
+form_kind: "cli"
+language_or_product: "PowerShell / Microsoft.PowerShell.Utility"
+negative: false
+literal: "Get-FileHash -Path .\\setup.exe -Algorithm MD5"
+context_filename: "sum.ps1"
+context_template: |
+  Get-FileHash -Path .\setup.exe -Algorithm MD5
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    section: "Syntax"
+    read_at: "2026-12-31"
+    quote: "Get-FileHash [-Path] <String[]> [[-Algorithm] <String>]"
+  - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    section: "Description"
+    read_at: "2026-12-31"
+    quote: "While some hash algorithms, including MD5 and SHA1, are no longer"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,34 @@
+id: "SL-7288"
+title: "ssh-keygen: FIDO ECDSA P-384 (ecdsa384-sk) key"
+family: "ECDSA"
+parameter_set: "P-384"
+role: "signature"
+form_kind: "cli"
+language_or_product: "OpenSSH portable @0b7ebf7 ssh-keygen"
+negative: false
+literal: "ssh-keygen -t ecdsa384-sk -f id_ecdsa384_sk"
+context_filename: "genkey.sh"
+context_template: |
+  #!/bin/sh
+  ssh-keygen -t ecdsa384-sk -f id_ecdsa384_sk
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 384
+source:
+  - url: "https://github.com/openssh/openssh-portable/blob/0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d/ssh-keygen.1"
+    section: "ssh-keygen(1), -t"
+    read_at: "2026-12-08"
+    quote: ".Dq ecdsa384-sk ,"
+  - url: "https://github.com/openssh/openssh-portable/blob/0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d/ssh-ecdsa-sk.c"
+    section: "sshkey_ecdsa_p384_sk_impl"
+    read_at: "2026-12-08"
+    quote: "\"sk-ecdsa-sha2-nistp384@openssh.com\","
+  - url: "https://github.com/openssh/openssh-portable/blob/0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d/PROTOCOL.u2f"
+    section: "PROTOCOL.u2f, SSH U2F Key formats"
+    read_at: "2026-12-08"
+    quote: "sk-ecdsa-sha2-nistp384@openssh.com"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The key type is in OpenSSH portable at 0b7ebf7 (2026-12-06), after the latest release 10.6p2; the 10.6p2 manual pages do not list it yet."

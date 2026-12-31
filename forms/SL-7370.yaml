@@ -1,0 +1,32 @@
+id: "SL-7370"
+title: "@noble/post-quantum: ml_dsa65.sign"
+family: "ML-DSA"
+cyclonedx_family: "ML-DSA"
+parameter_set: "ML-DSA-65"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "JavaScript / @noble/post-quantum"
+negative: false
+literal: "const sig = ml_dsa65.sign(msg, secretKey);"
+context_filename: "sign.js"
+context_template: |
+  const { ml_dsa65 } = require('@noble/post-quantum/ml-dsa.js');
+
+  function sign(msg, secretKey) {
+    const sig = ml_dsa65.sign(msg, secretKey);
+    return sig;
+  }
+
+  module.exports = { sign };
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/paulmillr/noble-post-quantum/blob/03640f053f627703087f46e937c6482fb66489ae/README.md"
+    section: "ML-DSA signatures"
+    read_at: "2026-12-31"
+    quote: "const sig = ml_dsa65.sign(msg, keys.secretKey);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

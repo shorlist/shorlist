@@ -1,0 +1,35 @@
+id: "SL-7403"
+title: "Decoy: GitHub Actions concurrency group demo-mldsa-precheck"
+family: "ML-DSA"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "GitHub Actions workflow"
+negative: true
+decoy_class: "log_string"
+literal: "  group: demo-mldsa-precheck"
+context_filename: "precheck.yml"
+context_template: |
+  name: precheck
+  on: push
+  concurrency:
+    group: demo-mldsa-precheck
+    cancel-in-progress: true
+  jobs:
+    check:
+      runs-on: ubuntu-latest
+      steps:
+        - run: make check
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/github/docs/blob/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/data/reusables/actions/jobs/section-using-concurrency.md"
+    section: "concurrency"
+    read_at: "2026-12-31"
+    quote: "A concurrency group can be any string or expression."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A name somebody chose; `group` here is a queue, not a TLS group. Free text, as the label values of SL-3118 and SL-3222."

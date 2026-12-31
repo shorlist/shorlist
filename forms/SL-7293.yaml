@@ -1,0 +1,36 @@
+id: "SL-7293"
+title: "Boto3 kms.encapsulate EncapsulationAlgorithm ML_KEM"
+family: "ML-KEM"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "Python / Boto3 (kms)"
+negative: false
+literal: "result = kms.encapsulate(KeyId=\"alias/app-mlkem\", EncapsulationAlgorithm=\"ML_KEM\")"
+context_filename: "kms_wrap.py"
+context_template: |
+  import boto3
+
+  kms = boto3.client("kms")
+  result = kms.encapsulate(KeyId="alias/app-mlkem", EncapsulationAlgorithm="ML_KEM")
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encapsulate.html"
+    section: "Encapsulate"
+    read_at: "2026-12-08"
+    quote: "Generates a shared secret and its encapsulated (ciphertext) form using the public key of an ML-KEM KMS key pair."
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encapsulate.html"
+    section: "Request Parameters: EncapsulationAlgorithm"
+    read_at: "2026-12-08"
+    quote: "The only valid value is ML_KEM."
+  - url: "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/kms/client/encapsulate.html"
+    section: "KMS.Client.encapsulate: Request Syntax"
+    read_at: "2026-12-08"
+    quote: "EncapsulationAlgorithm='ML_KEM',"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "The parameter set (ML_KEM_512, 768 or 1024) is the key's KeySpec, not on this line."

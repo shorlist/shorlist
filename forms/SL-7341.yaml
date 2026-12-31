@@ -1,0 +1,34 @@
+id: "SL-7341"
+title: "Decoy: wolfSSL user_settings with WC_CFG_MLKEM 0 and #if WC_CFG_MLKEM"
+family: "ML-KEM"
+parameter_set: null
+role: "n.a."
+form_kind: "config_key"
+language_or_product: "C / wolfSSL (examples/configs)"
+negative: true
+decoy_class: "switch_off"
+literal: "#if WC_CFG_MLKEM"
+context_filename: "user_settings.h"
+context_template: |
+  #define WC_CFG_MLKEM               0
+
+  #if WC_CFG_MLKEM
+      #define WOLFSSL_HAVE_MLKEM
+  #endif
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/wolfSSL/wolfssl/blob/dedb56f87ed907d8a94c340ab3d269d7f8b0acf3/examples/configs/user_settings_embedded.h"
+    section: "WC_CFG_MLKEM"
+    read_at: "2026-12-21"
+    quote: "#define WC_CFG_MLKEM 0"
+  - url: "https://github.com/wolfSSL/wolfssl/blob/dedb56f87ed907d8a94c340ab3d269d7f8b0acf3/examples/configs/user_settings_embedded.h"
+    section: "WC_CFG_MLKEM"
+    read_at: "2026-12-21"
+    quote: "#if WC_CFG_MLKEM #define WOLFSSL_HAVE_MLKEM"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-21"
+notes: "The same file sets WC_CFG_MLKEM to 0, so the #if leaves WOLFSSL_HAVE_MLKEM out: ML-KEM is not built. The line under the #if is a declaration only in a build that is not this one. qrp-mcp 0.59.1 row 959 marks the three lines build_state off; the qrp-mcp adapter reads only evidence_kind, so the row scores false_alarm on every version, as SL-7327 does."

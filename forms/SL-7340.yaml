@@ -1,0 +1,30 @@
+id: "SL-7340"
+title: "Infineon OPTIGA Trust M optiga_crypt_ecdsa_sign"
+family: "ECDSA"
+parameter_set: null
+role: "signature"
+form_kind: "api_call"
+language_or_product: "C / OPTIGA Trust M host library 3.00"
+negative: false
+literal: "return optiga_crypt_ecdsa_sign(me, digest, 32, OPTIGA_KEY_ID_E0F0, signature, len);"
+context_filename: "se.c"
+context_template: |
+  #include "optiga_crypt.h"
+
+  optiga_lib_status_t sign(optiga_crypt_t *me, const uint8_t *digest, uint8_t *signature, uint16_t *len)
+  {
+      return optiga_crypt_ecdsa_sign(me, digest, 32, OPTIGA_KEY_ID_E0F0, signature, len);
+  }
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/Infineon/optiga-trust-m/blob/v3.00.2490/optiga/include/optiga/optiga_crypt.h"
+    section: "optiga_crypt_ecdsa_sign"
+    read_at: "2026-12-18"
+    quote: "Generates a signature for the given digest using private key stored in OPTIGA."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-18"
+notes: "The curve is the stored key's (OID E0F0), not on the line. qrp-mcp 0.58.0 already reports it; the row is in batch 1's list of secure-element calls (row 641)."

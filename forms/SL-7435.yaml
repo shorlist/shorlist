@@ -1,0 +1,57 @@
+id: "SL-7435"
+title: "Terraform aws_cloudfront_distribution: minimum_protocol_version = \"TLSv1\""
+family: "TLS"
+parameter_set: null
+role: "n.a."
+form_kind: "config_value"
+language_or_product: "Terraform / hashicorp/aws (aws_cloudfront_distribution)"
+row_kind: "defect"
+negative: false
+literal: "minimum_protocol_version = \"TLSv1\""
+context_filename: "main.tf"
+context_template: |
+  resource "aws_cloudfront_distribution" "cdn" {
+    enabled = true
+
+    viewer_certificate {
+      acm_certificate_arn      = var.certificate_arn
+      ssl_support_method       = "sni-only"
+      minimum_protocol_version = "TLSv1"
+    }
+  }
+right_template: |
+  resource "aws_cloudfront_distribution" "cdn" {
+    enabled = true
+
+    viewer_certificate {
+      acm_certificate_arn      = var.certificate_arn
+      ssl_support_method       = "sni-only"
+      minimum_protocol_version = "TLSv1.2_2021"
+    }
+  }
+expected:
+  family: "TLS"
+  role: "undetermined"
+  size: "undetermined"
+defect:
+  cwe: "CWE-327"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/327.html"
+    section: "CWE-327, Description"
+    read_at: "2026-12-31"
+    quote: "The product uses a broken or risky cryptographic algorithm or protocol."
+  - url: "https://www.rfc-editor.org/rfc/rfc8996.txt"
+    section: "RFC 8996, Section 4"
+    read_at: "2026-12-31"
+    quote: "TLS 1.0 MUST NOT be used. Negotiation of TLS 1.0 from any version of TLS MUST NOT be permitted."
+  - url: "https://github.com/hashicorp/terraform-provider-aws/blob/1666bf4cdcd065b8665545eba88ac5e5511f3a39/website/docs/r/cloudfront_distribution.html.markdown"
+    section: "viewer_certificate"
+    read_at: "2026-12-31"
+    quote: "`minimum_protocol_version` - Minimum version of the SSL protocol that you want CloudFront to use for HTTPS connections."
+  - url: "https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ViewerCertificate.html"
+    section: "MinimumProtocolVersion"
+    read_at: "2026-12-31"
+    quote: "Valid Values: SSLv3 | TLSv1 | TLSv1_2016 | TLSv1.1_2016"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

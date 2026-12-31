@@ -1,0 +1,37 @@
+id: "SL-7295"
+title: "Boto3 kms.encrypt EncryptionAlgorithm RSAES_OAEP_SHA_256"
+family: "RSA"
+cyclonedx_family: "RSAES-OAEP"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "Python / Boto3 (kms)"
+negative: false
+literal: "ciphertext = kms.encrypt(KeyId=\"alias/app-rsa\", Plaintext=data_key, EncryptionAlgorithm=\"RSAES_OAEP_SHA_256\")"
+context_filename: "kms_wrap.py"
+context_template: |
+  import boto3
+
+  kms = boto3.client("kms")
+
+
+  def wrap(data_key):
+      ciphertext = kms.encrypt(KeyId="alias/app-rsa", Plaintext=data_key, EncryptionAlgorithm="RSAES_OAEP_SHA_256")
+      return ciphertext
+expected:
+  family: "RSA"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+    section: "Request Parameters: EncryptionAlgorithm"
+    read_at: "2026-12-08"
+    quote: "If you are using an asymmetric KMS key, we recommend RSAES_OAEP_SHA_256."
+  - url: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+    section: "Request Parameters: EncryptionAlgorithm"
+    read_at: "2026-12-08"
+    quote: "Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-08"
+notes: "RSA-OAEP wrapping of a data key under an RSA KMS key: key transport, so key establishment. The key size is the key's KeySpec, not on this line."

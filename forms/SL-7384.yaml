@@ -1,0 +1,35 @@
+id: "SL-7384"
+title: "micro-ecc: uECC_make_key on secp256r1"
+family: "EC"
+parameter_set: "P-256"
+role: "both"
+form_kind: "api_call"
+language_or_product: "C / micro-ecc"
+negative: false
+literal: "return uECC_make_key(pub, priv, uECC_secp256r1());"
+context_filename: "keys.c"
+context_template: |
+  #include <stdint.h>
+  #include "uECC.h"
+
+  int make(uint8_t *pub, uint8_t *priv)
+  {
+      return uECC_make_key(pub, priv, uECC_secp256r1());
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://github.com/kmackay/micro-ecc/blob/d42483dbe7ea4c569a9f80772337c4eb067c7332/uECC.h"
+    section: "uECC_make_key"
+    read_at: "2026-12-31"
+    quote: "int uECC_make_key(uint8_t *public_key, uint8_t *private_key, uECC_Curve curve);"
+  - url: "https://github.com/kmackay/micro-ecc/blob/d42483dbe7ea4c569a9f80772337c4eb067c7332/uECC.h"
+    section: "Curves"
+    read_at: "2026-12-31"
+    quote: "uECC_Curve uECC_secp256r1(void);"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The library signs (uECC_sign) and agrees on keys (uECC_shared_secret); making a key pins no role."

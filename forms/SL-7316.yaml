@@ -1,0 +1,44 @@
+id: "SL-7316"
+title: "Django settings.py: SECRET_KEY as a string literal"
+family: "HMAC"
+parameter_set: null
+role: "mac"
+form_kind: "config_value"
+language_or_product: "Python / Django 6.0 (settings.py)"
+negative: false
+row_kind: "defect"
+literal: "SECRET_KEY = \"django-insecure-0123456789abcdefghijklmnopqrstuvwxyz0123456789\""
+context_filename: "settings.py"
+context_template: |
+  DEBUG = False
+  ALLOWED_HOSTS = ["www.example.com"]
+  SECRET_KEY = "django-insecure-0123456789abcdefghijklmnopqrstuvwxyz0123456789"
+right_template: |
+  import os
+
+  DEBUG = False
+  ALLOWED_HOSTS = ["www.example.com"]
+  SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+expected:
+  family: "HMAC"
+  role: "mac"
+  size: "undetermined"
+defect:
+  cwe: "CWE-321"
+source:
+  - url: "https://cwe.mitre.org/data/definitions/321.html"
+    section: "CWE-321 Use of Hard-coded Cryptographic Key: Description"
+    read_at: "2026-12-12"
+    quote: "The product uses a hard-coded, unchangeable cryptographic key."
+  - url: "https://github.com/django/django/blob/6.0.11/docs/ref/settings.txt"
+    section: "SECRET_KEY"
+    read_at: "2026-12-12"
+    quote: "A secret key for a particular Django installation."
+  - url: "https://github.com/django/django/blob/6.0.11/django/core/signing.py"
+    section: "imports: salted_hmac"
+    read_at: "2026-12-12"
+    quote: "from django.utils.crypto import constant_time_compare, salted_hmac"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-12"
+notes: "SECRET_KEY keys Django's signing (salted HMAC: sessions, password-reset tokens, signed cookies). Key value is synthetic."
