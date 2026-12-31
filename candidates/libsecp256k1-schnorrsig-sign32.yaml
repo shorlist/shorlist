@@ -1,0 +1,30 @@
+id: "candidate"
+title: "libsecp256k1: secp256k1_schnorrsig_sign32 (BIP 340)"
+family: "EC"
+parameter_set: "secp256k1"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "C / libsecp256k1"
+negative: false
+literal: "return secp256k1_schnorrsig_sign32(ctx, sig, msg, keypair, NULL);"
+context_filename: "sign.c"
+context_template: |
+  #include <secp256k1_schnorrsig.h>
+
+  int sign(const secp256k1_context *ctx, unsigned char *sig, const unsigned char *msg, const secp256k1_keypair *keypair)
+  {
+      return secp256k1_schnorrsig_sign32(ctx, sig, msg, keypair, NULL);
+  }
+expected:
+  family: "EC"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/bitcoin-core/secp256k1/blob/a72d1589eeddf6e11cce888213f93ebd0e2fd328/include/secp256k1_schnorrsig.h"
+    section: "secp256k1_schnorrsig_sign32"
+    read_at: "2026-12-31"
+    quote: "SECP256K1_API int secp256k1_schnorrsig_sign32("
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No family: the vocabulary has no Schnorr. It is not ECDSA; EC (the curve) is filled in. Decide: a family Schnorr (child of EC), or EC as for pairings. FROST over secp256k1 waits for the same decision."

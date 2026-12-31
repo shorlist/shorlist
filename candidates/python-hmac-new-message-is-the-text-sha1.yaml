@@ -1,0 +1,39 @@
+id: "candidate"
+title: "Decoy: hmac.new(key, b\"sha1\", hashlib.sha256), the name as the message"
+family: "SHA-1"
+parameter_set: null
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "Python / hmac"
+negative: true
+decoy_class: "comment"
+literal: "return hmac.new(key, b\"sha1\", hashlib.sha256).digest()"
+context_filename: "mac.py"
+context_template: |
+  import hashlib
+  import hmac
+
+
+  def tag(key):
+      return hmac.new(key, b"sha1", hashlib.sha256).digest()
+expected:
+  family: "SHA-1"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "legacy_use"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: SHA-1 (L)"
+  quote: "| SHA-1 | [RFC 3174](https://www.rfc-editor.org/info/rfc3174) & [RFC 6194](https://www.rfc-editor.org/info/rfc6194) | L | Not suitable for HMAC, KDF, RBG, digital signatures |"
+source:
+  - url: "https://github.com/python/cpython/blob/281a63805b9a38c8c67eee50f6b223ae54987b55/Doc/library/hmac.rst"
+    section: "hmac.new"
+    read_at: "2026-12-31"
+    quote: "*digestmod* is the digest name, digest constructor or module for the HMAC"
+  - url: "https://github.com/python/cpython/blob/281a63805b9a38c8c67eee50f6b223ae54987b55/Doc/library/hmac.rst"
+    section: "hmac.new"
+    read_at: "2026-12-31"
+    quote: ".. function:: new(key, msg=None, digestmod)"
+status: "candidate"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+candidate_reason: "No decoy_class fits: it is not a ban list, comment, log string, switch, removal list, verify-only legacy use or PQC-washing; the third argument chooses the hash; the second is the message. decoy_class comment is filled in only because the schema requires one. Needs a decision on a class (e.g. data: text given to an operation) before it can be a row. Also CONTRIBUTING rule 4, as for hashlib.sha256(b\"md5\")."
