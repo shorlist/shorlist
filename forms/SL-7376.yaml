@@ -7,12 +7,12 @@ role: "signature"
 form_kind: "api_call"
 language_or_product: "JavaScript / @stellar/stellar-base"
 negative: false
-literal: "const pair = Keypair.random();"
+literal: "const pair = StellarBase.Keypair.random();"
 context_filename: "keys.js"
 context_template: |
-  const { Keypair } = require('@stellar/stellar-base');
+  const StellarBase = require('@stellar/stellar-base');
 
-  const pair = Keypair.random();
+  const pair = StellarBase.Keypair.random();
 expected:
   family: "EdDSA"
   role: "signature"

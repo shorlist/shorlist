@@ -7,12 +7,12 @@ role: "signature"
 form_kind: "api_call"
 language_or_product: "Python / PyNaCl"
 negative: false
-literal: "signing_key = SigningKey.generate()"
+literal: "signing_key = nacl.signing.SigningKey.generate()"
 context_filename: "keys.py"
 context_template: |
-  from nacl.signing import SigningKey
+  import nacl.signing
 
-  signing_key = SigningKey.generate()
+  signing_key = nacl.signing.SigningKey.generate()
 expected:
   family: "EdDSA"
   role: "signature"

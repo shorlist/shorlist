@@ -6,12 +6,12 @@ role: "key_establishment"
 form_kind: "api_call"
 language_or_product: "Python / PyNaCl"
 negative: false
-literal: "private_key = PrivateKey.generate()"
+literal: "private_key = nacl.public.PrivateKey.generate()"
 context_filename: "box.py"
 context_template: |
-  from nacl.public import PrivateKey
+  import nacl.public
 
-  private_key = PrivateKey.generate()
+  private_key = nacl.public.PrivateKey.generate()
 expected:
   family: "X25519"
   role: "key_establishment"

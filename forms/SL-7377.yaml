@@ -7,12 +7,12 @@ role: "signature"
 form_kind: "api_call"
 language_or_product: "Python / ecdsa"
 negative: false
-literal: "sk = SigningKey.generate(curve=NIST384p)"
+literal: "sk = ecdsa.SigningKey.generate(curve=ecdsa.NIST384p)"
 context_filename: "keys.py"
 context_template: |
-  from ecdsa import NIST384p, SigningKey
+  import ecdsa
 
-  sk = SigningKey.generate(curve=NIST384p)
+  sk = ecdsa.SigningKey.generate(curve=ecdsa.NIST384p)
 expected:
   family: "ECDSA"
   role: "signature"
