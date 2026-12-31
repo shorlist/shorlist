@@ -1,0 +1,31 @@
+id: "SL-7376"
+title: "Stellar SDK: Keypair.random()"
+family: "EdDSA"
+cyclonedx_family: "EdDSA"
+parameter_set: "Ed25519"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "JavaScript / @stellar/stellar-base"
+negative: false
+literal: "const pair = Keypair.random();"
+context_filename: "keys.js"
+context_template: |
+  const { Keypair } = require('@stellar/stellar-base');
+
+  const pair = Keypair.random();
+expected:
+  family: "EdDSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/stellar/js-stellar-base/blob/6ad55f781139898ade2bbb54987c268af0d6ecb6/src/keypair.js"
+    section: "Keypair.random"
+    read_at: "2026-12-31"
+    quote: "const secret = ed25519.utils.randomPrivateKey();"
+  - url: "https://github.com/stellar/js-stellar-base/blob/6ad55f781139898ade2bbb54987c268af0d6ecb6/src/keypair.js"
+    section: "class Keypair"
+    read_at: "2026-12-31"
+    quote: "Currently `Keypair` only supports ed25519"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

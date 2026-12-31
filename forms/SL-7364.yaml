@@ -1,0 +1,30 @@
+id: "SL-7364"
+title: "Authelia OIDC provider: jwks algorithm RS256"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "config_value"
+language_or_product: "Authelia (configuration.yml)"
+negative: false
+literal: "        algorithm: 'RS256'"
+context_filename: "configuration.yml"
+context_template: |
+  identity_providers:
+    oidc:
+      jwks:
+        - key_id: 'example'
+          algorithm: 'RS256'
+          use: 'sig'
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/authelia/authelia/blob/5df3d03b2e88b10d9cc3fea43c853bbdf685972e/docs/content/configuration/identity-providers/openid-connect/provider.md"
+    section: "Configuration"
+    read_at: "2026-12-31"
+    quote: "algorithm: 'RS256'"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

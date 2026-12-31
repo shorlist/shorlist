@@ -1,0 +1,35 @@
+id: "SL-7400"
+title: "Kubernetes Secret: an RSA private key in base64 under data"
+family: "RSA"
+parameter_set: null
+role: "both"
+form_kind: "file_format"
+language_or_product: "Kubernetes Secret (YAML)"
+negative: false
+literal: "  tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0t"
+context_filename: "secret.yaml"
+context_template: |
+  apiVersion: v1
+  kind: Secret
+  metadata:
+    name: server-key
+  type: Opaque
+  data:
+    tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb3dJQkFBS0NBUUVBdkpLa3Biam94eDFjcmpza0ZRKzJldWp2R2N1NGRTSjlGaUhucnVKcnBpK3pXd01TCk1kUG93RDFhNHFXQWZXUklmOElJN01Ed1BEWTNFRkF4c3ZVKzVFcURVOUw4K1Z3d0xyTktSQlR6VmhZUkt2UUYKU2M0bUlPSXAzMUxFNjZQVEhlWjFvRExVVmhrTG84UEVPRVBxQVJQZjZEYy9QdkZZNDFZaU41djRWQndxTXpRYgpncktXTnNQSDZFeU5QUXNNbUYrQkpEa2pZK2JETEtSV1EreERUYjBzUDMvQy9jZFlUMjk0cklKaWtFVDJkbzA1CjMzY2RhWkh6cThHU2dhUHRKTXJkcG82eHRJcitEWWs3b3JBOE8xRUg5WVNUTU5TaTRXVEdJbVUyZmNCM241eWoKVzhjbG5PTXU5aU5OZnozelh3eVNBWkNlZFVKYlFRd3cvd0NCa3dJREFRQUJBb0lCQUZWMktrdDNEWHdzR1BSWApsa2M3UzByUjVZYnQxb2V6blRnYUhwdWFQd3BlcE96eTY5eU1PdmhnOWg4d3ZaWldqQ3JtZjgvNHN3ZSsxRjYrCjBYOVcrVzFTUGNtUUhobFBDQUVxUFZhMG5nR2VWNko5WENZeVdRSmZMWFhxVjVlcHRBVGhqTjZSR3IxNGRWZC8KWWg3VDNLb25YVHNyU3EwV2lWL2lpZmhrNWZzTHp6ajZqMjJiV1pCSzRDRnh6VDUwajF4bHVSOEtxTDJnNElFdwova0NnWHBWUTEzWHBYT2RJemhHdHdiN0NjTnRBWWxrN1J5OUlxNFdTOEVETzNQSDNrT084V1cwbCsyNDdvV1BpClBqa0NjTzFNREIrR3N6NzNCZXY3WVV1bUlBakJZV3V3bXh4Vm40R0p6TFVhTGFZbXQreDlWY2VnRmlWQVBJQjQKRXgvTWRVRUNnWUVBNkRZQ1NNclZrKzlPSU50OC91ZmhsRUNjMlQ0bzlqQ1JTOXZYc0VNa0Vxa0ZpM2tkVkdhWQpDK1FxajZjeldaQlJRRCswNGVpV3h1V0dNNWFXY05HL1NHVkk0NkZwWThZeEZzU1Y2TzdZU3l3Rkw0ZHRMUHNkCkVqK0d6ZURnWFIvTkRIcGRLWnFuVG1HSDB2bklVT1hPbG9EeVhvZUVoV1JGTmxNdkZvWlhrRk1DZ1lFQXorUXMKM2pGdTZEb0pMcEhSSDM5ZCtIZE1BbkxYT2svZTQwUE9YMnl4SmowVDRVN25ZaE1LRWRGazNiNFZUK1QrWTlUNgpmMXQrR0VyZkdjRHNxWnQ2aldlc1BCS1NISFc5UjlHVllOcFcyN3ZyY1FvQThzL0tKaEh4WG5LdHVsWEJQSldsCkgwNWZQNXlzSThCWGRySFF0TWEzYmFKcFlDOFVRUkdYN2hqV0ljRUNnWUFNZU5vbWpyNXA4N0IrazB0alpaRDQKSllCSEtzK0lhWk5rUDZxV0RRVWkrM0VRekxDR2wvd1NwMjZoeUprNWRrYm03SVVLblRONysxZjU3VnluTXB6VApocDBqbk1mTVZCak80RUF0QXFjYllvSGt5NkZSaVN0R2o2THQ2K1loR2xRcEYybHBrcVRwME5NNndhL0FxSmN2Ci9qMEdWc0VIYVJ0T2o2azN6SDluZ1FLQmdIVjVJV1Y1RjR2QVo3bmFDZ3E3WlRWbTdCdWlHejdITFZMTTJRd1IKRmxWZVJDS1gvS1h0emszZFBoc1RNMlhQSjNUd1A1REIrWkh1bFAwdmlFd2JJSGhSTWdGTUdTWmQzZFI4ZU9XZQoyMkFWWTJpZjE0TmRxWVF6dFduQ2Nhc09sRUFRNjVxeUpaNkRnTDQvRE8xMGMxUUR5bGo0WW9WSWRUQ0RxWStRCmwwZkJBb0dCQU15RmFsbUxWQ3l4OFZJTWRyUTZiK3ZRZ25FTkdSa21LWXJtMUtEcnhzckxyakVHeDY1REtIMDEKMlkyYm1Na0hFRCtmb255L0ErTGlzbzJpMm9aSFpsY1pQOW85UlRBcFhldURRZEIzc2tZcWJFUitFbUdncXJITwpRNXZwakRLK2l1Q3FMNm5xMEJOY2Z6SE5lejlwVlZaa1ZCSCsvaTNGOFl6WmtjY0w4eFhKCi0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://github.com/kubernetes/website/blob/7e299f07554187bc46c7d46b854190d8d90c74e8/content/en/docs/concepts/configuration/secret.md"
+    section: "Constraints on Secret names and data"
+    read_at: "2026-12-31"
+    quote: "The values for all keys in the `data` field have to be base64-encoded strings."
+  - url: "https://github.com/kubernetes/website/blob/7e299f07554187bc46c7d46b854190d8d90c74e8/content/en/docs/concepts/configuration/secret.md"
+    section: "TLS Secrets"
+    read_at: "2026-12-31"
+    quote: "You can create an `Opaque` type for credentials used for TLS authentication."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0t is base64 of `-----BEGIN RSA PRIVATE KEY----`. The value is the throwaway key already published in SL-3596, encoded; it protects nothing."

@@ -1,0 +1,31 @@
+id: "SL-7379"
+title: "PyNaCl: nacl.public.PrivateKey.generate()"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "api_call"
+language_or_product: "Python / PyNaCl"
+negative: false
+literal: "private_key = PrivateKey.generate()"
+context_filename: "box.py"
+context_template: |
+  from nacl.public import PrivateKey
+
+  private_key = PrivateKey.generate()
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/pyca/pynacl/blob/29f19b432da07c8b81e78f36955a03557ed69266/docs/public.rst"
+    section: "Public Key Encryption: Example"
+    read_at: "2026-12-31"
+    quote: "skbob = PrivateKey.generate()"
+  - url: "https://github.com/pyca/pynacl/blob/29f19b432da07c8b81e78f36955a03557ed69266/docs/public.rst"
+    section: "Algorithm details"
+    read_at: "2026-12-31"
+    quote: "Curve25519"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "The box key is a Curve25519 key used for X25519 key agreement, as SL-2541."

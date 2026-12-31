@@ -1,0 +1,32 @@
+id: "SL-7354"
+title: "golang-jwt: jwt.NewWithClaims(jwt.SigningMethodRS256, ...)"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Go / github.com/golang-jwt/jwt/v5"
+negative: false
+literal: "token := jwt.NewWithClaims(jwt.SigningMethodRS256, claims)"
+context_filename: "token.go"
+context_template: |
+  package main
+
+  import "github.com/golang-jwt/jwt/v5"
+
+  func newToken(claims jwt.MapClaims) *jwt.Token {
+  	token := jwt.NewWithClaims(jwt.SigningMethodRS256, claims)
+  	return token
+  }
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/golang-jwt/jwt/blob/fbcecfe98dc2c57aade2cf21eea0ff1e757ae201/rsa.go"
+    section: "SigningMethodRS256"
+    read_at: "2026-12-31"
+    quote: "SigningMethodRS256 = &SigningMethodRSA{\"RS256\", crypto.SHA256}"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

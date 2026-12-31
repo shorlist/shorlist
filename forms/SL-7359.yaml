@@ -1,0 +1,34 @@
+id: "SL-7359"
+title: "ruby-jwt: JWT.encode payload, key, 'ES256'"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "P-256"
+role: "signature"
+form_kind: "api_string"
+language_or_product: "Ruby / jwt"
+negative: false
+literal: "token = JWT.encode(payload, ecdsa_private, 'ES256')"
+context_filename: "token.rb"
+context_template: |
+  require 'jwt'
+
+  def issue(payload, ecdsa_private)
+    token = JWT.encode(payload, ecdsa_private, 'ES256')
+    token
+  end
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/jwt/ruby-jwt/blob/8a1ee4ed9784b58d7069e6c89a14c329adf2dd6a/README.md"
+    section: "ECDSA"
+    read_at: "2026-12-31"
+    quote: "token = JWT.encode(payload, ecdsa_private, 'ES256')"
+  - url: "https://github.com/jwt/ruby-jwt/blob/8a1ee4ed9784b58d7069e6c89a14c329adf2dd6a/README.md"
+    section: "ECDSA"
+    read_at: "2026-12-31"
+    quote: "ES256 - ECDSA using P-256 and SHA-256"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

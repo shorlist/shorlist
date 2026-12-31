@@ -1,0 +1,29 @@
+id: "SL-7356"
+title: "PyJWT: jwt.encode(..., algorithm=\"RS256\")"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_string"
+language_or_product: "Python / PyJWT"
+negative: false
+literal: "return jwt.encode(claims, private_key, algorithm=\"RS256\")"
+context_filename: "token.py"
+context_template: |
+  import jwt
+
+
+  def issue(claims, private_key):
+      return jwt.encode(claims, private_key, algorithm="RS256")
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/jpadilla/pyjwt/blob/690858164defad7b191b9ed8d760cbca445c6df8/docs/usage.rst"
+    section: "Encoding & Decoding Tokens with RS256 (RSA)"
+    read_at: "2026-12-31"
+    quote: "encoded = jwt.encode({\"some\": \"payload\"}, private_key, algorithm=\"RS256\")"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,37 @@
+id: "SL-7375"
+title: "ethers 5: ethers.utils.verifyMessage"
+family: "ECDSA"
+cyclonedx_family: "ECDSA"
+parameter_set: "secp256k1"
+role: "signature"
+form_kind: "api_call"
+language_or_product: "JavaScript / ethers 5"
+negative: false
+literal: "const address = ethers.utils.verifyMessage(message, signature);"
+context_filename: "login.js"
+context_template: |
+  const { ethers } = require('ethers');
+
+  function signer(message, signature) {
+    const address = ethers.utils.verifyMessage(message, signature);
+    return address;
+  }
+
+  module.exports = { signer };
+expected:
+  family: "ECDSA"
+  role: "signature"
+  size: 256
+source:
+  - url: "https://github.com/ethers-io/ethers.js/blob/v5.8.0/packages/wallet/src.ts/index.ts"
+    section: "verifyMessage"
+    read_at: "2026-12-31"
+    quote: "return recoverAddress(hashMessage(message), signature);"
+  - url: "https://github.com/ethers-io/ethers.js/blob/v5.8.0/packages/ethers/src.ts/utils.ts"
+    section: "exports"
+    read_at: "2026-12-31"
+    quote: "import { verifyMessage, verifyTypedData } from \"@ethersproject/wallet\";"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "Recovers the signer's address from an ECDSA signature on secp256k1, as Solidity's ecrecover does."

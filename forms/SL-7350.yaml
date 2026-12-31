@@ -1,0 +1,36 @@
+id: "SL-7350"
+title: "CIRCL: kem/schemes.ByName(\"ML-KEM-768\")"
+family: "ML-KEM"
+parameter_set: "ML-KEM-768"
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "Go / cloudflare/circl"
+negative: false
+literal: "scheme := schemes.ByName(\"ML-KEM-768\")"
+context_filename: "main.go"
+context_template: |
+  package main
+
+  import "github.com/cloudflare/circl/kem/schemes"
+
+  func main() {
+  	scheme := schemes.ByName("ML-KEM-768")
+  	pk, sk, err := scheme.GenerateKeyPair()
+  	_, _, _ = pk, sk, err
+  }
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/cloudflare/circl/blob/4eae25d207a34b62e4513f630ff4c3b6c1d9a3c5/kem/schemes/schemes.go"
+    section: "func ByName"
+    read_at: "2026-12-31"
+    quote: "// ByName returns the scheme with the given name and nil if it is not"
+  - url: "https://github.com/cloudflare/circl/blob/4eae25d207a34b62e4513f630ff4c3b6c1d9a3c5/kem/mlkem/mlkem768/kyber.go"
+    section: "scheme.Name"
+    read_at: "2026-12-31"
+    quote: "return \"ML-KEM-768\""
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,35 @@
+id: "SL-7374"
+title: "ssh2 client: algorithms.kex ['curve25519-sha256']"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "config_value"
+language_or_product: "JavaScript / ssh2"
+negative: false
+literal: "  algorithms: { kex: ['curve25519-sha256'] },"
+context_filename: "client.js"
+context_template: |
+  const { Client } = require('ssh2');
+
+  const conn = new Client();
+  conn.connect({
+    host: 'ssh.example.com',
+    username: 'deploy',
+    algorithms: { kex: ['curve25519-sha256'] },
+  });
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/mscdex/ssh2/blob/0bd819100bae2c0fb12f447f1043b3bf9372f16a/README.md"
+    section: "Client methods: connect, algorithms"
+    read_at: "2026-12-31"
+    quote: "* **kex** - _mixed_ - Key exchange algorithms."
+  - url: "https://github.com/mscdex/ssh2/blob/0bd819100bae2c0fb12f447f1043b3bf9372f16a/README.md"
+    section: "Client methods: connect, algorithms"
+    read_at: "2026-12-31"
+    quote: "* `curve25519-sha256` (node v14.0.0+)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

@@ -1,0 +1,35 @@
+id: "SL-7388"
+title: "OpenSSL: SSL_CTX_set_cipher_list(ctx, \"kRSA\")"
+family: "RSA"
+cyclonedx_family: "RSAES-PKCS1"
+parameter_set: null
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "C / OpenSSL 3.6"
+negative: false
+literal: "return SSL_CTX_set_cipher_list(ctx, \"kRSA\");"
+context_filename: "tls.c"
+context_template: |
+  #include <openssl/ssl.h>
+
+  int ciphers(SSL_CTX *ctx)
+  {
+      return SSL_CTX_set_cipher_list(ctx, "kRSA");
+  }
+expected:
+  family: "RSA"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man3/SSL_CTX_set_cipher_list.pod"
+    section: "DESCRIPTION"
+    read_at: "2026-12-31"
+    quote: "SSL_CTX_set_cipher_list() sets the list of available ciphers (TLSv1.2 and below)"
+  - url: "https://github.com/openssl/openssl/blob/openssl-3.6.5/doc/man1/openssl-ciphers.pod.in"
+    section: "CIPHER STRINGS: kRSA, aRSA, RSA"
+    read_at: "2026-12-31"
+    quote: "Cipher suites using RSA key exchange, RSA authentication, or both of them respectively."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A keyword of the cipher string, not a suite: every suite with RSA key transport. The ban form is SL-0022."

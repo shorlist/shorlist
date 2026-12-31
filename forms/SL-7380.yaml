@@ -1,0 +1,35 @@
+id: "SL-7380"
+title: "Noise protocol name Noise_XX_25519_AESGCM_SHA256 (snow)"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "api_string"
+language_or_product: "Rust / snow"
+negative: false
+literal: "let params: snow::params::NoiseParams = \"Noise_XX_25519_AESGCM_SHA256\".parse().unwrap();"
+context_filename: "main.rs"
+context_template: |
+  fn main() {
+      let params: snow::params::NoiseParams = "Noise_XX_25519_AESGCM_SHA256".parse().unwrap();
+      let _builder = snow::Builder::new(params);
+  }
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://github.com/noiseprotocol/noise_spec/blob/ecdf084ece2bf92b16b1201b6ae5c99d23fb4151/noise.md"
+    section: "8. Protocol names and modifiers"
+    read_at: "2026-12-31"
+    quote: "`Noise_XX_25519_AESGCM_SHA256`"
+  - url: "https://github.com/noiseprotocol/noise_spec/blob/ecdf084ece2bf92b16b1201b6ae5c99d23fb4151/noise.md"
+    section: "12.1. The 25519 DH functions"
+    read_at: "2026-12-31"
+    quote: "Executes the Curve25519 DH function (aka \"X25519\" in [@rfc7748])."
+  - url: "https://github.com/mcginty/snow/blob/b202ffcf26c9b8c64fd67f75a8897f4b29af365a/README.md"
+    section: "What's it look like?"
+    read_at: "2026-12-31"
+    quote: "snow::Builder::new(\"Noise_NN_25519_ChaChaPoly_BLAKE2s\".parse()?)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

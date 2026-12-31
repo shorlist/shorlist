@@ -1,0 +1,32 @@
+id: "SL-7360"
+title: "JJWT: signWith(privateKey, Jwts.SIG.RS512)"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_call"
+language_or_product: "Kotlin / JJWT"
+negative: false
+literal: "    .signWith(privateKey, Jwts.SIG.RS512)"
+context_filename: "Token.kt"
+context_template: |
+  import io.jsonwebtoken.Jwts
+  import java.security.PrivateKey
+
+  fun issue(subject: String, privateKey: PrivateKey): String = Jwts.builder()
+      .subject(subject)
+      .signWith(privateKey, Jwts.SIG.RS512)
+      .compact()
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/jwtk/jjwt/blob/fb71496164c71442d08adec4571d9616ed5e1b8d/README.adoc"
+    section: "SignatureAlgorithm Override"
+    read_at: "2026-12-31"
+    quote: ".signWith(privateKey, Jwts.SIG.RS512)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "JJWT is a Java library; the row is written in Kotlin, which calls it the same way, because the Java check compiles the file and needs the jar."

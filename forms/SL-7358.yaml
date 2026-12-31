@@ -1,0 +1,28 @@
+id: "SL-7358"
+title: "firebase/php-jwt: JWT::encode($payload, $key, 'RS256')"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "api_string"
+language_or_product: "PHP / firebase/php-jwt"
+negative: false
+literal: "$jwt = JWT::encode($payload, $privateKey, 'RS256');"
+context_filename: "token.php"
+context_template: |
+  <?php
+  use Firebase\JWT\JWT;
+
+  $jwt = JWT::encode($payload, $privateKey, 'RS256');
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/firebase/php-jwt/blob/3fa0862d301f0a84395ae359332315206ae64bf3/README.md"
+    section: "Example with RS256 (openssl)"
+    read_at: "2026-12-31"
+    quote: "$jwt = JWT::encode($payload, $privateKey, 'RS256');"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

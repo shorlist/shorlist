@@ -1,0 +1,27 @@
+id: "SL-7362"
+title: "Django Simple JWT: SIMPLE_JWT ALGORITHM RS256"
+family: "RSA"
+cyclonedx_family: "RSASSA-PKCS1"
+parameter_set: null
+role: "signature"
+form_kind: "config_value"
+language_or_product: "Python / djangorestframework-simplejwt (settings.py)"
+negative: false
+literal: "    \"ALGORITHM\": \"RS256\","
+context_filename: "settings.py"
+context_template: |
+  SIMPLE_JWT = {
+      "ALGORITHM": "RS256",
+  }
+expected:
+  family: "RSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://github.com/jazzband/djangorestframework-simplejwt/blob/4949330fbe0ad380346e76fe5c60679412c41cdf/docs/settings.rst"
+    section: "ALGORITHM"
+    read_at: "2026-12-31"
+    quote: "To use asymmetric RSA signing and verification, the following algorithms may be used: ``'RS256'``, ``'RS384'``, ``'RS512'``."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
