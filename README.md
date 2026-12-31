@@ -6,8 +6,8 @@ post-quantum ones that replace them.**
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23974515.svg)](https://doi.org/10.5281/zenodo.23974515)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
-[![Version 0.4.1](https://img.shields.io/badge/version-0.4.1-informational.svg)](VERSION)
-[![Rows: 2121](https://img.shields.io/badge/rows-2121-success.svg)](forms/)
+[![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-informational.svg)](VERSION)
+[![Rows: 2293](https://img.shields.io/badge/rows-2293-success.svg)](forms/)
 [![ci](https://github.com/shorlist/shorlist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shorlist/shorlist/actions/workflows/ci.yml)
 
 For **scanner vendors**, who want to show what their tool recognises against a public list,
@@ -29,18 +29,18 @@ or loses nothing on the quantum axis for a weak or a defect row.
 
 ```mermaid
 flowchart LR
-    C["ShorList v0.4.1<br/>2121 rows, a primary source on each"] --> Q["quantum<br/>1623 rows (180 decoys)<br/>Shor-vulnerable + post-quantum"]
-    C --> W["weak<br/>311 rows (31 decoys)<br/>SHA-1, MD5, 3DES, RSA-1024 …"]
-    C --> D["defect<br/>187 rows (25 decoys)<br/>misuse, scored on the CWE"]
+    C["ShorList v0.5.0<br/>2293 rows, a primary source on each"] --> Q["quantum<br/>1735 rows (204 decoys)<br/>Shor-vulnerable + post-quantum"]
+    C --> W["weak<br/>339 rows (33 decoys)<br/>SHA-1, MD5, 3DES, RSA-1024, BN254, Rainbow …"]
+    C --> D["defect<br/>219 rows (28 decoys)<br/>misuse, scored on the CWE"]
 ```
 
-Version **0.4.1** · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
+Version **0.5.0** (unreleased; the latest release is 0.4.1) · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
 (all versions).
 
 **Contents:** [Quick start](#quick-start) · [Use it](#use-it) · [Why](#why) ·
 [The unit of measure](#the-unit-of-measure) · [What it does not measure](#what-it-does-not-measure) ·
-[Scope of v0.4](#scope-of-v04) · [A row](#a-row) · [Running the generator](#running-the-generator) ·
-[Results](#results) · [What changed in 0.4.1](#what-changed-in-041) · [in 0.4.0](#what-changed-in-040) · [in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
+[Scope of v0.5](#scope-of-v05) · [A row](#a-row) · [Running the generator](#running-the-generator) ·
+[Results](#results) · [What changed in 0.5.0](#what-changed-in-050) · [in 0.4.1](#what-changed-in-041) · [in 0.4.0](#what-changed-in-040) · [in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
 [Conflict of interest](#conflict-of-interest) · [Citing](#citing) · [Licences](#licences)
 
 ## Quick start
@@ -60,9 +60,9 @@ way; see [Running the generator](#running-the-generator) for the full options.
 - **Score your scanner**: write or pick an adapter and run the generator, as in
   [Quick start](#quick-start) and [Adding a scanner](#adding-a-scanner).
 - **Filter to your stack**: run only the rows for your languages and products. *Planned; not
-  in v0.4.1.*
+  in v0.5.0.*
 - **Add it to CI**: a GitHub Action that scores a scanner on every pull request. *Planned; not
-  in v0.4.1.*
+  in v0.5.0.*
 
 ## Why
 
@@ -131,23 +131,25 @@ broken down by `form_kind`, family and language or product.
   [10.5281/zenodo.24063103](https://doi.org/10.5281/zenodo.24063103)) calls context-dependent (L3),
   where the code does not bound the set of values.
 - **Role and key size are reported beside the outcome**, not folded into it.
-- **Hybrids are scored on the post-quantum half only.** The 54 positive rows marked hybrid in
-  their notes (TLS groups such as X25519MLKEM768, SSH `mlkem768x25519-sha256` and
-  `ssh-mldsa44-ed25519`, X-Wing, …) expect ML-KEM (50 rows) or ML-DSA (4), and the decoys that
+- **Hybrids are scored on the post-quantum half only.** The 58 positive rows marked hybrid in
+  their notes (TLS groups such as X25519MLKEM768, SSH `mlkem768x25519-sha256`, `ssh-mldsa44-ed25519`
+  and `mldsa87-p384`, X-Wing, …) expect ML-KEM (51 rows) or ML-DSA (7), and the decoys that
   name a hybrid (SL-0029, SL-6504, …) are ML-KEM decoys; `schema/families.yaml` has no hybrid family, so a scanner
-  that misses the classical half (the X25519 in X25519MLKEM768) loses nothing. None of the 43
-  key and certificate file rows (`file_format`) is a hybrid or composite key.
+  that misses the classical half (the X25519 in X25519MLKEM768) loses nothing. Of the 47 key and
+  certificate file rows (`file_format`), one is a composite key: SL-7292, an `authorized_keys`
+  line of type `ssh-mldsa44-ed25519`, scored on ML-DSA like the others.
 
-## Scope of v0.4
+## Scope of v0.5
 
-2121 rows, every one checked against a primary source; 76 more wait in
-[`candidates/`](candidates/) (no primary source yet, or no family in the vocabulary).
+2293 rows, every one checked against a primary source; 94 more wait in
+[`candidates/`](candidates/) (no primary source yet, no family in the vocabulary, or
+no decoy class that fits).
 
 | axis | rows | positive | decoys | families |
 |---|---|---|---|---|
-| quantum | 1623 | 1443 | 180 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
-| weak | 311 | 280 | 31 | SHA-1, MD5, MD4, DES, 3DES, RC4, RC2, and weak parameters of quantum families (RSA-1024, DH-1024, P-192 …) |
-| defect | 187 | 162 | 25 | 14 CWE classes, e.g. CWE-327 (ECB, old TLS), CWE-321 (hard-coded key), CWE-295 (certificate validation off), CWE-780 (RSA without OAEP), CWE-916 (too few iterations), CWE-323 (nonce reuse) |
+| quantum | 1735 | 1531 | 204 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
+| weak | 339 | 306 | 33 | SHA-1, MD5, MD4, DES, 3DES, RC4, RC2; Rainbow, a post-quantum signature broken by a classical attack; and weak parameters of quantum families (RSA-1024, DH-1024, P-192, the BN254 pairing curve …) |
+| defect | 219 | 191 | 28 | 15 CWE classes, e.g. CWE-327 (ECB, old TLS), CWE-321 (hard-coded key, framework secrets in configuration), CWE-295 (certificate validation off), CWE-780 (RSA without OAEP), CWE-916 (too few iterations), CWE-323 (nonce reuse), CWE-757 (insecure legacy renegotiation) |
 
 Languages and products: Python, Java, Kotlin, Go, C, C++, C#, Rust, JavaScript/Node,
 PHP, Ruby, Swift; OpenSSL C API and CLI; nginx, Apache httpd, OpenSSH, strongSwan, Caddy,
@@ -159,13 +161,22 @@ and COSE identifiers; OIDs, curve names, PEM and JWK; dependency lines in `requi
 `package.json` and `Cargo.toml` for libraries that implement a single family (python-rsa, ecdsa,
 coincurve, node-rsa, elliptic, noble ed25519 and secp256k1, the RustCrypto `rsa`, `p256`, `ml-kem`,
 `ml-dsa` and `slh-dsa` crates, ed25519-dalek and x25519-dalek; a general library such as
-`cryptography`, Bouncy Castle or liboqs pins no family and is not a row). Wave 6 took forms and misuse classes from the scientific literature
+`cryptography`, Bouncy Castle or liboqs pins no family and is not a row); libraries that work
+only on secp256k1 (coincurve, secp256k1-py, `@noble/curves`, ethers `Wallet`, RustCrypto `k256`,
+Go `btcec`), Solidity `ecrecover` and the EVM precompiles; BN254 in `py_ecc`, gnark-crypto,
+arkworks and ffjavascript; Hyperledger Fabric CA key requests; DLMS/COSEM security suites (Gurux)
+and IEEE 2030.5; Mbed TLS, wolfSSL and OpenSSL build options; Django, Flask, Rails, Laravel and
+ASP.NET `web.config` secrets; JWT libraries in seven languages, SAML and OpenID Connect provider
+settings; Go `crypto/mldsa` and `crypto/hpke`, CIRCL, Tink; noble, node-forge, ssh2, PyNaCl, snow and
+rcgen; Perl and PowerShell; hostapd and Net-SNMP; the minimum TLS version in HAProxy, Squid, Redis,
+RabbitMQ, vsftpd, Tomcat, Kestrel, Prometheus, kube-apiserver, CloudFront, curl and the Windows
+registry. Wave 6 took forms and misuse classes from the scientific literature
 (MASC, CryptoAPI-Bench, CryptoGuard, Egele et al., LICMA, a Go misuse study, PQC-migration
 studies), each with the paper and a primary definition as sources; `defect.taxonomy` names
 the same class in those benchmarks.
 
-**Known not covered in v0.4:** misuse that needs data flow (see above); families with no
-entry in the vocabulary yet (Streamlined NTRU Prime, pre-standard Kyber names, SM2/SM3/SM4,
+**Known not covered in v0.5:** misuse that needs data flow (see above); families with no
+entry in the vocabulary yet (Schnorr over secp256k1, Streamlined NTRU Prime, pre-standard Kyber names, SM2/SM3/SM4,
 GOST, Blowfish, IDEA, bcrypt/scrypt/Argon2); vendor network configuration beyond a few
 FortiOS, Junos, Cisco IOS XE, MikroTik and F5 lines; binaries and archives; what is inside an HSM
 (the catalogue has the PKCS#11 and cloud KMS calls that name a mechanism or key spec, not the keys
@@ -221,6 +232,8 @@ and the expanded key, RFC 9935 and RFC 9881 `both`). Here the label does not nam
 algorithm: the AlgorithmIdentifier in the body does, so the body pins `expected` (family, and
 the key size where there is one), still scored on the BEGIN line. They are made by the same
 script and listed in the same two files. SL-3647 is the ML-KEM counterpart of SL-3605.
+
+SL-7400 holds the key of SL-3596 once more, in base64, as a Kubernetes Secret does.
 
 ### Registered names
 
@@ -285,7 +298,7 @@ a use anywhere in the planted tree is a `false_alarm`; reporting it as *not* a u
 ban) is correct. A PQC-washing decoy counts only a post-quantum family as a false alarm: its
 code is a classical use, and reporting that is correct. The axis belongs to the row, not to its family: a row with a `weakness`
 block is scored on the weak axis even when its family is a quantum one (RSA-1024, DH-1024,
-P-192 …; 38 such rows, 36 positive and 2 decoys), and a `row_kind: defect` row on the
+P-192, BN254 …; 48 such rows, 45 positive and 3 decoys), and a `row_kind: defect` row on the
 defect axis ([`row_axis`](generator/shorlist/catalogue.py)). "In scope" follows the axis: a quantum row counts only quantum families
 (a reported MD5 is ignored), a weak row counts quantum and classically weak families. A
 defect row is scored on the CWE: `hit` when the scanner reports `defect.cwe` on the
@@ -312,10 +325,13 @@ full. Both outcomes came with result format 0.3. The full rules are in [`generat
 `gofmt -e`, Java `javac` (CI uses JDK 25), C/C++ `gcc -fsyntax-only`, Rust `rustfmt`,
 Node `node --check`, PHP `php -l`, Ruby `ruby -c`, shell `sh -n`, YAML/JSON loading, and a
 line-shape check for nginx, Apache, `sshd_config`, strongSwan, FortiOS, Cisco IOS, MikroTik
-`.rsc`, `postgresql.conf`, OpenSSL `.cnf`, PEM, `authorized_keys`, `known_hosts` and
-`java.security`; XML is parsed with Python's `ElementTree`, and SPIRE `server.conf` /
+`.rsc`, `postgresql.conf`, OpenSSL `.cnf`, PEM, `authorized_keys`, `known_hosts`,
+`java.security`, `.env` (comments and `KEY=value` lines), Postfix `main.cf`, `vsftpd.conf`,
+`hostapd.conf`, `rabbitmq.conf`, `*.properties`, `redis.conf`, `haproxy.cfg`, `squid.conf`,
+`snmp.conf` and Windows `.reg`; XML, ASP.NET `web.config` included,
+is parsed with Python's `ElementTree`, and SPIRE `server.conf` /
 `agent.conf` get the string and bracket check used for Terraform `*.tf`. C#, Kotlin,
-Swift and Solidity get only a balanced-brace check. See
+Swift, Solidity, Perl and PowerShell get only a balanced-brace check. See
 [`generator/shorlist/parsecheck.py`](generator/shorlist/parsecheck.py).
 
 **Repeatability.** Every result carries the catalogue version and **catalogue sha256**
@@ -372,7 +388,7 @@ planted as a **running server** in a container, and the scanner is pointed at it
   protocol; 51 of them (39 positive, 12 decoys) can be stood up and scored here. The other 85 are
   cloud or appliance rows, configurations the server rejects, comment decoys, items no adapter
   reports, or items not on the wire (`live --stats`). A network scanner that sees every one of the
-  51 has seen 51 of the catalogue's 2121 rows, not the cryptography of the product.
+  51 has seen 51 of the catalogue's 2293 rows, not the cryptography of the product.
 - **TLS 1.2-only items.** SL-2064's `rsa_pkcs1_sha256` is on the wire only in TLS 1.2: RFC 8446
   §4.2.3 defines the RSASSA-PKCS1-v1_5 schemes in TLS 1.3 for certificates only, so a client
   offering TLS 1.3 gets alert 40 from that listener, and the reference client retries with TLS 1.2.
@@ -392,6 +408,9 @@ generator and scanner versions, the image digests and the ordered `[id, outcome,
 Results are in [`results/live/`](results/live/).
 
 ## Results
+
+**No scanner has been measured on 0.5.0 yet.** Everything in this section is a 0.4.x (or, where
+marked, 0.3.0) result, on the 2121 rows of 0.4.x; the rows from SL-7272 on are in none of the figures.
 
 Measured on ShorList 0.4.0, catalogue sha256 `d047b6a86167b740…`, generator 0.4.0, with the same
 scanner versions as on 0.3.x, on 2026-12-01; cbom-tools 0.3.3 was new then. ShorList 0.4.1 has the
@@ -602,6 +621,39 @@ a fix is proposed in
 [#456](https://github.com/CycloneDX/cyclonedx-dotnet-library/pull/456), still open on 2026-12-01. The declaration adapter reads these fields from the document the tool was given,
 so the scores above do not depend on the loss.
 
+## What changed in 0.5.0
+
+Unreleased.
+
+- **172 rows** (2121 → 2293), SL-7272 to SL-7443: 112 on the quantum axis (88 positive, 24 decoys),
+  28 weak (26 and 2) and 32 defect (29 and 3). No row of 0.4.1 was changed or removed.
+  - SL-7272 to SL-7346: libraries that work only on secp256k1, Solidity, BN254 pairing curves,
+    FIDO P-384 and hybrid ML-DSA SSH keys, AWS KMS calls in Boto3, Hyperledger Fabric CA, DLMS/COSEM
+    and IEEE 2030.5, OpenWrt and OpenBSD signing tools, secure elements; secrets written in framework
+    configuration, insecure legacy renegotiation (CWE-757, a new class here); decoys for algorithms
+    left out of a build.
+  - SL-7347 to SL-7406, quantum: JWT libraries in seven languages, SAML and OpenID Connect settings,
+    Go `crypto/mldsa` and `crypto/hpke`, HPKE and Noise names, threshold Ed25519 (FROST), .NET signature
+    names and certificate keys, OpenSSL cipher strings in C, Perl, PowerShell, an RSA key in a
+    Kubernetes Secret; four decoys: a workflow group and a label named after ML-DSA, a PEM header as
+    placeholder text, a call under `#if 0`.
+  - SL-7407 to SL-7422, weak: name-based UUIDs (MD5, SHA-1), `openssl enc` and `dgst`, `Get-FileHash`,
+    TKIP and WEP (RC4), SNMPv3 with MD5 or DES.
+  - SL-7423 to SL-7443, defect: old TLS or SSL versions left on, in 18 products, and ECB on the
+    command line; two decoys that turn old versions off.
+- **New family `Rainbow`** on the weak axis: a post-quantum signature broken by a classical attack.
+- **BN254 pairing rows are EC on the weak axis**, below 128 bits; the qrp-mcp adapter maps its
+  `Pairing` to EC.
+- **Candidates**: three became rows (Go `crypto/mldsa`, released in Go 1.27, and two Postfix
+  settings). Among the new ones are names that no decoy class describes: the text hashed by a
+  sound hash, a recorded checksum, an account name in a module path.
+- **Template checks** for Solidity, `web.config`, `.env`, Postfix `main.cf`, `vsftpd.conf`,
+  `hostapd.conf`, `rabbitmq.conf`, `*.properties`, `redis.conf`, `haproxy.cfg`, `squid.conf`,
+  `snmp.conf` and `.reg`; a brace check for Perl and PowerShell.
+- **Results**: no scanner was measured on 0.5.0 yet; see [Results](#results). The declaration results
+  carry the new generator version in their fingerprint; every outcome is unchanged.
+- **Version** 0.5.0 for the catalogue and the generator.
+
 ## What changed in 0.4.1
 
 - **cbom-tools adapter** (PR #5, by Lennonhaha; the change is in the CycloneDX reader the
@@ -730,7 +782,7 @@ Open source. The scanner is measured here like any other, see above.
 
 See [`CITATION.cff`](CITATION.cff).
 
-> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.4.1, 2026.
+> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.5.0, 2026.
 > Zenodo. https://doi.org/10.5281/zenodo.23974515
 
 ## Licences
