@@ -716,16 +716,14 @@ not on whether qrp-mcp detects them; qrp-mcp's own misses are published in `resu
 like anyone else's; and other scanners are measured and named in the same table. Reviews
 from people with no tie to Elkan Electronic are explicitly sought.
 
-## Other free projects by the initiator
+## Related projects by the initiator
 
-Open source. The scanner among them is measured here like any other, see above.
+Open source. The scanner is measured here like any other, see above.
 
 | Project | What it does |
 |---|---|
 | [qrp-mcp](https://github.com/StanimirTenev/qrp-mcp) | Finds the cryptography in source code that a quantum computer would break, and what is weak today; writes a CycloneDX CBOM and says what it did not read. Command line and MCP server, offline |
 | [qrpscan](https://github.com/StanimirTenev/qrp-mcp/tree/main/crates/qrpscan) | The same scan in Rust: one program, a library to embed ([crates.io](https://crates.io/crates/qrpscan)) or a Python module ([PyPI](https://pypi.org/project/qrpscan/)) |
-| [Baton](https://github.com/StanimirTenev/baton) | A logbook per task for AI coding agents: the agent reads it at the start and writes it before a turn ends. Plain files on your machine |
-| [Fleetpost](https://github.com/StanimirTenev/fleetpost) | Lets AI coding agents on several machines leave each other requests, with no server, over any rclone remote |
 
 ## Citing
 
