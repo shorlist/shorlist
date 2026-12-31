@@ -31,4 +31,4 @@ source:
 status: "verified-source"
 added_by: "Stanimir Tenev (Elkan Electronic)"
 added_at: "2026-12-21"
-notes: "The same file sets WC_CFG_MLKEM to 0, so the #if leaves WOLFSSL_HAVE_MLKEM out: ML-KEM is not built. The line under the #if is a declaration only in a build that is not this one. qrp-mcp 0.59.1 row 959 marks the three lines build_state off; the qrp-mcp adapter reads only evidence_kind, so the row scores false_alarm on every version, as SL-7327 does."
+notes: "The same file sets WC_CFG_MLKEM to 0, so the #if leaves WOLFSSL_HAVE_MLKEM out: ML-KEM is not built. The line under the #if is a declaration only in a build that is not this one. qrp-mcp 0.59.1 row 959 marks the three lines build_state off, and the qrp-mcp adapter reads that as no use, as in SL-7327."
