@@ -1,0 +1,28 @@
+id: "SL-7414"
+title: "openssl enc -des-cbc"
+family: "DES"
+parameter_set: null
+role: "encryption"
+form_kind: "cli"
+language_or_product: "OpenSSL CLI 3.5"
+negative: false
+literal: "openssl enc -des-cbc -in backup.tar -out backup.tar.enc -kfile pass.txt"
+context_filename: "backup.sh"
+context_template: |
+  openssl enc -des-cbc -in backup.tar -out backup.tar.enc -kfile pass.txt
+expected:
+  family: "DES"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Cipher Algorithms: DES (D)"
+  quote: "| DES | | D |"
+source:
+  - url: "https://docs.openssl.org/3.5/man1/openssl-enc/"
+    section: "SUPPORTED CIPHERS"
+    read_at: "2026-12-31"
+    quote: "des-cbc DES in CBC mode"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

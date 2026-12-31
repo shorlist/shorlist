@@ -1,0 +1,33 @@
+id: "SL-7407"
+title: "Python: uuid.uuid3 (MD5)"
+family: "MD5"
+parameter_set: null
+role: "hash"
+form_kind: "api_call"
+language_or_product: "Python / uuid"
+negative: false
+literal: "return uuid.uuid3(uuid.NAMESPACE_DNS, name)"
+context_filename: "ids.py"
+context_template: |
+  import uuid
+
+
+  def make_id(name):
+      return uuid.uuid3(uuid.NAMESPACE_DNS, name)
+expected:
+  family: "MD5"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: MD5 (D)"
+  quote: "| MD5 | [RFC 1321](https://www.rfc-editor.org/info/rfc1321) | D | |"
+source:
+  - url: "https://docs.python.org/3/library/uuid.html"
+    section: "uuid.uuid3"
+    read_at: "2026-12-31"
+    quote: "Generate a UUID based on the MD5 hash of a namespace identifier"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A name-based UUID is an identifier, not a security control; the hash is computed all the same, as with usedforsecurity=False (SL-4005)."

@@ -1,0 +1,28 @@
+id: "SL-7413"
+title: "openssl enc -rc4"
+family: "RC4"
+parameter_set: null
+role: "encryption"
+form_kind: "cli"
+language_or_product: "OpenSSL CLI 3.5"
+negative: false
+literal: "openssl enc -rc4 -in backup.tar -out backup.tar.enc -kfile pass.txt"
+context_filename: "backup.sh"
+context_template: |
+  openssl enc -rc4 -in backup.tar -out backup.tar.enc -kfile pass.txt
+expected:
+  family: "RC4"
+  role: "encryption"
+  size: "undetermined"
+weakness:
+  status: "disallowed"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Cipher Algorithms: RC4 (D)"
+  quote: "| RC4 | | D |"
+source:
+  - url: "https://docs.openssl.org/3.5/man1/openssl-enc/"
+    section: "SUPPORTED CIPHERS"
+    read_at: "2026-12-31"
+    quote: "rc4 128 bit RC4"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"

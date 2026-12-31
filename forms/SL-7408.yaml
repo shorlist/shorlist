@@ -1,0 +1,33 @@
+id: "SL-7408"
+title: "Python: uuid.uuid5 (SHA-1)"
+family: "SHA-1"
+parameter_set: null
+role: "hash"
+form_kind: "api_call"
+language_or_product: "Python / uuid"
+negative: false
+literal: "return uuid.uuid5(uuid.NAMESPACE_DNS, name)"
+context_filename: "ids.py"
+context_template: |
+  import uuid
+
+
+  def make_id(name):
+      return uuid.uuid5(uuid.NAMESPACE_DNS, name)
+expected:
+  family: "SHA-1"
+  role: "hash"
+  size: "undetermined"
+weakness:
+  status: "legacy_use"
+  anchor: "OWASP ASVS 5.0.0, Appendix C, Hash Functions for General Use Cases: SHA-1 (L)"
+  quote: "| SHA-1 | [RFC 3174](https://www.rfc-editor.org/info/rfc3174) & [RFC 6194](https://www.rfc-editor.org/info/rfc6194) | L | Not suitable for HMAC, KDF, RBG, digital signatures |"
+source:
+  - url: "https://docs.python.org/3/library/uuid.html"
+    section: "uuid.uuid5"
+    read_at: "2026-12-31"
+    quote: "Generate a UUID based on the SHA-1 hash of a namespace identifier"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-31"
+notes: "A name-based UUID is an identifier, not a security control; the hash is computed all the same, as with usedforsecurity=False (SL-4005)."
