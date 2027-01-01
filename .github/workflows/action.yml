@@ -1,0 +1,51 @@
+name: action
+
+# Runs action.yml itself on GitHub: once without a baseline, once with the same scanner, once with a scanner that
+# finds nothing, which must fail the step.
+on:
+  push:
+    branches: [action]
+  pull_request:
+    paths: [action.yml, tools/action.sh, generator/**, .github/workflows/action.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: First run
+        id: first
+        uses: ./
+        with:
+          command: python3 ${{ github.workspace }}/tests/fixtures/fake_scanner.py {tree} {out}
+          name: fake 1
+          out: base.json
+      - name: The same scanner against its own result
+        uses: ./
+        with:
+          command: python3 ${{ github.workspace }}/tests/fixtures/fake_scanner.py {tree} {out}
+          name: fake 2
+          baseline: base.json
+          fail-on-worse: "true"
+      - name: A scanner that finds nothing
+        id: blind
+        continue-on-error: true
+        uses: ./
+        with:
+          command: python3 ${{ github.workspace }}/tests/fixtures/fake_scanner.py {tree} {out} blind
+          name: fake 3
+          baseline: base.json
+          fail-on-worse: "true"
+      - name: The last one must have failed, and the first must have named its file
+        env:
+          BLIND: ${{ steps.blind.outcome }}
+          RESULT: ${{ steps.first.outputs.result }}
+        run: |
+          test "$BLIND" = failure
+          test -s "$RESULT"
