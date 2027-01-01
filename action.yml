@@ -1,0 +1,44 @@
+name: ShorList
+description: Measure a cryptography scanner on the ShorList catalogue and compare it with your last result.
+branding: {icon: check-square, color: blue}
+inputs:
+  command:
+    description: "The scanner, with {tree} for the directory and {out} for the CycloneDX file it writes, e.g. './mytool scan {tree} -o {out}'. Started without a shell, once per row, in another directory: give files as ./name at the start, or with ${{ github.workspace }}."
+    required: true
+  name:
+    description: Name and version of the scanner, as the result should show it.
+    required: true
+  adapter:
+    description: "cyclonedx reads any CycloneDX CBOM. The name of another adapter of the catalogue also works; its command then has no placeholders."
+    default: cyclonedx
+  baseline:
+    description: A result.json of an earlier run, kept in your repository. Rows both results have are compared. Empty for the first run.
+    default: ""
+  fail-on-worse:
+    description: "true: the step fails when a shared row got worse."
+    default: "false"
+  parallel:
+    description: How many rows are scanned at the same time.
+    default: "4"
+  out:
+    description: Where the result goes, relative to the workspace.
+    default: shorlist-result.json
+outputs:
+  result:
+    description: Path of the result file.
+    value: ${{ steps.measure.outputs.result }}
+runs:
+  using: composite
+  steps:
+    - id: measure
+      shell: bash
+      # Inputs go through the environment, never into the script text.
+      env:
+        SL_COMMAND: ${{ inputs.command }}
+        SHORLIST_SCANNER: ${{ inputs.name }}
+        SL_ADAPTER: ${{ inputs.adapter }}
+        SL_BASELINE: ${{ inputs.baseline }}
+        SL_FAIL: ${{ inputs.fail-on-worse }}
+        SL_PARALLEL: ${{ inputs.parallel }}
+        SL_OUT: ${{ inputs.out }}
+      run: bash "$GITHUB_ACTION_PATH/tools/action.sh"

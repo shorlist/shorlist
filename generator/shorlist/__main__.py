@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .adapters import ADAPTERS
 from .catalogue import ROOT, load
+from .compare import compare, markdown as compare_markdown
 from .live import cli as live_cli
 from .declared import cli as declared_cli
 from . import registries
@@ -98,6 +99,15 @@ def cmd_merge(args) -> int:
     return 0
 
 
+def cmd_compare(args) -> int:
+    c = compare(*(json.loads(Path(f).read_text(encoding="utf-8")) for f in (args.base, args.new)))
+    md = compare_markdown(c)
+    if args.md:
+        Path(args.md).write_text(md, encoding="utf-8")
+    print(md)
+    return 1 if args.fail_on_worse and c["worse"] else 0
+
+
 def cmd_table(args) -> int:
     print(markdown(json.loads(Path(args.result).read_text(encoding="utf-8"))))
     return 0
@@ -121,6 +131,12 @@ def main(argv=None) -> int:
     g.add_argument("--md")
     g.add_argument("shards", nargs="+")
     g.set_defaults(f=cmd_merge)
+    c = sub.add_parser("compare", help="two results of one scanner, on the rows both have")
+    c.add_argument("base")
+    c.add_argument("new")
+    c.add_argument("--md")
+    c.add_argument("--fail-on-worse", action="store_true", help="exit 1 when a shared row got worse")
+    c.set_defaults(f=cmd_compare)
     t = sub.add_parser("table")
     t.add_argument("result")
     t.set_defaults(f=cmd_table)

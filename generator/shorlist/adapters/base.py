@@ -38,6 +38,10 @@ class ScannerTimeout(RuntimeError):
     """The scanner did not finish on one row. The row is recorded as scanner_error, not scored."""
 
 
+class ScannerFailed(ScannerTimeout):
+    """The scanner gave no readable result on one row. Recorded as scanner_error, like a timeout."""
+
+
 @dataclass(frozen=True)
 class Record:
     path: str

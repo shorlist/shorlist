@@ -350,6 +350,28 @@ with `version()` and `scan(tree, workdir) -> list[Record]`, registered in `ADAPT
 [`adapters/qrp_mcp.py`](generator/shorlist/adapters/qrp_mcp.py) is a worked example. The
 adapter is the only place that knows the scanner's field names; the scorer sees records only.
 
+### As a GitHub Action
+
+For authors of a scanner: measure every change, and see which rows it gained or lost.
+
+```yaml
+      - uses: shorlist/shorlist@v0.5.0
+        with:
+          command: ./mytool scan {tree} -o {out}   # any scanner that writes a CycloneDX CBOM
+          name: mytool ${{ github.sha }}
+          baseline: shorlist-result.json           # an earlier result kept in your repository; leave it out the first time
+          fail-on-worse: "true"                    # default: false
+```
+
+The page of the run shows the totals and the rows that got better or worse; the file `shorlist-result.json` has every row.
+Only rows that both results have are compared, so a row added to the catalogue never makes a scanner look worse. The step
+needs no token or secret and sends nothing. The scanner is started once per row, more than 2,000 times: `parallel`
+(default 4) says how many at once. The same outside GitHub: `python -m shorlist run --adapter cyclonedx --command '…'` and
+`python -m shorlist compare OLD.json NEW.json`.
+
+CycloneDX has no way to say "only mentioned", so with this adapter every component is counted as a use, and decoys count
+against it. If your scanner says more, or if we run it with a wrong setting, tell us: an adapter of its own is welcome.
+
 ## Network axis (live servers)
 
 Rows whose product terminates a network protocol can also be measured from the outside, with
@@ -625,6 +647,8 @@ so the scores above do not depend on the loss.
 
 Unreleased.
 
+- **GitHub Action, generic adapter and comparison**: `action.yml`; `--adapter cyclonedx` runs any scanner that writes a
+  CycloneDX CBOM; `shorlist compare` names the rows a scanner gained or lost against an earlier result.
 - **173 rows** (2121 → 2294), SL-7272 to SL-7444: 113 on the quantum axis (89 positive, 24 decoys),
   28 weak (26 and 2) and 32 defect (29 and 3). No row of 0.4.1 was changed or removed.
   - SL-7272 to SL-7346: libraries that work only on secp256k1, Solidity, BN254 pairing curves,
