@@ -369,6 +369,9 @@ needs no token or secret and sends nothing. The scanner is started once per row,
 (default 4) says how many at once. The same outside GitHub: `python -m shorlist run --adapter cyclonedx --command '…'` and
 `python -m shorlist compare OLD.json NEW.json`.
 
+A row counts as found only at its line, so the CBOM must give the place: `evidence.occurrences[]` with `location` and `line`.
+A component without an occurrence is read as not reported.
+
 CycloneDX has no way to say "only mentioned", so with this adapter every component is counted as a use, and decoys count
 against it. If your scanner says more, or if we run it with a wrong setting, tell us: an adapter of its own is welcome.
 
