@@ -365,15 +365,16 @@ For authors of a scanner: measure every change, and see which rows it gained or 
 
 The page of the run shows the totals and the rows that got better or worse; the file `shorlist-result.json` has every row.
 Only rows that both results have are compared, so a row added to the catalogue never makes a scanner look worse. The step
-needs no token or secret and sends nothing. The scanner is started once per row, more than 2,000 times: `parallel`
+needs no token or secret and sends the result nowhere; it installs the two packages of `requirements.txt` from PyPI. The
+scanner is started at least once per row, more than 2,000 times: `parallel`
 (default 4) says how many at once. The same outside GitHub: `python -m shorlist run --adapter cyclonedx --command '…'` and
 `python -m shorlist compare OLD.json NEW.json`.
 
 A row counts as found only at its line, so the CBOM must give the place: `evidence.occurrences[]` with `location` and `line`.
 A component without an occurrence is read as not reported.
 
-CycloneDX has no way to say "only mentioned", so with this adapter every component is counted as a use, and decoys count
-against it. If your scanner says more, or if we run it with a wrong setting, tell us: an adapter of its own is welcome.
+This adapter reads no marker for "only mentioned": every component with a place is counted as a use, and a decoy reported
+that way counts against the scanner. If your scanner says more, or if we run it with a wrong setting, tell us: an adapter of its own is welcome.
 
 ## Network axis (live servers)
 

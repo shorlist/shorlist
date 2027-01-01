@@ -7,8 +7,8 @@ e.g. --command 'mytool scan {tree} -o {out}'. It is started without a shell, in 
 directory, once per row.
 
 Output read: what `_cyclonedx.py` reads (`cryptographic-asset` components, the family from
-`algorithmFamily` or the name, the line from `evidence.occurrences[]`). CycloneDX has no marker
-for "only mentioned", so every record is a use. A scanner that says more in its own properties
+`algorithmFamily` or the name, the line from `evidence.occurrences[]`). No marker for
+"only mentioned" is read (CycloneDX defines none for a single place), so every record is a use. A scanner that says more in its own properties
 needs an adapter of its own.
 
 A row on which the scanner writes no readable CBOM is recorded as scanner_error, with the exit
