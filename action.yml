@@ -3,7 +3,7 @@ description: Measure a cryptography scanner on the ShorList catalogue and compar
 branding: {icon: check-square, color: blue}
 inputs:
   command:
-    description: "The scanner, with {tree} for the directory and {out} for the CycloneDX file it writes, e.g. './mytool scan {tree} -o {out}'. Started without a shell, once per row, in another directory: give files as ./name at the start, or with ${{ github.workspace }}."
+    description: "The scanner, with {tree} for the directory and {out} for the CycloneDX file it writes, e.g. './mytool scan {tree} -o {out}'. Started without a shell, once per row, in another directory: give files as ./name at the start, or with the github.workspace expression."
     required: true
   name:
     description: Name and version of the scanner, as the result should show it.

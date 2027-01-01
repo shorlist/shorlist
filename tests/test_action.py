@@ -92,6 +92,12 @@ def test_no_input_is_put_into_the_script_text():
         assert "${{" not in step.get("run", "")
 
 
+def test_the_descriptions_hold_no_expression():
+    """GitHub evaluates them too and refuses the whole action (seen on the first run there, 2027-01-01)."""
+    d = yaml.safe_load((ROOT / "action.yml").read_text())
+    assert not [k for k, v in d["inputs"].items() if "${{" in v["description"] + str(v.get("default", ""))]
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="the action is a bash script")
 def test_the_action_end_to_end(tmp_path):
     """A small catalogue, so that it takes seconds: every 40th file of forms/, the real schema and generator."""
