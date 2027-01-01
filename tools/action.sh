@@ -8,7 +8,8 @@ trap 'rm -rf "$tmp"' EXIT
 [[ $SL_PARALLEL =~ ^[1-9][0-9]?$ ]] || { echo "parallel must be a number from 1 to 99" >&2; exit 2; }
 out=$(realpath -m -- "$SL_OUT")
 if [[ -n $SL_BASELINE && ! -f $SL_BASELINE ]]; then echo "baseline not found: $SL_BASELINE" >&2; exit 2; fi
-[[ -z $SL_BASELINE ]] || SL_BASELINE=$(realpath -- "$SL_BASELINE")
+# A copy: the new result may be written over the file it is compared with.
+[[ -z $SL_BASELINE ]] || { cp -- "$SL_BASELINE" "$tmp/baseline"; SL_BASELINE=$tmp/baseline; }
 # SHORLIST_PYTHON: a Python that already has requirements.txt (our tests use it).
 py=${SHORLIST_PYTHON:-}
 if [[ -z $py ]]; then

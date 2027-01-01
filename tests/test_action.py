@@ -135,6 +135,9 @@ def test_the_action_end_to_end(tmp_path):
     assert go("blind", SL_BASELINE="base.json", SL_FAIL="true")[0].returncode == 1
     assert go("", SL_BASELINE="base.json", SL_FAIL="true")[0].returncode == 0
     assert go("", SL_BASELINE="none.json")[0].returncode == 2
+    # The example in the README: the result is written over the baseline it was compared with.
+    shutil.copy(ws / "base.json", ws / "r.json")
+    assert go("blind", SL_BASELINE="r.json", SL_FAIL="true")[0].returncode == 1
     p = go("broken")[0]
     assert p.returncode == 2 and "no readable result on any row" in p.stderr
     assert go("", SL_PARALLEL="2; id")[0].returncode == 2
